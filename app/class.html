@@ -1,0 +1,80 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คลาสเสาร์ · In Your Head</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/app.css"></head><body>
+<header class="top"><h1>คลาสเสาร์ เก่งและเฮงได้</h1><p>เรียนสดกับท่านพี่ · มีใบดวงของคุณ · ทดลองสมาชิกหลังเรียน</p></header>
+<main id="app"><div class="card">กำลังโหลด…</div></main>
+<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/qr.js"></script><script src="js/pp.js"></script><script src="js/page.js"></script><script src="js/dcard.js"></script>
+<script>
+var $ = IP.$, E = IP.E, B = IP.B, ROUNDS = [], MINE = [], PAYS = [], PICK = null, TEACH = new URLSearchParams(location.search).get("mode") === "teach";
+async function boot() {
+  if (!(await IP.init(false))) return;
+  if (TEACH) return teach();
+  ROUNDS = await sb.rpc("class_list");
+  if (IP.ME) { MINE = await sb.q("seat", "user_id=eq." + IP.ME.id + "&order=created_at.desc"); PAYS = await sb.q("payment", "user_id=eq." + IP.ME.id + "&kind=eq.class&order=created_at.desc"); }
+  draw();
+}
+function stat(s) { return { pending: ["warn", "รอจ่าย/รอตรวจสลิป"], paid: ["ok", "จองสำเร็จ"], cancelled: ["bad", "ยกเลิก"] }[s] || ["", s]; }
+function draw() {
+  var h = "";
+  var mine = MINE.filter(function (s) { return s.status !== "cancelled"; });
+  if (mine.length) {
+    h += '<div class="card"><h2>การจองของฉัน</h2>';
+    mine.forEach(function (s) {
+      var st = stat(s.status), pay = PAYS.find(function (p) { return p.seat_id === s.id; });
+      h += '<div class="tier"><b>' + IP.dt(s.class_date) + IP.test(s) + '</b> <span class="pill ' + st[0] + '">' + st[1] + "</span><br><small>" + s.qty + " คน · " + B(s.price) + " บาท" + (s.friends && s.friends.length ? " · เพื่อน: " + E(s.friends.join(", ")) : "") + "</small>";
+      if (s.status === "pending" && !pay) h += '<div class="row" style="margin-top:6px"><button data-pay="' + s.id + '">จ่ายเงิน</button><button class="ghost" data-cx="' + s.id + '">ยกเลิก</button></div>';
+      if (s.status === "pending" && pay) h += '<div class="msg info">ส่งสลิปแล้ว (' + (pay.status === "rejected" ? "ไม่ผ่าน: " + E(pay.note || "ตรวจสลิปอีกครั้ง") : "รอท่านพี่ตรวจ") + ")</div>" + (pay.status === "rejected" ? '<button data-pay="' + s.id + '">ส่งสลิปใหม่</button>' : "");
+      if (s.status === "paid") h += '<a class="btn full" style="margin-top:6px" href="birth.html">กรอกวัน-เวลาเกิด เพื่อทำใบดวง</a>';
+      h += "</div>";
+    });
+    h += '<div id="paybox"></div></div>';
+  }
+  h += '<div class="card"><h2>รอบที่เปิดจอง</h2>';
+  if (!ROUNDS.length) h += '<div class="msg info">ยังไม่มีรอบที่เปิดจอง รอท่านพี่ประกาศ</div>';
+  ROUNDS.forEach(function (r) {
+    var left = r.seats - r.taken, full = left <= 0;
+    h += '<div class="tier' + (PICK === r.class_date ? " sel" : "") + '"><b>' + IP.dt(r.class_date) + "</b>" + (r.title ? "<br>" + E(r.title) : "") +
+      '<div class="price">' + B(r.solo) + ' <small>บาท/คนเดียว</small></div><small>มาเป็นคู่/กลุ่ม ' + B(r.pair) + " บาท/คน · ที่ว่าง " + left + "/" + r.seats + "</small><br>" +
+      '<button class="full" style="margin-top:6px" data-pick="' + r.class_date + '"' + (full || !IP.canBuy() ? " disabled" : "") + ">" + (full ? "เต็มแล้ว" : IP.canBuy() ? "เลือกรอบนี้" : "ยังไม่เปิดขาย") + "</button></div>";
+  });
+  if (PICK) {
+    var r = ROUNDS.find(function (x) { return x.class_date === PICK; });
+    h += '<h3>จองรอบ ' + IP.dt(PICK) + '</h3><label>ชื่อเพื่อนที่มาด้วย (ไม่บังคับ · พิมพ์ทีละบรรทัด · มาคนเดียวเว้นว่าง)</label><textarea id="fr" placeholder="เช่น พี่ข้าว"></textarea><div id="tot"></div><button class="full" id="bk">ยืนยันจอง</button><div id="bm"></div>';
+  }
+  h += "</div>";
+  h += '<div class="card"><small class="mute">เพื่อเป็นแนวทาง ไม่ใช่การรับประกันผล · จองแล้วกดจ่ายเงินภายใน 48 ชม. ไม่งั้นท่านพี่อาจปล่อยที่นั่ง</small></div>';
+  IP.app.innerHTML = h;
+  document.querySelectorAll("[data-pick]").forEach(function (b) { b.onclick = function () { if (!IP.ME) return IP.login('<p class="mute">เข้าสู่ระบบก่อน แล้วกลับมาเลือกรอบ</p>'); PICK = b.dataset.pick; draw(); $("fr") && $("fr").scrollIntoView({ behavior: "smooth" }); }; });
+  document.querySelectorAll("[data-cx]").forEach(function (b) { b.onclick = async function () { try { await sb.rpc("cancel_seat", { p_seat: b.dataset.cx }); await boot(); } catch (e) { alert(e.message); } }; });
+  document.querySelectorAll("[data-pay]").forEach(function (b) { b.onclick = function () { var s = MINE.find(function (x) { return x.id === b.dataset.pay; }); IP.payBox($("paybox"), { title: "คลาสเสาร์ " + IP.dt(s.class_date), amount: s.price, kind: "class", seat_id: s.id, onDone: function () { setTimeout(boot, 1500); } }); }; });
+  if (PICK) {
+    var rr = ROUNDS.find(function (x) { return x.class_date === PICK; });
+    function tot() { var n = 1 + $("fr").value.split("\n").filter(function (x) { return x.trim(); }).length; $("tot").innerHTML = '<div class="msg info">' + n + " คน × " + B(n === 1 ? rr.solo : rr.pair) + " = <b>" + B((n === 1 ? rr.solo : rr.pair) * n) + " บาท</b></div>"; }
+    $("fr").oninput = tot; tot();
+    $("bk").onclick = async function () {
+      this.disabled = true;
+      try { var fr = $("fr").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean); await sb.rpc("book_seat", { p_class: PICK, p_friends: fr }); PICK = null; await boot(); window.scrollTo(0, 0); }
+      catch (e) { IP.say("bm", "err", e.message); this.disabled = false; }
+    };
+  }
+}
+
+/* ---- โหมดสอน: แอดมินสุ่มเปิดใบดวงทีละคน (ยืมแนวกระดานไลฟ์) ---- */
+var SHOWN = [];
+async function teach() {
+  if (!IP.ME || !IP.ME.is_admin) return IP.err("หน้านี้สำหรับแอดมิน");
+  var d = new URLSearchParams(location.search).get("d");
+  var seats = await sb.q("seat", "status=eq.paid" + (d ? "&class_date=eq." + d : "") + "&select=user_id,class_date,qty&order=class_date.desc&limit=200");
+  var ids = seats.map(function (s) { return s.user_id; }).filter(Boolean);
+  var cards = ids.length ? await sb.q("destiny_card", "user_id=in.(" + ids.join(",") + ")") : [];
+  var profs = ids.length ? await sb.q("profile", "id=in.(" + ids.join(",") + ")&select=id,nick") : [];
+  var nm = {}; profs.forEach(function (p) { nm[p.id] = p.nick; });
+  function draw2(cur) {
+    var left = cards.filter(function (c) { return SHOWN.indexOf(c.user_id) < 0; });
+    IP.app.innerHTML = '<div class="card"><h2>สุ่มเปิดใบดวง</h2><p>มีใบดวง ' + cards.length + " ใบ · เหลือยังไม่เปิด " + left.length + '</p><button class="full" id="rd"' + (left.length ? "" : " disabled") + '>🎲 สุ่มคนถัดไป</button><div id="rc">' + (cur ? dcard(cur.data, nm[cur.user_id]) : "") + "</div></div>";
+    $("rd").onclick = function () { var c = left[Math.floor(Math.random() * left.length)]; SHOWN.push(c.user_id); draw2(c); };
+  }
+  draw2(null);
+}
+boot().catch(function (e) { IP.err("ผิดพลาด: " + e.message); });
+</script></body></html>

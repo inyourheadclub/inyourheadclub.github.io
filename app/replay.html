@@ -1,0 +1,33 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คอร์สย้อนหลัง · In Your Head</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/app.css"></head><body>
+<header class="top"><h1>คอร์สย้อนหลัง</h1><p>ดูบทแรกฟรี · ปลดล็อกทั้งคอร์สครั้งเดียว</p></header>
+<main id="app"><div class="card">กำลังโหลด…</div></main>
+<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/qr.js"></script><script src="js/pp.js"></script><script src="js/page.js"></script>
+<script>
+var $ = IP.$, E = IP.E, B = IP.B, CODE = new URLSearchParams(location.search).get("c") || "replay-990", D = null;
+async function boot() {
+  if (!(await IP.init(false))) return;
+  D = await sb.rpc("lesson_list", { p_code: CODE });
+  if (!D) return IP.err("ไม่พบคอร์สนี้");
+  draw();
+}
+function draw() {
+  var p = D.product, own = D.owned, h = '<div class="card"><h2>' + E(p.title || "คอร์สย้อนหลัง") + "</h2>" +
+    (own ? '<div class="msg ok">ปลดล็อกทั้งคอร์สแล้ว ดูได้ทุกบท</div>' : "<p>บท 1–3 ดูฟรีได้เลย · บทอื่นปลดล็อกครั้งเดียว <b>" + B(p.price) + " บาท</b></p>") + "</div>";
+  D.lessons.forEach(function (l) {
+    var open = l.is_free || own;
+    h += '<div class="card"><h3>' + l.ord + ". " + E(l.title || "") + (l.is_free ? ' <span class="pill ok">ฟรี</span>' : own ? "" : ' <span class="pill">🔒</span>') + "</h3>" +
+      (open ? (l.video_id ? '<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube.com/embed/' + encodeURIComponent(l.video_id) + '?rel=0" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px" allowfullscreen></iframe></div>' : '<div class="msg info">คลิปบทนี้กำลังเตรียม เร็วๆ นี้</div>') : "<small>ปลดล็อกเพื่อดูบทนี้</small>") + "</div>";
+  });
+  if (!own) h += '<div class="card"><button class="full" id="buy">ปลดล็อกทั้งคอร์ส ' + B(p.price) + ' บาท</button><div id="paybox"></div>' + (IP.canBuy() ? "" : '<div class="msg info">ยังไม่เปิดขาย</div>') + "</div>";
+  h += '<div class="card"><h3>ซื้อคอร์สย้อนหลังไม่ได้สิทธิ์สมาชิก</h3><p class="mute">ระบบสมาชิก (ห้อง AI ดวง ถามตอบ) เป็นของคนที่มาเรียนสดในคลาสเสาร์ · ดูรอบที่เปิดได้ที่ด้านล่าง</p><a class="btn ghost full" href="class.html">ไปหน้าคลาสเสาร์</a></div>';
+  IP.app.innerHTML = h;
+  if (!own && $("buy")) { $("buy").disabled = !IP.canBuy(); $("buy").onclick = buy; }
+}
+function buy() {
+  if (!IP.ME) { IP.login('<p class="mute">เข้าสู่ระบบก่อน แล้วกลับมากดปลดล็อกอีกครั้ง</p>'); return; }
+  IP.payBox($("paybox"), { title: D.product.title || "คอร์สย้อนหลัง", amount: D.product.price, kind: "replay", product_id: D.product.id, onDone: function () { $("buy").style.display = "none"; } });
+}
+boot().catch(function (e) { IP.err("ผิดพลาด: " + e.message); });
+</script></body></html>

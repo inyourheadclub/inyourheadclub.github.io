@@ -1,0 +1,44 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ข้อมูลเกิด · In Your Head</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/app.css"></head><body>
+<header class="top"><h1>ทำใบดวงของคุณ</h1><p>กรอกครั้งเดียว · ถอนข้อมูลได้ทุกเมื่อ</p></header>
+<main id="app"><div class="card">กำลังโหลด…</div></main>
+<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/qr.js"></script><script src="js/pp.js"></script><script src="js/page.js"></script><script src="js/dcard.js"></script>
+<script>
+var $ = IP.$, E = IP.E, P = null, DC = null, OK = false;
+async function boot() {
+  if (!(await IP.init(true))) return;
+  var seats = await sb.q("seat", "user_id=eq." + IP.ME.id + "&status=eq.paid&limit=1");
+  var ent = await sb.q("subscription", "user_id=eq." + IP.ME.id + "&limit=1");
+  OK = seats.length > 0 || ent.length > 0 || IP.ME.is_admin;
+  P = IP.ME; DC = (await sb.q("destiny_card", "user_id=eq." + IP.ME.id))[0] || null;
+  draw();
+}
+function draw() {
+  var h = "";
+  if (!OK) h += '<div class="card"><div class="msg info">ฟอร์มนี้เปิดให้คนที่จองคลาสแล้ว (จ่ายผ่าน) · <a href="class.html">ไปจองคลาส</a></div></div>';
+  var locked = P.birth_edit_until && new Date(P.birth_edit_until) < new Date() && P.birth_date;
+  h += '<div class="card"><h2>วัน-เวลาเกิดของคุณ</h2>' +
+    '<label>ชื่อเล่น</label><input id="nk" value="' + E(P.nick || "") + '"><label>วันเกิด (ค.ศ. หรือเลือกจากปฏิทิน)</label><input type="date" id="bd" value="' + E(P.birth_date || "") + '"' + (locked ? " disabled" : "") + '>' +
+    '<label>เวลาเกิด (ไม่ทราบเว้นว่างได้ · ผังจะไม่มีเสายาม)</label><input type="time" id="bt" value="' + E((P.birth_time || "").slice(0, 5)) + '"' + (locked ? " disabled" : "") + ">" +
+    '<label class="chk"><input type="checkbox" id="pd"' + (P.pdpa_at ? " checked disabled" : "") + '><span>ยินยอมให้เก็บและใช้ข้อมูลวัน-เวลาเกิดของฉันเพื่อทำใบดวงและบริการในคลาส · ขอลบข้อมูลได้ทุกเมื่อ (ปุ่มด้านล่าง)</span></label>' +
+    '<button class="full" id="sv"' + (locked || !OK ? " disabled" : "") + '>บันทึก</button><div id="bm"></div>' +
+    (P.birth_date ? '<small class="mute">แก้ได้ภายใน 7 วันหลังกรอกครั้งแรก' + (P.birth_edit_until ? " (ถึง " + IP.dt(P.birth_edit_until) + ")" : "") + " · เกินนั้นแจ้งท่านพี่</small>" : "") + "</div>";
+  h += '<div class="card"><h2>ใบดวงของฉัน</h2>' + (DC && DC.checked_at ? dcard(DC.data, P.nick) : DC ? '<div class="msg info">ใบดวงทำเสร็จแล้ว รอท่านพี่ตรวจก่อนปล่อย (ประมาณก่อนวันเรียน)</div>' : P.birth_date ? '<div class="msg info">กำลังทำใบดวง ปกติไม่เกินครึ่งชั่วโมง</div>' : "<small>กรอกข้อมูลเกิดด้านบนก่อน</small>") + "</div>";
+  h += '<div class="card"><button class="ghost full" id="dl">ขอลบข้อมูลเกิดของฉัน</button></div>';
+  IP.app.innerHTML = h;
+  $("sv").onclick = async function () {
+    var bd = $("bd").value, bt = $("bt").value;
+    if (!bd) return IP.say("bm", "err", "ใส่วันเกิดก่อน");
+    if (!$("pd").checked) return IP.say("bm", "err", "ต้องติ๊กยินยอมก่อน");
+    this.disabled = true;
+    try {
+      var first = !P.birth_date, patch = { nick: $("nk").value.trim() || P.nick, birth_date: bd, birth_time: bt || null, pdpa_at: P.pdpa_at || new Date().toISOString(), pdpa_version: IP.S.pdpa_version || null };
+      await sb.upd("profile", "id=eq." + P.id, patch);
+      IP.ME = await sb.me(); P = IP.ME; DC = null; draw(); IP.say("bm", "ok", "บันทึกแล้ว ใบดวงจะพร้อมภายในไม่นาน");
+    } catch (e) { IP.say("bm", "err", e.message); this.disabled = false; }
+  };
+  $("dl").onclick = async function () { if (!confirm("ลบวัน-เวลาเกิดและใบดวงของคุณทั้งหมด?")) return; try { await sb.rpc("delete_my_data"); await boot(); } catch (e) { alert(e.message); } };
+}
+boot().catch(function (e) { IP.err("ผิดพลาด: " + e.message); });
+</script></body></html>

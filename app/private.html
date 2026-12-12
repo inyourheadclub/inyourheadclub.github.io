@@ -1,0 +1,26 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ปรึกษาส่วนตัว · In Your Head</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/app.css"></head><body>
+<header class="top"><h1>ปรึกษาส่วนตัว</h1><p>สำหรับเจ้าของธุรกิจที่อยากให้ท่านพี่ช่วยดูระบบโดยตรง</p></header>
+<main id="app"><div class="card">กำลังโหลด…</div></main>
+<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/page.js"></script>
+<script>
+var $ = IP.$;
+async function boot() {
+  if (!(await IP.init(false))) return;
+  IP.app.innerHTML = '<div class="card"><h2>ฟอร์มสมัคร</h2><p class="mute">ฟอร์มเท่านั้น ยังไม่มีการจ่ายเงิน · ท่านพี่ดูแล้วจะติดต่อกลับเองถ้าเหมาะสม</p>' +
+    '<label>ชื่อ</label><input id="nm"><label>ธุรกิจของคุณ (ทำอะไร กี่คน)</label><textarea id="bz"></textarea><label>งบที่พร้อมลงทุนกับเรื่องนี้ (โดยประมาณ)</label><input id="bg" placeholder="เช่น 20,000 / เดือน"><label>อยากให้ช่วยเรื่องอะไรเป็นพิเศษ</label><textarea id="nt"></textarea><label>ช่องทางติดต่อกลับ (LINE / เบอร์ / อีเมล)</label><input id="ct">' +
+    '<label class="chk"><input type="checkbox" id="ok"><span>ยินยอมให้เก็บข้อมูลนี้เพื่อติดต่อกลับเรื่องปรึกษา</span></label><button class="full" id="go">ส่งใบสมัคร</button><div id="m"></div></div>';
+  $("go").onclick = async function () {
+    var nm = $("nm").value.trim(), ct = $("ct").value.trim();
+    if (!nm || !ct) return IP.say("m", "err", "ใส่ชื่อและช่องทางติดต่อ");
+    if (!$("ok").checked) return IP.say("m", "err", "ต้องติ๊กยินยอมก่อน");
+    this.disabled = true;
+    try {
+      await sb.insMin("private_apply", { name: nm, business: $("bz").value.trim(), budget: $("bg").value.trim(), note: $("nt").value.trim() + "\nติดต่อ: " + ct, is_test: !!(IP.S.test_mode) });
+      IP.app.innerHTML = '<div class="card"><div class="msg ok">ส่งใบสมัครแล้ว ขอบคุณครับ ท่านพี่จะดูและติดต่อกลับ</div></div>';
+    } catch (e) { IP.say("m", "err", "ส่งไม่สำเร็จ: " + e.message); this.disabled = false; }
+  };
+}
+boot().catch(function (e) { IP.err("ผิดพลาด: " + e.message); });
+</script></body></html>

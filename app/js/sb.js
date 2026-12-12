@@ -36,6 +36,7 @@
   sb.logout = function () { save(null); location.reload(); };
   sb.q = function (table, qs) { return call("GET", "/rest/v1/" + table + (qs ? "?" + qs : "")); };
   sb.ins = function (table, obj) { return call("POST", "/rest/v1/" + table, obj); };
+  sb.insMin = function (table, obj) { return call("POST", "/rest/v1/" + table, obj, { Prefer: "return=minimal" }); };   // ฟอร์มสาธารณะ: ไม่มีสิทธิ์อ่านกลับ
   sb.upd = function (table, filter, obj) { return call("PATCH", "/rest/v1/" + table + "?" + filter, obj); };
   sb.del = function (table, filter) { return call("DELETE", "/rest/v1/" + table + "?" + filter); };
   sb.upsert = function (table, obj, onConflict) { return call("POST", "/rest/v1/" + table + (onConflict ? "?on_conflict=" + onConflict : ""), obj, { Prefer: "resolution=merge-duplicates,return=representation" }); };
