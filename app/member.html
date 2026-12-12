@@ -67,6 +67,7 @@ function view() {
   var h = '<ul class="steps">' + steps.map(function (s, i) { return '<li class="' + (i < cur ? "done" : i === cur ? "on" : "") + '">' + (i + 1) + ". " + s + "</li>"; }).join("") + "</ul>";
   if (ME.is_test) h += '<div class="msg info">บัญชีทดสอบ <span class="test">🧪 is_test</span></div>';
   h += '<div class="card" style="display:flex;align-items:center;justify-content:space-between"><b>' + E(ME.nick || ME.email) + '</b> <button class="ghost sm" id="lo">ออก</button></div>';
+  h += '<div id="pwbox"></div>';
   h += statusCard();
   h += pdpaCard(ok);
   if (ok) { h += slotsCard() + creditCard() + tiersCard(true) + addonCard() + '<div id="paybox"></div>' + paysCard(); }
@@ -200,6 +201,7 @@ function paysCard() {
 /* ---------- ผูกปุ่ม ---------- */
 function bind() {
   $("lo").onclick = sb.logout;
+  if ($("pwbox")) sb.pwBox($("pwbox"));
   if ($("pd")) { $("pd").onchange = function () { $("pdb").disabled = !this.checked; };
     $("pdb").onclick = async function () {
       try { await sb.upd("profile", "id=eq." + ME.id, { nick: $("nick").value.trim() || ME.nick, pdpa_at: new Date().toISOString(), pdpa_version: S.pdpa_version || "v1" }); ME = await sb.me(); view(); } catch (e) { say("pm", "err", "บันทึกไม่สำเร็จ: " + e.message); }

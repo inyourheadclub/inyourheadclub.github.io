@@ -15,11 +15,7 @@
     if (need && !IP.ME) { IP.login(); return false; }
     return true;
   };
-  IP.login = function (extra) {
-    IP.app.innerHTML = '<div class="card"><h2>เข้าสู่ระบบ</h2><p>เข้าครั้งเดียว ใช้ได้ทุกหน้า</p>' + (window.IYH_GOOGLE ? '<button class="full" id="g">เข้าด้วย Google</button><h3>หรือรับลิงก์ทางอีเมล</h3>' : "<h3>รับลิงก์เข้าระบบทางอีเมล</h3>") + '<input id="em" type="email" placeholder="อีเมลของคุณ"><button class="ghost full" id="ml" style="margin-top:8px">ส่งลิงก์เข้าระบบ</button><div id="lm"></div></div>' + (extra || "");
-    if (IP.$("g")) IP.$("g").onclick = sb.loginGoogle;
-    IP.$("ml").onclick = async function () { var em = IP.$("em").value.trim(); if (!/^\S+@\S+\.\S+$/.test(em)) return IP.say("lm", "err", "กรอกอีเมลของคุณก่อน แล้วกดส่งลิงก์อีกครั้ง"); try { await sb.loginEmail(em); IP.say("lm", "ok", "ส่งลิงก์แล้ว เช็กอีเมลแล้วกดลิงก์ได้เลย"); } catch (e) { IP.say("lm", "err", e.message); } };
-  };
+  IP.login = function (extra) { sb.loginForm(IP.app, "เข้าสู่ระบบ", extra); };
   IP.dt = function (s) { return s ? new Date(s).toLocaleDateString("th-TH", { dateStyle: "long" }) : "-"; };
 
   /* กล่องจ่ายเงิน: รูป QR + แนบสลิป + บันทึก payment (แอดมินกดอนุมัติ) */

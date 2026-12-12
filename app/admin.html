@@ -13,8 +13,7 @@ function test(r) { return r.is_test ? ' <span class="test">🧪</span>' : ""; }
 
 async function boot() {
   if (!sb.ready) { app.innerHTML = '<div class="card"><div class="msg info">ยังไม่ได้ตั้งค่าฐานข้อมูล</div></div>'; return; }
-  if (!sb.loggedIn()) { app.innerHTML = '<div class="card"><h2>เข้าสู่ระบบแอดมิน</h2><button class="full" id="g">เข้าด้วย Google</button><h3>หรือลิงก์อีเมล</h3><input id="em" type="email" placeholder="อีเมล"><button class="ghost full" id="ml" style="margin-top:8px">ส่งลิงก์</button><div id="lm"></div></div>';
-    $("g").onclick = sb.loginGoogle; $("ml").onclick = async function () { var em = $("em").value.trim(); if (!/^\S+@\S+\.\S+$/.test(em)) return say("lm", "err", "กรอกอีเมลก่อน"); try { await sb.loginEmail(em); say("lm", "ok", "ส่งลิงก์แล้ว"); } catch (e) { say("lm", "err", e.message); } }; return; }
+  if (!sb.loggedIn()) { sb.loginForm(app, "เข้าสู่ระบบแอดมิน"); return; }
   ME = await sb.me();
   if (!ME || !ME.is_admin) { app.innerHTML = '<div class="card"><div class="msg err">บัญชีนี้ไม่มีสิทธิ์แอดมิน</div><button class="ghost" onclick="sb.logout()">ออก</button></div>'; return; }
   await load(); draw();
@@ -30,7 +29,8 @@ function who(id) { var p = D.pm[id]; return p ? E(p.nick || p.email || id.slice(
 function draw() {
   var pend = D.pay.filter(function (p) { return p.status === "pending"; }).length, pq = D.q.filter(function (q) { return q.status === "pending"; }).length;
   var tabs = [["ov", "ภาพรวม"], ["sl", "สลิป" + (pend ? " (" + pend + ")" : "")], ["mb", "สมาชิก"], ["pr", "ราคา/ค่าตั้ง"], ["qq", "คิวคำถามดวง" + (pq ? " (" + pq + ")" : "")], ["cl", "คลาส"], ["rp", "คอร์สย้อนหลัง"], ["ts", "ทดสอบ"]];
-  app.innerHTML = '<div class="tabs">' + tabs.map(function (t) { return '<button class="' + (TAB === t[0] ? "on" : "") + '" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '</div><div id="pane"></div><div id="gm"></div>';
+  app.innerHTML = '<div class="tabs">' + tabs.map(function (t) { return '<button class="' + (TAB === t[0] ? "on" : "") + '" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '</div><div id="pane"></div><div id="gm"></div><div id="pwbox" style="margin-top:12px"></div>';
+  sb.pwBox(document.getElementById("pwbox"));
   document.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { TAB = b.dataset.tab; OPEN = null; draw(); }; });
   Promise.resolve(({ ov: ov, sl: slips, mb: members, pr: prices, qq: queue, cl: klass, rp: replay, ts: testTab })[TAB]()).catch(function (e) { say("gm", "err", e.message); });
 }

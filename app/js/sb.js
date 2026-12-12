@@ -34,6 +34,48 @@
   sb.uid = function () { var s = ses(); return s ? uidOf(s.access_token) : null; };
   sb.loginGoogle = function () { location.href = C.url + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.href.split("#")[0]); };
   sb.loginEmail = function (email) { return call("POST", "/auth/v1/otp", { email: email, create_user: true, options: { emailRedirectTo: location.href.split("#")[0] } }); };
+  // ล็อกอินด้วยรหัสผ่าน (ไม่ต้องรอเมล · ลิงก์เมลฟรีส่งได้แค่ ~2 ฉบับ/ชม.)
+  async function authPost(path, body, method) {
+    var t = method === "PUT" ? await token() : null;
+    var h = { apikey: C.anon, "Content-Type": "application/json" }; if (t) h.Authorization = "Bearer " + t;
+    var r = await fetch(C.url + path, { method: method || "POST", headers: h, body: JSON.stringify(body) });
+    var j = await r.json().catch(function () { return {}; });
+    if (!r.ok) {
+      var m = j.msg || j.message || j.error_description || j.error || "";
+      if (/invalid login/i.test(m)) m = "อีเมลหรือรหัสผ่านไม่ถูก (ยังไม่เคยตั้งรหัส กด \"สมัคร / ตั้งรหัสใหม่\")";
+      else if (/already|registered/i.test(m)) m = "อีเมลนี้มีบัญชีแล้ว · ใช้ปุ่ม \"ส่งลิงก์เข้าระบบ\" เข้าครั้งแรก แล้วตั้งรหัสผ่านในหน้าสมาชิก";
+      else if (/password/i.test(m) && /short|least|characters/i.test(m)) m = "รหัสผ่านสั้นไป ใช้อย่างน้อย 8 ตัว";
+      else if (/rate limit|too many/i.test(m)) m = "ขอบ่อยเกินไป รอสักครู่แล้วลองใหม่";
+      throw new Error(m || ("ผิดพลาด " + r.status));
+    }
+    return j;
+  }
+  sb.loginPassword = async function (email, pw) { var s = await authPost("/auth/v1/token?grant_type=password", { email: email, password: pw }); save(s); return s; };
+  sb.signUp = async function (email, pw) {
+    var j = await authPost("/auth/v1/signup", { email: email, password: pw, options: { emailRedirectTo: location.href.split("#")[0] } });
+    if (j.access_token) { save(j); return "in"; }
+    return "mail";   // ฐานยังเปิดให้ยืนยันอีเมลก่อน
+  };
+  sb.setPassword = function (pw) { return authPost("/auth/v1/user", { password: pw }, "PUT"); };
+  // ฟอร์มล็อกอินมาตรฐาน (หน้าลูกค้า + แอดมิน ใช้ตัวเดียวกัน) · title = หัวข้อ
+  sb.loginForm = function (box, title, extra) {
+    var $ = function (i) { return document.getElementById(i); };
+    box.innerHTML = '<div class="card"><h2>' + (title || "เข้าสู่ระบบ") + '</h2><p>เข้าครั้งเดียว ใช้ได้ทุกหน้า</p>' + (window.IYH_GOOGLE ? '<button class="full" id="g">เข้าด้วย Google</button><h3>หรือใช้อีเมล</h3>' : "") +
+      '<input id="em" type="email" autocomplete="email" placeholder="อีเมลของคุณ"><input id="pw" type="password" autocomplete="current-password" placeholder="รหัสผ่าน (อย่างน้อย 8 ตัว)" style="margin-top:8px">' +
+      '<button class="full" id="li" style="margin-top:8px">เข้าสู่ระบบ</button><button class="ghost full" id="su" style="margin-top:8px">สมัคร / ตั้งรหัสใหม่ (ครั้งแรก)</button>' +
+      '<button class="ghost full" id="ml" style="margin-top:8px">ไม่มีรหัส? ส่งลิงก์เข้าระบบทางอีเมล</button><div id="lm"></div></div>' + (extra || "");
+    var say = function (k, m) { var e = $("lm"); e.className = "msg " + k; e.textContent = m; };
+    var mail = function () { var v = $("em").value.trim(); return /^\S+@\S+\.\S+$/.test(v) ? v : (say("err", "กรอกอีเมลของคุณก่อน"), null); };
+    if ($("g")) $("g").onclick = sb.loginGoogle;
+    $("li").onclick = async function () { var em = mail(), pw = $("pw").value; if (!em) return; if (!pw) return say("err", "ใส่รหัสผ่านก่อน"); this.disabled = true; try { await sb.loginPassword(em, pw); location.reload(); } catch (e) { say("err", e.message); this.disabled = false; } };
+    $("su").onclick = async function () { var em = mail(), pw = $("pw").value; if (!em) return; if (pw.length < 8) return say("err", "ตั้งรหัสผ่านอย่างน้อย 8 ตัวในช่องรหัสผ่านก่อน"); this.disabled = true; try { var r = await sb.signUp(em, pw); if (r === "in") location.reload(); else { say("ok", "สมัครแล้ว เช็กอีเมลกดยืนยัน 1 ครั้ง แล้วกลับมาเข้าด้วยรหัสผ่านนี้"); this.disabled = false; } } catch (e) { say("err", e.message); this.disabled = false; } };
+    $("ml").onclick = async function () { var em = mail(); if (!em) return; try { await sb.loginEmail(em); say("ok", "ส่งลิงก์แล้ว เช็กอีเมลแล้วกดลิงก์ได้เลย"); } catch (e) { say("err", e.message); } };
+  };
+  // กล่องตั้ง/เปลี่ยนรหัสผ่านหลังล็อกอิน (ใส่ในหน้า member/admin)
+  sb.pwBox = function (box) {
+    box.innerHTML = '<div class="card"><h3>🔑 ตั้ง/เปลี่ยนรหัสผ่าน</h3><p class="mute">ตั้งไว้ครั้งเดียว ครั้งต่อไปเข้าด้วยอีเมล + รหัสผ่าน ไม่ต้องรอลิงก์</p><input id="np" type="password" autocomplete="new-password" placeholder="รหัสผ่านใหม่ อย่างน้อย 8 ตัว"><button class="ghost full" id="npb" style="margin-top:8px">บันทึกรหัสผ่าน</button><div id="npm"></div></div>';
+    document.getElementById("npb").onclick = async function () { var m = document.getElementById("npm"), v = document.getElementById("np").value; if (v.length < 8) { m.className = "msg err"; m.textContent = "อย่างน้อย 8 ตัว"; return; } try { await sb.setPassword(v); m.className = "msg ok"; m.textContent = "ตั้งรหัสผ่านแล้ว"; document.getElementById("np").value = ""; } catch (e) { m.className = "msg err"; m.textContent = e.message; } };
+  };
   sb.logout = function () { save(null); location.reload(); };
   sb.q = function (table, qs) { return call("GET", "/rest/v1/" + table + (qs ? "?" + qs : "")); };
   sb.ins = function (table, obj) { return call("POST", "/rest/v1/" + table, obj); };
