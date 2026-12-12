@@ -30,7 +30,7 @@ function draw() {
     h += '<div id="paybox"></div></div>';
   }
   h += '<div class="card"><h2>รอบที่เปิดจอง</h2>';
-  if (!ROUNDS.length) h += '<div class="msg info">ยังไม่มีรอบที่เปิดจอง รอท่านพี่ประกาศ</div>';
+  if (!ROUNDS.length) h += '<div class="msg info">รุ่นแรกเปิดเสาร์หน้า · ยังไม่มีรอบที่เปิดจองตอนนี้ รอท่านพี่ประกาศวัน</div>' + (IP.ME ? "" : '<button class="ghost full" id="lg">เข้าสู่ระบบ (ผู้ทดลองต้องเข้าก่อนจึงเห็นรอบทดสอบ)</button>');
   ROUNDS.forEach(function (r) {
     var left = r.seats - r.taken, full = left <= 0;
     h += '<div class="tier' + (PICK === r.class_date ? " sel" : "") + '"><b>' + IP.dt(r.class_date) + "</b>" + (r.title ? "<br>" + E(r.title) : "") +
@@ -42,8 +42,9 @@ function draw() {
     h += '<h3>จองรอบ ' + IP.dt(PICK) + '</h3><label>ชื่อเพื่อนที่มาด้วย (ไม่บังคับ · พิมพ์ทีละบรรทัด · มาคนเดียวเว้นว่าง)</label><textarea id="fr" placeholder="เช่น พี่ข้าว"></textarea><div id="tot"></div><button class="full" id="bk">ยืนยันจอง</button><div id="bm"></div>';
   }
   h += "</div>";
-  h += '<div class="card"><small class="mute">เพื่อเป็นแนวทาง ไม่ใช่การรับประกันผล · จองแล้วกดจ่ายเงินภายใน 48 ชม. ไม่งั้นท่านพี่อาจปล่อยที่นั่ง</small></div>';
+  h += '<div class="card"><small class="mute">เพื่อเป็นแนวทาง ไม่ใช่การรับประกันผล · จองแล้วต้องจ่ายและส่งสลิปภายใน 6 ชม. ไม่งั้นระบบจะปล่อยสิทธิ์ให้ท่านอื่นโดยอัตโนมัติ · ถ้ารอบเต็มก่อน ต้องรอจองเสาร์ถัดไป และราคาจะปรับขึ้นราว 35% ทุกรอบ จนถึงราคาเต็ม 15,900 บาท</small></div>';
   IP.app.innerHTML = h;
+  if ($("lg")) $("lg").onclick = function () { IP.login(); };
   document.querySelectorAll("[data-pick]").forEach(function (b) { b.onclick = function () { if (!IP.ME) return IP.login('<p class="mute">เข้าสู่ระบบก่อน แล้วกลับมาเลือกรอบ</p>'); PICK = b.dataset.pick; draw(); $("fr") && $("fr").scrollIntoView({ behavior: "smooth" }); }; });
   document.querySelectorAll("[data-cx]").forEach(function (b) { b.onclick = async function () { try { await sb.rpc("cancel_seat", { p_seat: b.dataset.cx }); await boot(); } catch (e) { alert(e.message); } }; });
   document.querySelectorAll("[data-pay]").forEach(function (b) { b.onclick = function () { var s = MINE.find(function (x) { return x.id === b.dataset.pay; }); IP.payBox($("paybox"), { title: "คลาสเสาร์ " + IP.dt(s.class_date), amount: s.price, kind: "class", seat_id: s.id, onDone: function () { setTimeout(boot, 1500); } }); }; });

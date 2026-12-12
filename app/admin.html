@@ -14,7 +14,7 @@ function test(r) { return r.is_test ? ' <span class="test">🧪</span>' : ""; }
 async function boot() {
   if (!sb.ready) { app.innerHTML = '<div class="card"><div class="msg info">ยังไม่ได้ตั้งค่าฐานข้อมูล</div></div>'; return; }
   if (!sb.loggedIn()) { app.innerHTML = '<div class="card"><h2>เข้าสู่ระบบแอดมิน</h2><button class="full" id="g">เข้าด้วย Google</button><h3>หรือลิงก์อีเมล</h3><input id="em" type="email" placeholder="อีเมล"><button class="ghost full" id="ml" style="margin-top:8px">ส่งลิงก์</button><div id="lm"></div></div>';
-    $("g").onclick = sb.loginGoogle; $("ml").onclick = async function () { try { await sb.loginEmail($("em").value.trim()); say("lm", "ok", "ส่งลิงก์แล้ว"); } catch (e) { say("lm", "err", e.message); } }; return; }
+    $("g").onclick = sb.loginGoogle; $("ml").onclick = async function () { var em = $("em").value.trim(); if (!/^\S+@\S+\.\S+$/.test(em)) return say("lm", "err", "กรอกอีเมลก่อน"); try { await sb.loginEmail(em); say("lm", "ok", "ส่งลิงก์แล้ว"); } catch (e) { say("lm", "err", e.message); } }; return; }
   ME = await sb.me();
   if (!ME || !ME.is_admin) { app.innerHTML = '<div class="card"><div class="msg err">บัญชีนี้ไม่มีสิทธิ์แอดมิน</div><button class="ghost" onclick="sb.logout()">ออก</button></div>'; return; }
   await load(); draw();

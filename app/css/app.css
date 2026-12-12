@@ -44,3 +44,4 @@ tr.tap{cursor:pointer}tr.tap:active{background:#f0ece4}
 img.slip{max-width:100%;border-radius:10px;border:1px solid var(--line)}
 [hidden]{display:none!important}
 @media(prefers-color-scheme:dark){:root{--bg:#161412;--cream:#211E1B;--line:#3A3631;--ink:#F2EEE8;--mute:#A8A39B}input,select,textarea,.tier,.kpi>div,.steps li,.tabs button,button.ghost{background:#2A2622;color:var(--ink)}button.ghost{color:#E58A90;border-color:#E58A90}}
+#g{display:none!important} /* ปิดปุ่ม Google จนกว่าจะตั้งผู้ให้บริการใน Supabase (ท่านพี่สั่งเลื่อน) */

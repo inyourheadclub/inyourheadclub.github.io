@@ -18,7 +18,7 @@ function draw() {
     (own ? '<div class="msg ok">ปลดล็อกทั้งคอร์สแล้ว ดูได้ทุกบท</div>' : "<p>บท 1–3 ดูฟรีได้เลย · บทอื่นปลดล็อกครั้งเดียว <b>" + B(p.price) + " บาท</b></p>") + "</div>";
   D.lessons.forEach(function (l) {
     var open = l.is_free || own;
-    h += '<div class="card"><h3>' + l.ord + ". " + E(l.title || "") + (l.is_free ? ' <span class="pill ok">ฟรี</span>' : own ? "" : ' <span class="pill">🔒</span>') + "</h3>" +
+    h += '<div class="card"><h3>' + E(l.title || "") + (l.is_free ? ' <span class="pill ok">ฟรี</span>' : own ? "" : ' <span class="pill">🔒</span>') + "</h3>" +
       (open && l.video_id ? '<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube.com/embed/' + encodeURIComponent(l.video_id) + '?rel=0" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:10px" allowfullscreen></iframe></div>' : soon(l, open)) + "</div>";
   });
   if (!own) h += '<div class="card"><button class="full" id="buy">ปลดล็อกทั้งคอร์ส ' + B(p.price) + ' บาท</button><div id="paybox"></div>' + (IP.canBuy() ? "" : '<div class="msg info">ยังไม่เปิดขาย</div>') + "</div>";
@@ -28,7 +28,7 @@ function draw() {
 }
 function soon(l, open) {
   // ยังไม่มีคลิป = กรอบ 16:9 "เร็วๆ นี้" ให้เห็นหน้าตาคอร์สจริง · บทล็อก = กรอบจาง + 🔒
-  return '<div class="soon' + (open ? "" : " lock") + '"><span class="n">บท ' + l.ord + '</span><b>' + (open ? "🎬 เร็วๆ นี้" : "🔒 ปลดล็อกเพื่อดู") + "</b><small>" + (l.video_id ? "" : "คลิปกำลังเตรียม") + "</small></div>";
+  return '<div class="soon' + (open ? "" : " lock") + '"><span class="n">' + E((l.title || "").split(" ").slice(0, 2).join(" ").replace(/^บท (\D)/, "บท $1").slice(0, 8)) + '</span><b>' + (open ? "🎬 เร็วๆ นี้" : "🔒 ปลดล็อกเพื่อดู") + "</b><small>" + (l.video_id ? "" : "คลิปกำลังเตรียม") + "</small></div>";
 }
 function buy() {
   if (!IP.ME) { IP.login('<p class="mute">เข้าสู่ระบบก่อน แล้วกลับมากดปลดล็อกอีกครั้ง</p>'); return; }
