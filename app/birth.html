@@ -41,4 +41,5 @@ function draw() {
   $("dl").onclick = async function () { if (!confirm("ลบวัน-เวลาเกิดและใบดวงของคุณทั้งหมด?")) return; try { await sb.rpc("delete_my_data"); await boot(); } catch (e) { alert(e.message); } };
 }
 boot().catch(function (e) { IP.err("ผิดพลาด: " + e.message); });
-</script></body></html>
+</script><script src="js/guide.js"></script>
+</body></html>

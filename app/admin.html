@@ -163,4 +163,5 @@ async function testTab() {
   $("rs").onclick = async function () { if (!confirm("ล้างข้อมูลทดสอบทั้งหมด? (ลบเฉพาะที่มีป้าย 🧪)")) return; try { var r = await sb.rpc("reset_test_data"); say("gm", "ok", "ล้างแล้ว: " + JSON.stringify(r)); await load(); testTab(); } catch (e) { say("gm", "err", e.message); } };
 }
 boot().catch(function (e) { app.innerHTML = '<div class="card"><div class="msg err">ผิดพลาด: ' + E(e.message) + "</div></div>"; });
-</script></body></html>
+</script><script src="js/guide.js"></script>
+</body></html>
