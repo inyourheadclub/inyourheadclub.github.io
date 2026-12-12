@@ -23,11 +23,10 @@
   // box: element ที่จะใส่ QR หรือข้อความ "ยังไม่เปิดรับโอน"
   window.pp = {
     payload: payload, crc16: crc16,
+    // 12 ธ.ค. 69 ท่านพี่สั่ง: ใช้รูป QR รับเงินจากแอปกสิกร (ไม่ใช้เลขพร้อมเพย์) · ลูกค้าพิมพ์ยอดเองตอนสแกน · แอดมินกดยืนยันสลิป
     render: function (box, id, amount) {
-      var p = payload(id, amount);
-      if (!p) { box.innerHTML = '<div class="msg info">ยังไม่เปิดรับโอน รอแอดมินยืนยัน</div>'; return false; }
-      box.innerHTML = '<canvas class="qr"></canvas><small class="mute">สแกนจ่ายยอด ' + Number(amount).toLocaleString("th-TH") + ' บาท แล้วแนบสลิปด้านล่าง</small>';
-      draw(box.querySelector("canvas"), p); return true;
+      box.innerHTML = '<img class="qr" src="img/promptpay-qr.jpg" alt="QR พร้อมเพย์" style="max-width:260px;width:100%;height:auto;border-radius:8px"><small class="mute">สแกนแล้วโอนยอด ' + Number(amount).toLocaleString("th-TH") + ' บาท แล้วแนบสลิปด้านล่าง</small>';
+      return true;
     }
   };
 })();

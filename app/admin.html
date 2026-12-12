@@ -47,7 +47,7 @@ function ov() {
   var h = '<div class="card"><h2>สรุป</h2><p>สมาชิกใช้งาน ' + act + ' · ค้าง ' + od + ' · สลิปรอตรวจ ' + pend + ' · รายรับเดือนนี้ ' + B(inM) + ' บาท</p>' +
     '<div class="kpi"><div><b style="color:var(--ok)">' + act + '</b>สมาชิก 🟢</div><div><b style="color:var(--warn)">' + (od + pend) + '</b>ค้าง/รอ 🟠</div><div><b>' + B(inM) + '</b>รายรับเดือนนี้</div></div></div>';
   h += '<div class="card"><h3>แตะดูลึก</h3><details><summary>รายรับทั้งปี ' + y + '</summary><p>' + B(inY) + ' บาท (' + real.length + ' ครั้ง) · ' + vat.toFixed(1) + '% ของเส้น VAT 1.8 ล้าน</p><small>เตือนที่ 85% (≈1,530,000) · นับรวมทุกช่องทาง · แจ้งอย่างเดียว</small></details>' +
-    '<details><summary>ตั้งค่าตอนนี้</summary><p>เปิดขายจริง: ' + (val("sales_open") === true ? "เปิด" : "ปิด") + ' · โหมดทดสอบ: ' + (val("test_mode") === true ? "เปิด" : "ปิด") + ' · เลขพร้อมเพย์: ' + (val("promptpay_id") ? "ใส่แล้ว" : "ยังว่าง (QR ไม่ขึ้น)") + "</p></details></div>";
+    '<details><summary>ตั้งค่าตอนนี้</summary><p>เปิดขายจริง: ' + (val("sales_open") === true ? "เปิด" : "ปิด") + ' · โหมดทดสอบ: ' + (val("test_mode") === true ? "เปิด" : "ปิด") + ' · รับเงิน: รูป QR กสิกร (แอดมินกดยืนยันสลิปเอง)</p></details></div>";
   $("pane").innerHTML = h;
 }
 function val(k) { var r = D.set.find(function (s) { return s.key === k; }); return r ? r.value : undefined; }
