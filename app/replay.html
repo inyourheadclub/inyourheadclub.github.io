@@ -28,7 +28,7 @@ function draw() {
 }
 function soon(l, open) {
   // ยังไม่มีคลิป = กรอบ 16:9 "เร็วๆ นี้" ให้เห็นหน้าตาคอร์สจริง · บทล็อก = กรอบจาง + 🔒
-  return '<div class="soon' + (open ? "" : " lock") + '"><span class="n">' + E((l.title || "").split(" ").slice(0, 2).join(" ").replace(/^บท (\D)/, "บท $1").slice(0, 8)) + '</span><b>' + (open ? "🎬 เร็วๆ นี้" : "🔒 ปลดล็อกเพื่อดู") + "</b><small>" + (l.video_id ? "" : "คลิปกำลังเตรียม") + "</small></div>";
+  return '<div class="soon' + (open ? "" : " lock") + '"><span class="n">' + E(((l.title || "").match(/^(บท \d+|[\d.]+)/) || ["บท " + l.ord])[0]) + '</span><b>' + (open ? "🎬 เร็วๆ นี้" : "🔒 ปลดล็อกเพื่อดู") + "</b><small>" + (l.video_id ? "" : "คลิปกำลังเตรียม") + "</small></div>";
 }
 function buy() {
   if (!IP.ME) { IP.login('<p class="mute">เข้าสู่ระบบก่อน แล้วกลับมากดปลดล็อกอีกครั้ง</p>'); return; }
