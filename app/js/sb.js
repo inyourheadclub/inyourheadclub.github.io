@@ -22,7 +22,8 @@
   function uidOf(t) { try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub; } catch (e) { return null; } }
   async function call(method, path, body, extra) {
     var t = await token();
-    var h = Object.assign({ apikey: C.anon, Authorization: "Bearer " + (t || C.anon), "Content-Type": "application/json", Prefer: "return=representation" }, extra || {});
+    var h = Object.assign({ apikey: C.anon, "Content-Type": "application/json", Prefer: "return=representation" }, extra || {});
+    if (t) h.Authorization = "Bearer " + t; else if (!/^sb_/.test(C.anon)) h.Authorization = "Bearer " + C.anon; /* กุญแจ sb_publishable ไม่ใช่ JWT ห้ามส่งเป็น Bearer */
     var r = await fetch(C.url + path, { method: method, headers: h, body: body === undefined ? undefined : (body instanceof Blob ? body : JSON.stringify(body)) });
     var txt = await r.text(), j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) { j = txt; }
     if (!r.ok) throw new Error((j && (j.message || j.msg || j.error_description || j.error)) || ("ผิดพลาด " + r.status));
