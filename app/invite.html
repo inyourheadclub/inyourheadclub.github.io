@@ -1,0 +1,36 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คำเชิญกรอกวันเกิด · In Your Head</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/app.css"></head><body>
+<header class="top"><h1>คำเชิญกรอกข้อมูลดวง</h1><p>กรอกเอง ยินยอมเอง ถอนได้ทุกเมื่อ</p></header>
+<main id="app"><div class="card">กำลังโหลด…</div></main>
+<script src="js/config.js"></script><script src="js/sb.js"></script>
+<script>
+var E = sb.esc, app = document.getElementById("app"), T = new URLSearchParams(location.search).get("t"), $ = function (i) { return document.getElementById(i); };
+function say(id, c, t) { $(id).innerHTML = t ? '<div class="msg ' + c + '">' + E(t) + "</div>" : ""; }
+async function boot() {
+  if (!sb.ready || !T) { app.innerHTML = '<div class="card"><div class="msg err">ลิงก์ไม่ถูกต้อง</div></div>'; return; }
+  var info; try { info = await sb.rpc("invite_info", { tok: T }); } catch (e) { info = null; }
+  if (!info) { app.innerHTML = '<div class="card"><div class="msg err">ลิงก์นี้หมดอายุหรือถูกยกเลิกแล้ว · ขอลิงก์ใหม่จากคนที่ชวนคุณ</div></div>'; return; }
+  if (info.filled) return done(info);
+  app.innerHTML = '<div class="card"><h2>' + E(info.owner || "เพื่อนร่วมงานของคุณ") + ' ชวนคุณกรอกข้อมูลดวง</h2>' +
+    '<p style="font-size:14px"><b>ใช้ทำอะไร</b> ดูจุดแข็ง งานที่ถนัด และวิธีทำงานร่วมกันของคุณ (เป็นแนวทาง ไม่ใช่การตัดสินหรือรับประกันผล) · <b>เก็บนานแค่ไหน</b> จนกว่าคุณถอนยินยอม หรือเจ้าของบัญชียกเลิกช่อง · <b>ใครเห็น</b> เจ้าของบัญชีที่ชวนคุณ และผู้ดูแลระบบ · <b>ถอนได้</b> กดปุ่มถอนหลังบันทึก ข้อมูลเกิดจะถูกลบทันที</p>' +
+    '<label>ชื่อ</label><input id="nm" maxlength="40"><div class="row"><div><label>วันเกิด</label><input type="date" id="bd"></div><div><label>เวลาเกิด (ไม่ทราบเว้นว่าง)</label><input type="time" id="bt"></div></div>' +
+    '<label class="chk"><input type="checkbox" id="cs"><span>ฉันยินยอมให้เก็บและใช้ข้อมูลนี้ตามที่บอกข้างบน</span></label><button class="full" id="go" disabled>ยืนยันและส่ง</button><div id="m"></div></div>';
+  $("cs").onchange = function () { $("go").disabled = !this.checked; };
+  $("go").onclick = async function () {
+    var nm = $("nm").value.trim(), bd = $("bd").value; if (!nm || !bd) return say("m", "err", "กรอกชื่อและวันเกิด");
+    this.disabled = true;
+    try { await sb.rpc("invite_submit", { tok: T, p_name: nm, p_date: bd, p_time: $("bt").value || null, p_consent: true }); done({ owner: info.owner }); } catch (e) { say("m", "err", e.message); this.disabled = false; }
+  };
+}
+function done(info) {
+  app.innerHTML = '<div class="card"><h2>บันทึกแล้ว ขอบคุณครับ</h2><p>' + E(info.owner || "เจ้าของบัญชี") + ' จะเห็นข้อมูลนี้ในช่องดวงของเขา</p>' +
+    '<p>อยากรู้ธาตุของตัวเองด้วย? สมัครสมาชิกเริ่มที่ 199 บาท/เดือน</p><a class="btn full" href="member.html">ดูขั้นสมาชิก</a>' +
+    '<h3>ถอนยินยอม</h3><small>ถ้าเปลี่ยนใจ กดปุ่มนี้ ข้อมูลเกิดของคุณจะถูกลบทันที</small><br><button class="ghost full" id="wd" style="margin-top:8px">ถอนยินยอมและลบข้อมูลของฉัน</button><div id="m"></div></div>';
+  $("wd").onclick = async function () {
+    if (!confirm("ลบข้อมูลเกิดของคุณทันที?")) return;
+    try { await sb.rpc("invite_withdraw", { tok: T }); app.innerHTML = '<div class="card"><div class="msg ok">ลบข้อมูลของคุณแล้ว</div></div>'; } catch (e) { say("m", "err", e.message); }
+  };
+}
+boot().catch(function (e) { app.innerHTML = '<div class="card"><div class="msg err">ผิดพลาด: ' + E(e.message) + "</div></div>"; });
+</script></body></html>

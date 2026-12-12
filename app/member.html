@@ -1,0 +1,246 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สมาชิก · In Your Head</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/app.css">
+</head><body>
+<header class="top"><h1>สมาชิก In Your Head</h1><p>ระบบธุรกิจ + ดวง ในที่เดียว · เริ่มที่ 199 บาท/เดือน</p></header>
+<main id="app"><div class="card">กำลังโหลด…</div></main>
+<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/qr.js"></script><script src="js/pp.js"></script>
+<script>
+var S = {}, ME = null, TIERS = [], FEAT = [], ADDONS = [], SUB = null, PAYS = [], SLOTS = [], CRED = 0, QS = [], SLOTN = 0, pick = null;
+var $ = function (id) { return document.getElementById(id); }, E = sb.esc, B = sb.baht;
+var app = $("app");
+
+function say(id, cls, t) { var el = $(id); if (el) el.innerHTML = t ? '<div class="msg ' + cls + '">' + E(t) + '</div>' : ""; }
+function canBuy() { return S.sales_open === true || S.test_mode === true || (ME && ME.is_admin); }
+
+async function boot() {
+  if (!sb.ready) { app.innerHTML = '<div class="card"><div class="msg info">ระบบสมาชิกยังไม่เปิด (ยังไม่ได้ตั้งค่าฐานข้อมูล)</div></div>'; return; }
+  try { S = await sb.settings(); } catch (e) { app.innerHTML = '<div class="card"><div class="msg err">เชื่อมระบบไม่ได้ ลองใหม่อีกครั้ง</div></div>'; return; }
+  await loadPublic();
+  if (!sb.loggedIn()) return loginView();
+  ME = await sb.me();
+  if (!ME) { sb.logout(); return; }
+  await loadMine(); view();
+}
+async function loadPublic() {
+  TIERS = await sb.q("tier", "active=eq.true&is_draft=eq.false&order=sort");
+  FEAT = await sb.q("tier_feature", "order=tier_code");
+  ADDONS = await sb.q("addon", "active=eq.true&order=sort");
+}
+async function loadMine() {
+  var u = ME.id;
+  var r = await Promise.all([sb.q("subscription", "user_id=eq." + u), sb.q("payment", "user_id=eq." + u + "&order=created_at.desc"),
+    sb.q("horoscope_profile", "owner_user_id=eq." + u + "&order=slot_no"), sb.rpc("credit_balance", { uid: u }), sb.q("question", "user_id=eq." + u + "&order=created_at.desc"), sb.rpc("my_slot_count", { uid: u })]);
+  SUB = r[0][0] || null; PAYS = r[1]; SLOTS = r[2]; CRED = r[3]; QS = r[4]; SLOTN = r[5];
+}
+
+/* ---------- 1 เข้า ---------- */
+function loginView() {
+  app.innerHTML = '<div class="card"><h2>เข้าสู่ระบบ</h2><p>เข้าครั้งเดียว ได้ทั้งคลาสวิดีโอ ห้อง AI และดวงของคุณ</p>' +
+    '<button class="full" id="g">เข้าด้วย Google</button>' +
+    '<h3>หรือรับลิงก์ทางอีเมล</h3><input id="em" type="email" placeholder="อีเมลของคุณ"><button class="ghost full" id="ml" style="margin-top:8px">ส่งลิงก์เข้าระบบ</button><div id="lm"></div>' +
+    '<p class="mute">เพื่อเป็นแนวทาง ไม่ใช่การรับประกันผล</p></div>' + tiersCard(false);
+  $("g").onclick = sb.loginGoogle;
+  $("ml").onclick = async function () {
+    var v = $("em").value.trim(); if (!/.+@.+\..+/.test(v)) return say("lm", "err", "อีเมลไม่ถูกต้อง");
+    try { await sb.loginEmail(v); say("lm", "ok", "ส่งลิงก์ไปที่อีเมลแล้ว เปิดลิงก์นั้นในเครื่องนี้"); } catch (e) { say("lm", "err", e.message); }
+  };
+}
+
+/* ---------- ขั้นสมาชิก (จากตาราง ไม่ฝังราคา) ---------- */
+function tiersCard(buy) {
+  var h = '<div class="card"><h2>ขั้นสมาชิก</h2><small>ดวงขายแยกจากธุรกิจ · เพิ่มคนดูดวงจ่ายเพิ่มได้</small>';
+  TIERS.forEach(function (t) {
+    var f = FEAT.filter(function (x) { return x.tier_code === t.code; });
+    h += '<div class="tier' + (pick && pick.kind === "tier" && pick.code === t.code ? " sel" : "") + '"><b>' + E(t.name) + '</b><div class="price">' + (t.custom_amount ? "ตั้งแต่ " : "") + B(t.price) + ' <small>บาท/เดือน</small></div>' +
+      (t.note ? '<small>' + E(t.note) + '</small>' : "") + '<ul>' + f.map(function (x) { return "<li>" + E(x.label) + (x.feature === "question_month" || x.feature === "horoscope_slots" ? " " + x.qty : "") + "</li>"; }).join("") + "</ul>" +
+      (buy ? (canBuy() ? '<button class="full" style="margin-top:8px" data-t="' + t.code + '">เลือกขั้นนี้</button>' : '<button class="full" disabled style="margin-top:8px">เปิดขายเร็วๆ นี้</button>') : "") + "</div>";
+  });
+  return h + "</div>";
+}
+
+/* ---------- หน้าหลักหลังเข้า ---------- */
+function view() {
+  var ok = !!ME.pdpa_at;
+  var steps = ["เข้า", "ยินยอม", "ช่องดวง", "จ่ายเงิน"], cur = !ok ? 1 : (SLOTS.length ? (SUB ? 4 : 3) : 2);
+  var h = '<ul class="steps">' + steps.map(function (s, i) { return '<li class="' + (i < cur ? "done" : i === cur ? "on" : "") + '">' + (i + 1) + ". " + s + "</li>"; }).join("") + "</ul>";
+  if (ME.is_test) h += '<div class="msg info">บัญชีทดสอบ <span class="test">🧪 is_test</span></div>';
+  h += '<div class="card" style="display:flex;align-items:center;justify-content:space-between"><b>' + E(ME.nick || ME.email) + '</b> <button class="ghost sm" id="lo">ออก</button></div>';
+  h += statusCard();
+  h += pdpaCard(ok);
+  if (ok) { h += slotsCard() + creditCard() + tiersCard(true) + addonCard() + '<div id="paybox"></div>' + paysCard(); }
+  h += '<div class="card"><small>ราคาคลาสเสาร์ดูที่หน้า <a href="/class">/class</a> · ' + E(S.disclaimer || "เพื่อเป็นแนวทาง ไม่ใช่การรับประกันผล") + '</small></div>';
+  app.innerHTML = h; bind();
+}
+function statusCard() {
+  if (!SUB) return '<div class="card"><h2>สถานะ</h2><span class="pill">ยังไม่เป็นสมาชิก</span></div>';
+  var c = { active: "ok", trial: "ok", overdue: "warn", paused: "bad" }[SUB.status], t = TIERS.find(function (x) { return x.code === SUB.tier_code; });
+  var th = { active: "ใช้งานอยู่", trial: "ทดลองฟรี", overdue: "ค้างชำระ", paused: "พักสิทธิ์ (ข้อมูลยังอยู่)" }[SUB.status];
+  return '<div class="card"><h2>สถานะสมาชิก</h2><span class="pill ' + c + '">' + th + '</span> ขั้น ' + E(t ? t.name : SUB.tier_code) + (SUB.until ? '<br><small>ถึงวันที่ ' + new Date(SUB.until).toLocaleDateString("th-TH") + "</small>" : "") + "</div>";
+}
+function pdpaCard(ok) {
+  var v = S.pdpa_version || "v1";
+  if (ok) return '<div class="card"><small>ยินยอมข้อมูลส่วนบุคคลแล้ว (' + new Date(ME.pdpa_at).toLocaleDateString("th-TH") + ')</small> <button class="ghost sm" id="del" style="margin-top:6px">ขอลบข้อมูลของฉัน</button><div id="dm"></div></div>';
+  return '<div class="card"><h2>ก่อนเริ่ม: ข้อมูลของคุณ</h2><ol style="padding-left:18px;font-size:14px">' +
+    '<li><b>เก็บอะไร</b> ชื่อเล่น อีเมล วันเดือนปีเกิด (เวลาเกิดถ้าให้) และสลิปโอนเงิน</li>' +
+    '<li><b>ใช้ทำอะไร</b> คำนวณดวง ตอบคำถามของคุณ และตรวจยอดสมาชิก เท่านั้น ไม่ขายต่อ</li>' +
+    '<li><b>ใครเห็น</b> เจ้าของช่อง (ท่านพี่นัท) ผู้ดูแลระบบ และตัวคุณเอง</li>' +
+    '<li><b>ลบได้</b> กดปุ่ม "ขอลบข้อมูลของฉัน" ได้ทุกเมื่อ วันเกิดและช่องดวงจะถูกลบทันที</li>' +
+    '<li><b>ติดต่อ</b> ' + (S.contact_line ? E(S.contact_line) : "ทักเพจ In Your Head") + '</li></ol>' +
+    '<label>ชื่อเล่น</label><input id="nick" value="' + E(ME.nick || "") + '" maxlength="30">' +
+    '<label class="chk"><input type="checkbox" id="pd"><span>ฉันเข้าใจและยินยอม · ดวงเพื่อเป็นแนวทาง ไม่ใช่การรับประกันผล</span></label>' +
+    '<button class="full" id="pdb" disabled>ยินยอมและเริ่มใช้</button><div id="pm"></div></div>';
+}
+
+/* ---------- 3 ช่องดวง ---------- */
+function slotsCard() {
+  var h = '<div class="card"><h2>ช่องดวงของฉัน</h2>';
+  if (!SLOTN) return h + '<small>ช่องดวงมากับขั้น 990 ขึ้นไป · ขั้น 199/490 ไม่มีดวง</small></div>';
+  h += '<small>มี ' + SLOTN + " ช่อง (ใช้แล้ว " + SLOTS.filter(function (s) { return !s.deleted_at; }).length + ")</small>";
+  for (var n = 1; n <= SLOTN && n <= 50; n++) {
+    var s = SLOTS.find(function (x) { return x.slot_no === n; });
+    h += '<div class="tier"><b>ช่อง ' + n + (n === 1 ? " · เจ้าของ" : "") + "</b> ";
+    if (!s || (s.deleted_at && !s.invite_token && !s.birth_date)) h += slotForm(n);
+    else h += slotShow(s);
+    h += "</div>";
+  }
+  if (SLOTN < 50) h += '<button class="ghost full" data-more="1">ขอเพิ่มช่อง (ของเสริม)</button>';
+  else h += '<div class="msg info">เกิน 50 ช่อง: แผนองค์กร ติดต่อท่านพี่</div>';
+  return h + '<div id="sm"></div></div>';
+}
+function slotForm(n) {
+  var h = "";
+  if (n > 1) h += '<label>โหมด</label><select id="md' + n + '"><option value="work">งาน (ส่งลิงก์ให้เจ้าตัวกรอกเอง)</option><option value="family">ครอบครัว (ฉันกรอกให้)</option></select>';
+  else h += '<input type="hidden" id="md1" value="self">';
+  h += '<div id="fam' + n + '"' + (n > 1 ? " hidden" : "") + '></div>';
+  h += '<div id="own' + n + '"' + (n > 1 ? " hidden" : "") + ">" + formFields(n) + "</div>";
+  return h + '<button class="full" style="margin-top:8px" data-save="' + n + '">' + (n === 1 ? "บันทึกช่องของฉัน" : "บันทึก") + "</button>";
+}
+function formFields(n) {
+  return '<label>ชื่อ</label><input id="nm' + n + '" maxlength="40" value="' + (n === 1 ? E(ME.nick || "") : "") + '"><div class="row"><div><label>วันเกิด</label><input type="date" id="bd' + n + '"></div><div><label>เวลาเกิด (ไม่ทราบเว้นว่าง)</label><input type="time" id="bt' + n + '"></div></div>' +
+    (n > 1 ? '<label class="chk"><input type="checkbox" id="cf' + n + '"><span>ฉันได้รับความยินยอมจากเจ้าตัว หรือเป็นพ่อแม่/ผู้ปกครอง</span></label>' : "");
+}
+function slotShow(s) {
+  var h = "";
+  if (s.mode === "work" && !s.consent_at) {
+    var link = sb.SITE + "invite.html?t=" + s.invite_token;
+    return h + '<span class="pill warn">รอเจ้าตัวกรอก</span><br><small>ส่งลิงก์นี้ให้เจ้าตัว (หมดอายุ ' + (s.invite_expires ? new Date(s.invite_expires).toLocaleDateString("th-TH") : "-") + ')</small><input readonly value="' + E(link) + '" onclick="this.select()">';
+  }
+  h += '<span class="pill ok">' + { self: "ของฉัน", family: "ครอบครัว", work: "งาน" }[s.mode] + "</span> " + E(s.name || (s.deleted_at ? "(เจ้าตัวถอนยินยอมแล้ว ข้อมูลถูกลบ)" : "")) + (s.birth_date ? "<br><small>เกิด " + E(s.birth_date) + (s.birth_time ? " " + E(s.birth_time.slice(0, 5)) : "") + "</small>" : "");
+  if (s.slot_no === 1 && s.birth_date) {
+    if (!s.locked_at) h += '<br><button class="ghost sm" data-lock="' + s.id + '">ล็อกช่องนี้</button> <small>ล็อกแล้วแก้ได้อีก 7 วัน หลังนั้นผ่านแอดมิน</small>';
+    else h += '<br><small>ล็อกแล้ว · แก้ได้อีกครั้งถึง ' + new Date(new Date(s.locked_at).getTime() + 7 * 864e5).toLocaleDateString("th-TH") + "</small>";
+  }
+  return h;
+}
+
+/* ---------- เครดิตคำถาม ---------- */
+function creditCard() {
+  if (!SLOTN) return "";
+  var pre = S.preset_questions || {}, opts = '<option value="">เขียนเอง</option>';
+  SLOTS.filter(function (s) { return s.birth_date; }).forEach(function () { });
+  ["work", "family"].forEach(function (m) { (pre[m] || []).forEach(function (q, i) { opts += '<option value="' + m + i + '">' + (m === "work" ? "[งาน] " : "[ครอบครัว] ") + E(q) + "</option>"; }); });
+  var slotOpts = SLOTS.filter(function (s) { return s.birth_date; }).map(function (s) { return '<option value="' + s.slot_no + '">ช่อง ' + s.slot_no + " · " + E(s.name || "") + "</option>"; }).join("");
+  var h = '<div class="card"><h2>ถามดวง</h2><span class="pill ' + (CRED > 0 ? "ok" : "bad") + '">เครดิตคงเหลือ ' + CRED + ' ข้อ</span> <small>รายเดือนรีเซ็ตทุกรอบบิล ไม่ทบ</small>';
+  if (slotOpts) h += '<label>ถามเรื่องของช่อง</label><select id="qs">' + slotOpts + '</select><label>คำถามตั้งต้น (หักเครดิต 1)</label><select id="qp">' + opts + '</select><textarea id="qt" maxlength="400" placeholder="พิมพ์คำถาม"></textarea><button class="full" id="qb"' + (CRED < 1 ? " disabled" : "") + '>ส่งคำถาม</button>' + (CRED < 1 ? '<small>เครดิตหมด · ซื้อคำถามเพิ่มด้านล่าง</small>' : "") + '<div id="qm"></div>';
+  else h += '<small>กรอกช่องดวงก่อนจึงถามได้</small>';
+  h += '<small style="display:block;margin-top:8px">คำตอบเรื่องดวงคนอื่นเป็นแนวทางจุดแข็ง งานที่ถนัด และวิธีคุย · ไม่ตัดสินคนจากดวง</small>';
+  QS.forEach(function (q) { h += '<div class="tier"><small>ช่อง ' + (q.slot_no || "-") + "</small><br>" + E(q.text) + '<br>' + (q.status === "approved" ? '<span class="pill ok">มีคำตอบ</span><p>' + E(q.answer) + "</p>" : '<span class="pill warn">รอท่านพี่ตรวจ</span>') + "</div>"; });
+  return h + "</div>";
+}
+
+/* ---------- ของเสริม ---------- */
+function addonCard() {
+  var cur = SUB ? (TIERS.find(function (t) { return t.code === SUB.tier_code; }) || { price: 0 }).price : 0;
+  var h = '<div class="card"><h2>ของเสริม</h2>';
+  ADDONS.forEach(function (a) {
+    var allowed = SUB && cur >= a.min_tier;
+    h += '<div class="tier"><b>' + E(a.name) + '</b><div class="price">' + B(a.price) + ' <small>บาท' + (a.period === "month" ? "/เดือน" : a.period === "3month" ? " (3 เดือน)" : "/ครั้ง") + "</small></div>" +
+      (a.min_tier ? "<small>สำหรับขั้น " + B(a.min_tier) + " ขึ้นไป</small>" : "") +
+      (canBuy() ? '<br><button class="full" style="margin-top:6px" data-a="' + a.code + '"' + (allowed || (!a.min_tier && SUB) ? "" : " disabled") + ">" + (allowed || (!a.min_tier && SUB) ? "เลือก" : "ต้องเป็นสมาชิกขั้นที่รองรับก่อน") + "</button>" : '<br><button class="full" disabled style="margin-top:6px">เปิดขายเร็วๆ นี้</button>') + "</div>";
+  });
+  var nxt = TIERS.filter(function (t) { return t.price > cur && !t.custom_amount; })[0];
+  var monthly = ADDONS.filter(function (a) { return a.period === "month" && a.min_tier <= cur; }).reduce(function (s, a) { return s + a.price; }, 0);
+  if (SUB && nxt && monthly >= nxt.price - cur) h += '<div class="msg info">ของเสริมรายเดือนรวมแล้วใกล้ส่วนต่างของขั้น ' + E(nxt.name) + ' (ต่างกัน ' + B(nxt.price - cur) + ' บาท) · ขยับขั้นคุ้มกว่า</div>';
+  return h + "</div>";
+}
+
+/* ---------- 4 จ่ายเงิน ---------- */
+function showPay() {
+  var t = pick.kind === "tier" ? TIERS.find(function (x) { return x.code === pick.code; }) : ADDONS.find(function (x) { return x.code === pick.code; });
+  var min = Math.max(Number(S.min_amount || 199), t.price), custom = !!t.custom_amount;
+  var box = $("paybox");
+  box.innerHTML = '<div class="card"><h2>จ่ายเงิน · ' + E(t.name) + '</h2><label>ยอดโอน (บาท)</label><input type="number" id="amt" min="' + min + '" value="' + t.price + '"' + (custom ? "" : " readonly") + '><div id="am"></div><div id="qrb"></div>' +
+    '<label>แนบสลิปโอน</label><input type="file" id="slip" accept="image/*"><button class="full" id="sp" style="margin-top:8px" disabled>ส่งสลิป</button><div id="pmsg"></div></div>';
+  function chk() {
+    var v = Number(box.querySelector("#amt").value), ok = v >= min;
+    say("am", ok ? "" : "err", ok ? "" : "ยอดต้องไม่ต่ำกว่า " + B(min) + " บาท");
+    $("sp").disabled = !ok || !$("slip").files.length;
+    if (ok) pp.render($("qrb"), S.promptpay_id, v); else $("qrb").innerHTML = "";
+  }
+  $("amt").oninput = chk; $("slip").onchange = chk; chk();
+  $("sp").onclick = async function () {
+    this.disabled = true; say("pmsg", "info", "กำลังส่ง…");
+    try {
+      var f = $("slip").files[0], path = ME.id + "/" + Date.now() + ".jpg";
+      await sb.upload(path, f);
+      await sb.ins("payment", { user_id: ME.id, kind: pick.kind, tier_code: pick.kind === "tier" ? pick.code : null, addon_code: pick.kind === "addon" ? pick.code : null, amount: Number($("amt").value), slip_path: path, is_test: !!(ME.is_test || S.test_mode) });
+      pick = null; await loadMine(); view(); window.scrollTo(0, document.body.scrollHeight);
+    } catch (e) { say("pmsg", "err", "ส่งไม่สำเร็จ: " + e.message); $("sp").disabled = false; }
+  };
+  box.scrollIntoView({ behavior: "smooth" });
+}
+function paysCard() {
+  if (!PAYS.length) return "";
+  var th = { pending: ["warn", "รอท่านพี่ตรวจ"], approved: ["ok", "อนุมัติแล้ว"], rejected: ["bad", "ไม่ผ่าน"] };
+  return '<div class="card"><h2>รายการจ่ายเงิน</h2>' + PAYS.map(function (p) { return "<div>" + new Date(p.created_at).toLocaleDateString("th-TH") + " · " + B(p.amount) + ' บาท <span class="pill ' + th[p.status][0] + '">' + th[p.status][1] + "</span>" + (p.is_test ? ' <span class="test">🧪</span>' : "") + (p.note ? "<br><small>" + E(p.note) + "</small>" : "") + "</div>"; }).join("") + "</div>";
+}
+
+/* ---------- ผูกปุ่ม ---------- */
+function bind() {
+  $("lo").onclick = sb.logout;
+  if ($("pd")) { $("pd").onchange = function () { $("pdb").disabled = !this.checked; };
+    $("pdb").onclick = async function () {
+      try { await sb.upd("profile", "id=eq." + ME.id, { nick: $("nick").value.trim() || ME.nick, pdpa_at: new Date().toISOString(), pdpa_version: S.pdpa_version || "v1" }); ME = await sb.me(); view(); } catch (e) { say("pm", "err", "บันทึกไม่สำเร็จ: " + e.message); }
+    }; }
+  if ($("del")) $("del").onclick = async function () {
+    if (!confirm("ลบวันเกิดและช่องดวงทั้งหมดของคุณ? ย้อนกลับไม่ได้")) return;
+    try { await sb.rpc("delete_my_data"); say("dm", "ok", "ลบข้อมูลแล้ว"); ME = await sb.me(); await loadMine(); setTimeout(view, 1200); } catch (e) { say("dm", "err", e.message); }
+  };
+  document.querySelectorAll("[data-t]").forEach(function (b) { b.onclick = function () { pick = { kind: "tier", code: b.dataset.t }; showPay(); }; });
+  document.querySelectorAll("[data-a]").forEach(function (b) { b.onclick = function () { pick = { kind: "addon", code: b.dataset.a }; showPay(); }; });
+  document.querySelectorAll("[data-more]").forEach(function (b) { b.onclick = function () { document.querySelector('[data-a="slot_add"]') && document.querySelector('[data-a="slot_add"]').scrollIntoView({ behavior: "smooth" }); }; });
+  document.querySelectorAll("[data-lock]").forEach(function (b) { b.onclick = async function () {
+    if (!confirm("ล็อกช่องนี้? แก้ได้อีก 7 วัน หลังนั้นต้องผ่านแอดมิน")) return;
+    try { await sb.upd("horoscope_profile", "id=eq." + b.dataset.lock, { locked_at: new Date().toISOString() }); await loadMine(); view(); } catch (e) { say("sm", "err", e.message); } }; });
+  [2, 3, 4, 5, 6, 7, 8, 9, 10].concat([11, 12, 13, 14, 15, 16, 17, 18, 19, 20]).forEach(function (n) {
+    var md = $("md" + n); if (!md) return;
+    md.onchange = function () { var fam = md.value === "family"; $("own" + n).hidden = !fam; };
+  });
+  document.querySelectorAll("[data-save]").forEach(function (b) { b.onclick = function () { saveSlot(+b.dataset.save); }; });
+  if ($("qb")) { $("qp").onchange = function () { var v = $("qp").value; if (!v) return; var m = v.slice(0, v.search(/\d/)), i = +v.slice(m.length); $("qt").value = (S.preset_questions[m] || [])[i] || ""; };
+    $("qb").onclick = async function () {
+      var t = $("qt").value.trim(); if (!t) return say("qm", "err", "พิมพ์คำถามก่อน");
+      this.disabled = true;
+      try { await sb.rpc("ask_question", { p_slot: +$("qs").value, p_preset: $("qp").value || null, p_text: t }); await loadMine(); view(); } catch (e) { say("qm", "err", e.message); this.disabled = false; }
+    }; }
+}
+async function saveSlot(n) {
+  var mode = n === 1 ? "self" : $("md" + n).value;
+  try {
+    if (mode === "work") {
+      var tok = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)).replace(/-/g, "");
+      await sb.ins("horoscope_profile", { owner_user_id: ME.id, slot_no: n, mode: "work", invite_token: tok, invite_expires: new Date(Date.now() + 14 * 864e5).toISOString(), is_test: ME.is_test });
+    } else {
+      var nm = $("nm" + n).value.trim(), bd = $("bd" + n).value, bt = $("bt" + n).value || null;
+      if (!nm || !bd) return say("sm", "err", "กรอกชื่อและวันเกิด");
+      if (mode === "family" && !$("cf" + n).checked) return say("sm", "err", "ติ๊กว่าได้รับความยินยอม/เป็นพ่อแม่ก่อน");
+      await sb.ins("horoscope_profile", { owner_user_id: ME.id, slot_no: n, mode: mode, name: nm, birth_date: bd, birth_time: bt, consent_by: mode === "self" ? "self" : "owner_parent", consent_at: new Date().toISOString(), is_test: ME.is_test });
+      if (n === 1) await sb.upd("profile", "id=eq." + ME.id, { birth_date: bd, birth_time: bt, birth_edit_until: new Date(Date.now() + 7 * 864e5).toISOString() });
+    }
+    await loadMine(); view();
+  } catch (e) { say("sm", "err", "บันทึกไม่สำเร็จ: " + e.message); }
+}
+boot().catch(function (e) { app.innerHTML = '<div class="card"><div class="msg err">ผิดพลาด: ' + E(e.message) + "</div></div>"; });
+</script></body></html>

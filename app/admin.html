@@ -1,0 +1,122 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอดมิน · In Your Head</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/app.css"></head><body>
+<header class="top"><h1>หลังบ้านท่านพี่</h1><p>สรุปก่อน แตะดูลึก</p></header>
+<main id="app"><div class="card">กำลังโหลด…</div></main>
+<script src="js/config.js"></script><script src="js/sb.js"></script>
+<script>
+var $ = function (i) { return document.getElementById(i); }, E = sb.esc, B = sb.baht, app = $("app");
+var ME, D = {}, TAB = location.hash.slice(1) || "ov", OPEN = null;
+function say(id, c, t) { var e = $(id); if (e) e.innerHTML = t ? '<div class="msg ' + c + '">' + E(t) + "</div>" : ""; }
+function dt(s) { return s ? new Date(s).toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" }) : "-"; }
+function test(r) { return r.is_test ? ' <span class="test">🧪</span>' : ""; }
+
+async function boot() {
+  if (!sb.ready) { app.innerHTML = '<div class="card"><div class="msg info">ยังไม่ได้ตั้งค่าฐานข้อมูล</div></div>'; return; }
+  if (!sb.loggedIn()) { app.innerHTML = '<div class="card"><h2>เข้าสู่ระบบแอดมิน</h2><button class="full" id="g">เข้าด้วย Google</button><h3>หรือลิงก์อีเมล</h3><input id="em" type="email" placeholder="อีเมล"><button class="ghost full" id="ml" style="margin-top:8px">ส่งลิงก์</button><div id="lm"></div></div>';
+    $("g").onclick = sb.loginGoogle; $("ml").onclick = async function () { try { await sb.loginEmail($("em").value.trim()); say("lm", "ok", "ส่งลิงก์แล้ว"); } catch (e) { say("lm", "err", e.message); } }; return; }
+  ME = await sb.me();
+  if (!ME || !ME.is_admin) { app.innerHTML = '<div class="card"><div class="msg err">บัญชีนี้ไม่มีสิทธิ์แอดมิน</div><button class="ghost" onclick="sb.logout()">ออก</button></div>'; return; }
+  await load(); draw();
+}
+async function load() {
+  var r = await Promise.all([sb.q("payment", "order=created_at.desc&limit=300"), sb.q("profile", "order=created_at.desc&limit=500"), sb.q("subscription", ""),
+    sb.q("question", "order=created_at.desc&limit=200"), sb.q("tier", "order=sort"), sb.q("addon", "order=sort"), sb.q("setting", "order=key"), sb.q("horoscope_profile", "select=owner_user_id,slot_no,deleted_at")]);
+  D = { pay: r[0], prof: r[1], sub: r[2], q: r[3], tier: r[4], addon: r[5], set: r[6], hp: r[7] };
+  D.pm = {}; D.prof.forEach(function (p) { D.pm[p.id] = p; });
+}
+function who(id) { var p = D.pm[id]; return p ? E(p.nick || p.email || id.slice(0, 6)) : "?"; }
+
+function draw() {
+  var pend = D.pay.filter(function (p) { return p.status === "pending"; }).length, pq = D.q.filter(function (q) { return q.status === "pending"; }).length;
+  var tabs = [["ov", "ภาพรวม"], ["sl", "สลิป" + (pend ? " (" + pend + ")" : "")], ["mb", "สมาชิก"], ["pr", "ราคา/ค่าตั้ง"], ["qq", "คิวคำถามดวง" + (pq ? " (" + pq + ")" : "")]];
+  app.innerHTML = '<div class="tabs">' + tabs.map(function (t) { return '<button class="' + (TAB === t[0] ? "on" : "") + '" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '</div><div id="pane"></div><div id="gm"></div>';
+  document.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { TAB = b.dataset.tab; OPEN = null; draw(); }; });
+  ({ ov: ov, sl: slips, mb: members, pr: prices, qq: queue })[TAB]();
+}
+
+/* ---- ภาพรวม ---- */
+function ov() {
+  var real = D.pay.filter(function (p) { return !p.is_test && p.status === "approved"; }), now = new Date(), y = now.getFullYear(), m = now.getMonth();
+  var inM = real.filter(function (p) { var d = new Date(p.reviewed_at || p.created_at); return d.getFullYear() === y && d.getMonth() === m; }).reduce(function (s, p) { return s + p.amount; }, 0);
+  var inY = real.filter(function (p) { return new Date(p.reviewed_at || p.created_at).getFullYear() === y; }).reduce(function (s, p) { return s + p.amount; }, 0);
+  var act = D.sub.filter(function (s) { return !s.is_test && (s.status === "active" || s.status === "trial"); }).length;
+  var od = D.sub.filter(function (s) { return !s.is_test && s.status === "overdue"; }).length;
+  var pend = D.pay.filter(function (p) { return p.status === "pending"; }).length;
+  var vat = inY / 1800000 * 100;
+  var h = '<div class="card"><h2>สรุป</h2><p>สมาชิกใช้งาน ' + act + ' · ค้าง ' + od + ' · สลิปรอตรวจ ' + pend + ' · รายรับเดือนนี้ ' + B(inM) + ' บาท</p>' +
+    '<div class="kpi"><div><b style="color:var(--ok)">' + act + '</b>สมาชิก 🟢</div><div><b style="color:var(--warn)">' + (od + pend) + '</b>ค้าง/รอ 🟠</div><div><b>' + B(inM) + '</b>รายรับเดือนนี้</div></div></div>';
+  h += '<div class="card"><h3>แตะดูลึก</h3><details><summary>รายรับทั้งปี ' + y + '</summary><p>' + B(inY) + ' บาท (' + real.length + ' ครั้ง) · ' + vat.toFixed(1) + '% ของเส้น VAT 1.8 ล้าน</p><small>เตือนที่ 85% (≈1,530,000) · นับรวมทุกช่องทาง · แจ้งอย่างเดียว</small></details>' +
+    '<details><summary>ตั้งค่าตอนนี้</summary><p>เปิดขายจริง: ' + (val("sales_open") === true ? "เปิด" : "ปิด") + ' · โหมดทดสอบ: ' + (val("test_mode") === true ? "เปิด" : "ปิด") + ' · เลขพร้อมเพย์: ' + (val("promptpay_id") ? "ใส่แล้ว" : "ยังว่าง (QR ไม่ขึ้น)") + "</p></details></div>";
+  $("pane").innerHTML = h;
+}
+function val(k) { var r = D.set.find(function (s) { return s.key === k; }); return r ? r.value : undefined; }
+
+/* ---- สลิป ---- */
+function slips() {
+  var th = { pending: ["warn", "รอตรวจ"], approved: ["ok", "อนุมัติ"], rejected: ["bad", "ไม่ผ่าน"] };
+  var h = '<div class="card"><h2>สลิป</h2><table><tr><th>เมื่อ</th><th>ใคร</th><th>ยอด</th><th></th></tr>';
+  D.pay.forEach(function (p) {
+    h += '<tr class="tap" data-p="' + p.id + '"><td>' + dt(p.created_at) + "</td><td>" + who(p.user_id) + test(p) + "</td><td>" + B(p.amount) + '</td><td><span class="pill ' + th[p.status][0] + '">' + th[p.status][1] + "</span></td></tr>";
+    if (OPEN === p.id) h += '<tr><td colspan="4"><small>' + E(p.kind) + " · " + E(p.tier_code || p.addon_code || "") + '</small><div id="slipimg"></div>' +
+      (p.status === "pending" ? '<div class="row"><button class="ok" data-ok="' + p.id + '">✅ อนุมัติ</button><button class="no" data-no="' + p.id + '">❌ ไม่ผ่าน</button></div>' : "") + "</td></tr>";
+  });
+  $("pane").innerHTML = h + "</table></div>";
+  document.querySelectorAll("[data-p]").forEach(function (r) { r.onclick = function () { OPEN = OPEN === r.dataset.p ? null : r.dataset.p; slips(); showSlip(); }; });
+  document.querySelectorAll("[data-ok]").forEach(function (b) { b.onclick = async function () { this.disabled = true; try { var r = await sb.rpc("approve_payment", { pid: b.dataset.ok }); say("gm", "ok", "อนุมัติแล้ว (" + r + ")"); await load(); OPEN = null; draw(); } catch (e) { say("gm", "err", e.message); this.disabled = false; } }; });
+  document.querySelectorAll("[data-no]").forEach(function (b) { b.onclick = async function () { var why = prompt("เหตุผลที่ไม่ผ่าน (ให้ลูกค้าเห็น)", "ยอดไม่ตรง"); if (why === null) return; try { await sb.rpc("reject_payment", { pid: b.dataset.no, why: why }); await load(); OPEN = null; draw(); } catch (e) { say("gm", "err", e.message); } }; });
+}
+async function showSlip() {
+  var p = D.pay.find(function (x) { return x.id === OPEN; }); if (!p || !$("slipimg")) return;
+  if (!p.slip_path) { $("slipimg").innerHTML = "<small>ไม่มีรูปสลิป</small>"; return; }
+  try { $("slipimg").innerHTML = '<img class="slip" src="' + (await sb.signed(p.slip_path)) + '">'; } catch (e) { $("slipimg").innerHTML = "<small>โหลดรูปไม่ได้</small>"; }
+}
+
+/* ---- สมาชิก ---- */
+function members() {
+  var h = '<div class="card"><h2>สมาชิก</h2><table><tr><th>ชื่อ</th><th>ขั้น</th><th>สถานะ</th><th>จ่ายล่าสุด</th></tr>';
+  D.prof.forEach(function (p) {
+    var s = D.sub.find(function (x) { return x.user_id === p.id; }), lp = D.pay.find(function (x) { return x.user_id === p.id && x.status === "approved"; });
+    var c = s ? { active: "ok", trial: "ok", overdue: "warn", paused: "bad" }[s.status] : "";
+    h += '<tr class="tap" data-u="' + p.id + '"><td>' + E(p.nick || p.email) + test(p) + (p.is_admin ? " 👑" : "") + "</td><td>" + (s ? E(s.tier_code) : "-") + '</td><td><span class="pill ' + c + '">' + (s ? s.status : "ไม่เป็นสมาชิก") + "</span></td><td>" + (lp ? B(lp.amount) + " · " + dt(lp.reviewed_at) : "-") + "</td></tr>";
+    if (OPEN === p.id) h += '<tr><td colspan="4"><small>' + E(p.email) + " · สมัคร " + dt(p.created_at) + " · ยินยอม PDPA " + (p.pdpa_at ? dt(p.pdpa_at) : "ยัง") + " · ช่องดวงที่ใช้ " + D.hp.filter(function (x) { return x.owner_user_id === p.id && !x.deleted_at; }).length + '</small></td></tr>';
+  });
+  $("pane").innerHTML = h + "</table></div>";
+  document.querySelectorAll("[data-u]").forEach(function (r) { r.onclick = function () { OPEN = OPEN === r.dataset.u ? null : r.dataset.u; members(); }; });
+}
+
+/* ---- ราคา / ค่าตั้ง ---- */
+function prices() {
+  var h = '<div class="card"><h2>ขั้นสมาชิก</h2><small>แก้ราคาแล้วกดบันทึกแถวนั้น · ซ่อน = ไม่ขึ้นหน้าสมาชิก</small>';
+  D.tier.forEach(function (t) { h += '<div class="tier"><b>' + E(t.name) + '</b><div class="row"><div><label>ราคา</label><input type="number" id="tp_' + t.code + '" value="' + t.price + '"></div><div><label>แสดง</label><select id="ta_' + t.code + '"><option value="1"' + (t.active && !t.is_draft ? " selected" : "") + '>แสดง</option><option value="0"' + (!t.active || t.is_draft ? " selected" : "") + '>ซ่อน</option></select></div></div><button class="sm" data-st="' + t.code + '" style="margin-top:6px">บันทึก</button></div>'; });
+  h += "</div><div class=card><h2>ของเสริม</h2>";
+  D.addon.forEach(function (a) { h += '<div class="tier"><b>' + E(a.name) + '</b><div class="row"><div><label>ราคา</label><input type="number" id="ap_' + a.code + '" value="' + a.price + '"></div><div><label>แสดง</label><select id="aa_' + a.code + '"><option value="1"' + (a.active ? " selected" : "") + '>แสดง</option><option value="0"' + (!a.active ? " selected" : "") + '>ซ่อน</option></select></div></div><button class="sm" data-sa="' + a.code + '" style="margin-top:6px">บันทึก</button></div>'; });
+  h += "</div><div class=card><h2>ค่าตั้ง</h2>";
+  D.set.filter(function (s) { return s.key !== "admin_email"; }).forEach(function (s) {
+    var v = s.value, t = typeof v, id = "sv_" + s.key;
+    var f = t === "boolean" ? '<select id="' + id + '"><option value="true"' + (v ? " selected" : "") + '>เปิด</option><option value="false"' + (!v ? " selected" : "") + ">ปิด</option></select>"
+      : t === "object" ? '<textarea id="' + id + '">' + E(JSON.stringify(v, null, 1)) + "</textarea>" : '<input id="' + id + '" value="' + E(v) + '">';
+    h += '<div class="tier"><b>' + E(s.key) + "</b>" + hint(s.key) + f + '<button class="sm" data-sv="' + s.key + '" data-t="' + t + '" style="margin-top:6px">บันทึก</button></div>';
+  });
+  $("pane").innerHTML = h + "</div>";
+  document.querySelectorAll("[data-st]").forEach(function (b) { b.onclick = async function () { var c = b.dataset.st, show = $("ta_" + c).value === "1"; try { await sb.upd("tier", "code=eq." + c, { price: +$("tp_" + c).value, active: show, is_draft: !show }); say("gm", "ok", "บันทึกแล้ว"); await load(); } catch (e) { say("gm", "err", e.message); } }; });
+  document.querySelectorAll("[data-sa]").forEach(function (b) { b.onclick = async function () { var c = b.dataset.sa; try { await sb.upd("addon", "code=eq." + c, { price: +$("ap_" + c).value, active: $("aa_" + c).value === "1" }); say("gm", "ok", "บันทึกแล้ว"); await load(); } catch (e) { say("gm", "err", e.message); } }; });
+  document.querySelectorAll("[data-sv]").forEach(function (b) { b.onclick = async function () {
+    var k = b.dataset.sv, t = b.dataset.t, raw = $("sv_" + k).value, v;
+    try { v = t === "boolean" ? raw === "true" : t === "number" ? Number(raw) : t === "object" ? JSON.parse(raw) : raw;
+      if (k === "sales_open" && v === true && !confirm("เปิดขายจริง? ลูกค้าจะเห็นปุ่มเลือกขั้นและจ่ายเงิน")) return;
+      await sb.upsert("setting", { key: k, value: v, updated_at: new Date().toISOString() }, "key"); say("gm", "ok", "บันทึก " + k + " แล้ว"); await load(); } catch (e) { say("gm", "err", e.message); } }; });
+}
+function hint(k) { var m = { promptpay_id: "เบอร์มือถือหรือเลข 13 หลัก · ว่าง = QR ไม่ขึ้น (ท่านพี่ใส่เองเมื่อพร้อมรับเงินจริง)", sales_open: "เปิด = ลูกค้าเห็นปุ่มซื้อ", test_mode: "เปิด = ทุกแถวใหม่ติดป้ายทดสอบ 🧪", question_review: "เปิด = คำตอบดวงต้องรอท่านพี่กดผ่านก่อน", trial_tier: "ราคาขั้นที่ใช้ทดลองฟรีหลังเรียนสด", trial_days: "จำนวนวันทดลอง", min_amount: "ยอดโอนขั้นต่ำ (บาท)" }; return m[k] ? "<br><small>" + m[k] + "</small><br>" : "<br>"; }
+
+/* ---- คิวคำถามดวง ---- */
+function queue() {
+  var h = '<div class="card"><h2>คิวคำถามดวง</h2><small>AI ร่างยังไม่ต่อ · พิมพ์คำตอบแล้วกดผ่าน (ต่อ AI ทีหลัง)</small>';
+  var list = D.q.filter(function (q) { return q.status === "pending"; });
+  if (!list.length) h += '<div class="msg ok">ไม่มีคำถามค้าง</div>';
+  list.forEach(function (q) { h += '<div class="tier"><small>' + who(q.user_id) + " · ช่อง " + (q.slot_no || "-") + " · " + dt(q.created_at) + "</small>" + test(q) + "<br>" + E(q.text) + '<textarea id="an_' + q.id + '" placeholder="คำตอบ (จุดแข็ง งานถนัด วิธีคุย · ห้ามตีตรา)">' + E(q.draft || "") + '</textarea><button class="ok full" data-an="' + q.id + '" style="margin-top:6px">✅ ผ่านและส่งคำตอบ</button></div>'; });
+  $("pane").innerHTML = h + "</div>";
+  document.querySelectorAll("[data-an]").forEach(function (b) { b.onclick = async function () { var a = $("an_" + b.dataset.an).value.trim(); if (!a) return say("gm", "err", "พิมพ์คำตอบก่อน"); try { await sb.upd("question", "id=eq." + b.dataset.an, { answer: a, status: "approved", reviewed_at: new Date().toISOString() }); await load(); draw(); } catch (e) { say("gm", "err", e.message); } }; });
+}
+boot().catch(function (e) { app.innerHTML = '<div class="card"><div class="msg err">ผิดพลาด: ' + E(e.message) + "</div></div>"; });
+</script></body></html>
