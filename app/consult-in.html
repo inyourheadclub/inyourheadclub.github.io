@@ -1,0 +1,26 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>กรอกวันเกิด · In Your Head</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/app.css"></head><body>
+<header class="top"><h1>กรอกวันเกิดสำหรับคอนซัลต์</h1><p>ใช้ครั้งเดียว · ข้อมูลลบเองใน 90 วัน</p></header>
+<main id="app"><div class="card">กำลังโหลด…</div></main>
+<script src="js/config.js"></script><script src="js/sb.js"></script>
+<script>
+var $ = function (i) { return document.getElementById(i); }, E = sb.esc, app = $("app"), T = new URLSearchParams(location.search).get("t");
+function msg(k, t) { $("m").innerHTML = '<div class="msg ' + k + '">' + E(t) + "</div>"; }
+(async function () {
+  if (!sb.ready || !T) { app.innerHTML = '<div class="card"><div class="msg err">ลิงก์ไม่ถูกต้อง</div></div>'; return; }
+  var r; try { r = await sb.rpc("consult_invite_get", { p_token: T }); } catch (e) { r = null; }
+  if (!r) { app.innerHTML = '<div class="card"><div class="msg err">ไม่พบลิงก์นี้ (อาจถูกลบแล้ว)</div></div>'; return; }
+  if (r.done) { app.innerHTML = '<div class="card"><div class="msg ok">คุณกรอกข้อมูลแล้ว ขอบคุณครับ</div><button class="ghost full" id="del">ขอลบข้อมูลของฉัน</button><div id="m"></div></div>'; $("del").onclick = async function () { if (!confirm("ลบข้อมูลถาวร?")) return; try { await sb.rpc("consult_invite_delete", { p_token: T }); app.innerHTML = '<div class="card"><div class="msg ok">ลบข้อมูลแล้ว</div></div>'; } catch (e) { msg("err", e.message); } }; return; }
+  app.innerHTML = '<div class="card"><h2>สวัสดีคุณ' + E(r.name) + '</h2><p>กรอกวันเกิดเพื่อให้เก่งและเฮงได้ใช้ประกอบการคอนซัลต์ธุรกิจของคุณ</p><label>วันเกิด</label><input id="d" type="date"><label>เวลาเกิด (ไม่รู้ก็เว้นว่าง)</label><input id="t" type="time">' +
+    '<label>เพศ (ใช้ในสูตรดวงจีน)</label><select id="g"><option value="">เลือก</option><option value="m">ชาย</option><option value="f">หญิง</option></select>' +
+    '<label class="chk"><input type="checkbox" id="c"><span>ฉันยินยอมให้ In Your Head ใช้ข้อมูลนี้ทำคอนซัลต์ให้ฉันเท่านั้น และลบทิ้งเองภายใน 90 วัน (ขอลบก่อนได้โดยเปิดลิงก์นี้อีกครั้ง)</span></label>' +
+    '<button class="full" id="go">ส่งข้อมูล</button><div id="m"></div><p class="mute">เพื่อเป็นแนวทาง ไม่ใช่การรับประกันผล</p></div>';
+  $("go").onclick = async function () {
+    if (!$("d").value) return msg("err", "กรอกวันเกิดก่อน"); if (!$("g").value) return msg("err", "เลือกเพศก่อน"); if (!$("c").checked) return msg("err", "ต้องติ๊กยินยอมก่อน");
+    this.disabled = true;
+    try { await sb.rpc("consult_invite_submit", { p_token: T, p_date: $("d").value, p_time: $("t").value || null, p_gender: $("g").value, p_consent: true }); app.innerHTML = '<div class="card"><div class="msg ok">ส่งแล้ว ขอบคุณครับ ทีมจะนำไปใช้ในการคอนซัลต์</div></div>'; }
+    catch (e) { msg("err", e.message); this.disabled = false; }
+  };
+})();
+</script></body></html>

@@ -28,11 +28,11 @@ function who(id) { var p = D.pm[id]; return p ? E(p.nick || p.email || id.slice(
 
 function draw() {
   var pend = D.pay.filter(function (p) { return p.status === "pending"; }).length, pq = D.q.filter(function (q) { return q.status === "pending"; }).length;
-  var tabs = [["ov", "ภาพรวม"], ["sl", "สลิป" + (pend ? " (" + pend + ")" : "")], ["mb", "สมาชิก"], ["pr", "ราคา/ค่าตั้ง"], ["qq", "คิวคำถามดวง" + (pq ? " (" + pq + ")" : "")], ["cl", "คลาส"], ["rp", "คอร์สย้อนหลัง"], ["ts", "ทดสอบ"]];
+  var tabs = [["ov", "ภาพรวม"], ["sl", "สลิป" + (pend ? " (" + pend + ")" : "")], ["mb", "สมาชิก"], ["pr", "ราคา/ค่าตั้ง"], ["qq", "คิวคำถามดวง" + (pq ? " (" + pq + ")" : "")], ["cl", "คลาส"], ["rp", "คอร์สย้อนหลัง"], ["qa", "แชมป์ไตรมาส"], ["cs", "คอนซัลต์"], ["ts", "ทดสอบ"]];
   app.innerHTML = '<div class="tabs">' + tabs.map(function (t) { return '<button class="' + (TAB === t[0] ? "on" : "") + '" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '</div><div id="pane"></div><div id="gm"></div><div id="pwbox" style="margin-top:12px"></div>';
   sb.pwBox(document.getElementById("pwbox"));
   document.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { TAB = b.dataset.tab; OPEN = null; draw(); }; });
-  Promise.resolve(({ ov: ov, sl: slips, mb: members, pr: prices, qq: queue, cl: klass, rp: replay, ts: testTab })[TAB]()).catch(function (e) { say("gm", "err", e.message); });
+  Promise.resolve(({ ov: ov, sl: slips, mb: members, pr: prices, qq: queue, cl: klass, rp: replay, qa: qaward, cs: consultLink, ts: testTab })[TAB]()).catch(function (e) { say("gm", "err", e.message); });
 }
 
 /* ---- ภาพรวม ---- */
@@ -151,6 +151,43 @@ async function replay() {
   $("pane").innerHTML = h;
   document.querySelectorAll("[data-ls]").forEach(function (b) { b.onclick = async function () { var id = b.dataset.ls; try { await sb.upd("lesson", "id=eq." + id, { title: $("lt_" + id).value.trim(), video_id: $("lv_" + id).value.trim() || null, is_free: $("lf_" + id).checked }); say("gm", "ok", "บันทึกแล้ว"); } catch (e) { say("gm", "err", e.message); } }; });
   $("la").onclick = async function () { try { await sb.ins("lesson", { product_id: pr.id, ord: ls.length + 1, title: "บทที่ " + (ls.length + 1), is_free: false }); replay(); } catch (e) { say("gm", "err", e.message); } };
+}
+
+/* ---- คอนซัลต์ (K1) ---- */
+function consultLink() { $("pane").innerHTML = '<div class="card"><h2>คอนซัลต์ธุรกิจคู่ดวง</h2><p>เพิ่มคน เปิดขั้นดวง/ธุรกิจ ดูจุดชนะ · ข้อมูลลบเองใน 90 วัน</p><a class="btn full" href="consult.html">เปิดหน้าคอนซัลต์</a></div>'; }
+
+/* ---- แชมป์สมาชิกประจำไตรมาส (K1 ส่วน C) · ท่านพี่ยืนยันเอง ระบบไม่ประกาศเอง ---- */
+var QSEL = null, QTEST = false;
+function quarterList() {
+  var n = new Date(Date.now() + 7 * 36e5), y = n.getUTCFullYear(), q = Math.floor(n.getUTCMonth() / 3) + 1, out = [];
+  for (var i = 0; i < 6; i++) { out.push(y + "-Q" + q); q--; if (q === 0) { q = 4; y--; } }
+  return out;
+}
+async function qaward() {
+  var ql = quarterList(); QSEL = QSEL || ql[1];
+  var top = [], aw = null;
+  try { top = await sb.rpc("quarter_top", { p_quarter: QSEL, p_include_test: QTEST }); aw = (await sb.q("quarter_award", "quarter=eq." + QSEL))[0] || null; } catch (e) { say("gm", "err", e.message); }
+  var h = '<div class="card"><h2>แชมป์สมาชิกประจำไตรมาส</h2><small>ยอดสะสม = สลิปที่อนุมัติในไตรมาส (เวลาไทย) หักยอดคืนเงิน · ยอดเท่ากัน คนที่รายการสุดท้ายเข้ามาก่อนชนะ</small>' +
+    '<label>ไตรมาส</label><select id="qs">' + ql.map(function (x) { return '<option ' + (x === QSEL ? "selected" : "") + ">" + x + "</option>"; }).join("") + '</select><label class="chk"><input type="checkbox" id="qt" ' + (QTEST ? "checked" : "") + '><span>นับข้อมูลทดสอบ 🧪 ด้วย</span></label></div>';
+  h += '<div class="card"><h3>5 อันดับแรก</h3>' + ((top || []).length ? '<table><tr><th>#</th><th>ชื่อ</th><th>ยอด</th><th>ล่าสุด</th><th></th></tr>' + top.slice(0, 5).map(function (t) {
+    var isW = aw && aw.user_id === t.user_id;
+    return "<tr><td>" + t.rank + "</td><td>" + E(t.display_name) + (isW ? " 🏆" : "") + "</td><td>" + B(t.total) + "</td><td>" + dt(t.reached_at) + '</td><td>' + (isW && aw.status === "confirmed" ? '<span class="pill ok">ยืนยันแล้ว</span>' : '<button class="sm" data-cf="' + t.rank + '">ยืนยัน</button>') + "</td></tr>";
+  }).join("") + "</table>" : '<p class="mute">ไตรมาสนี้ยังไม่มียอด</p>') + "</div>";
+  if (aw) h += '<div class="card"><h3>สถานะรางวัล · ' + E(aw.display_name || "") + '</h3><div class="row"><button class="ghost sm" data-k="consent_announce_at">' + (aw.consent_announce_at ? "✅ ยินยอมประกาศชื่อแล้ว" : "บันทึก: เจ้าตัวยินยอมประกาศชื่อ") + '</button><button class="ghost sm" data-k="consent_clip_at">' + (aw.consent_clip_at ? "✅ ยินยอมทำคลิปแล้ว" : "บันทึก: เจ้าตัวยินยอมทำคลิป") + '</button></div>' +
+    '<label class="chk"><input type="checkbox" data-b="live_done" ' + (aw.live_done ? "checked" : "") + '><span>ไลฟ์ยกย่องแล้ว</span></label><label class="chk"><input type="checkbox" data-b="plaque_done" ' + (aw.plaque_done ? "checked" : "") + '><span>ส่งป้ายแล้ว</span></label>' +
+    '<label>วันนัดเยี่ยมชม</label><input type="date" id="qv" value="' + E(aw.visit_date || "") + '"><button class="ghost sm" id="qvs" style="margin-top:6px">บันทึกวันนัด</button>' +
+    '<small class="mute" style="display:block;margin-top:8px">การ์ดหน้าสมาชิกจะโชว์ชื่อแชมป์เมื่อ: ยืนยันแล้ว + ยินยอมประกาศชื่อ</small></div>';
+  $("pane").innerHTML = h;
+  $("qs").onchange = function () { QSEL = this.value; qaward(); };
+  $("qt").onchange = function () { QTEST = this.checked; qaward(); };
+  var patch = async function (o) { try { await sb.upd("quarter_award", "quarter=eq." + QSEL, o); qaward(); } catch (e) { say("gm", "err", e.message); } };
+  document.querySelectorAll("[data-cf]").forEach(function (b) { b.onclick = async function () {
+    var t = top.find(function (x) { return String(x.rank) === b.dataset.cf; });
+    if (!confirm("ยืนยัน " + t.display_name + " เป็นแชมป์ " + QSEL + "?")) return;
+    try { await sb.upsert("quarter_award", { quarter: QSEL, user_id: t.user_id, total: t.total, reached_at: t.reached_at, display_name: t.display_name, status: "confirmed", confirmed_by_admin_at: new Date().toISOString(), is_test: QTEST, consent_announce_at: null, consent_clip_at: null }, "quarter"); qaward(); } catch (e) { say("gm", "err", e.message); } }; });
+  document.querySelectorAll("[data-k]").forEach(function (b) { b.onclick = function () { var o = {}; o[b.dataset.k] = aw[b.dataset.k] ? null : new Date().toISOString(); patch(o); }; });
+  document.querySelectorAll("[data-b]").forEach(function (b) { b.onchange = function () { var o = {}; o[b.dataset.b] = b.checked; patch(o); }; });
+  if ($("qvs")) $("qvs").onclick = function () { patch({ visit_date: $("qv").value || null }); };
 }
 
 /* ---- โหมดซ้อม (งาน 8) ---- */

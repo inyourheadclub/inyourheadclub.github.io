@@ -28,11 +28,18 @@ async function loadPublic() {
   FEAT = await sb.q("tier_feature", "order=tier_code");
   ADDONS = await sb.q("addon", "active=eq.true&order=sort");
 }
+var QC = null;
+function quarterCard() {
+  if (!QC) return "";
+  var q = function (x) { return String(x || "").replace("-Q", " ไตรมาส "); };
+  return '<div class="card"><h3>🏆 แชมป์สมาชิกประจำไตรมาส</h3>' + (QC.champion ? '<p>แชมป์ไตรมาสที่แล้ว (' + E(q(QC.prev)) + '): <b>' + E(QC.champion) + '</b></p>' : '') +
+    '<p>ยอดสะสมของคุณในไตรมาสนี้ (' + E(q(QC.cur)) + '): <b>' + B(QC.mine) + ' บาท</b></p><small>' + E(QC.rules || "") + '</small></div>';
+}
 async function loadMine() {
   var u = ME.id;
   var r = await Promise.all([sb.q("subscription", "user_id=eq." + u), sb.q("payment", "user_id=eq." + u + "&order=created_at.desc"),
-    sb.q("horoscope_profile", "owner_user_id=eq." + u + "&order=slot_no"), sb.rpc("credit_balance", { uid: u }), sb.q("question", "user_id=eq." + u + "&order=created_at.desc"), sb.rpc("my_slot_count", { uid: u })]);
-  SUB = r[0][0] || null; PAYS = r[1]; SLOTS = r[2]; CRED = r[3]; QS = r[4]; SLOTN = r[5];
+    sb.q("horoscope_profile", "owner_user_id=eq." + u + "&order=slot_no"), sb.rpc("credit_balance", { uid: u }), sb.q("question", "user_id=eq." + u + "&order=created_at.desc"), sb.rpc("my_slot_count", { uid: u }), sb.rpc("my_quarter_card").catch(function () { return null; })]);
+  QC = r[6]; SUB = r[0][0] || null; PAYS = r[1]; SLOTS = r[2]; CRED = r[3]; QS = r[4]; SLOTN = r[5];
 }
 
 /* ---------- 1 เข้า ---------- */
@@ -70,7 +77,7 @@ function view() {
   h += '<div id="pwbox"></div>';
   h += statusCard();
   h += pdpaCard(ok);
-  if (ok) { h += slotsCard() + creditCard() + tiersCard(true) + addonCard() + '<div id="paybox"></div>' + paysCard(); }
+  if (ok) { h += slotsCard() + creditCard() + quarterCard() + tiersCard(true) + addonCard() + '<div id="paybox"></div>' + paysCard(); }
   h += '<div class="card"><small>ราคาคลาสเสาร์ดูที่หน้า <a href="/class">/class</a> · ' + E(S.disclaimer || "เพื่อเป็นแนวทาง ไม่ใช่การรับประกันผล") + '</small></div>';
   app.innerHTML = h; bind();
 }
