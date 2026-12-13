@@ -61,19 +61,21 @@
   sb.loginForm = function (box, title, extra) {
     var $ = function (i) { return document.getElementById(i); };
     box.innerHTML = '<div class="card"><h2>' + (title || "เข้าสู่ระบบ") + '</h2><p>เข้าครั้งเดียว ใช้ได้ทุกหน้า</p>' + (window.IYH_GOOGLE ? '<button class="full" id="g">เข้าด้วย Google</button><h3>หรือใช้อีเมล</h3>' : "") +
-      '<input id="em" type="email" autocomplete="email" placeholder="อีเมลของคุณ"><input id="pw" type="password" autocomplete="current-password" placeholder="รหัสผ่าน (อย่างน้อย 8 ตัว)" style="margin-top:8px">' +
+      '<input id="em" type="email" autocomplete="email" placeholder="อีเมลของคุณ"><input id="pw" type="password" autocomplete="current-password" placeholder="รหัสผ่าน (อย่างน้อย 8 ตัว)" style="margin-top:8px"><label class="chk" style="margin-top:6px"><input type="checkbox" id="sp1"><span>👁 แสดงรหัสผ่านที่พิมพ์ (เช็กว่าเป็นตัวเลข/อังกฤษ/ไทย ถูกไหม)</span></label>' +
       '<button class="full" id="li" style="margin-top:8px">เข้าสู่ระบบ</button><button class="ghost full" id="su" style="margin-top:8px">สมัคร / ตั้งรหัสใหม่ (ครั้งแรก)</button>' +
       '<button class="ghost full" id="ml" style="margin-top:8px">ไม่มีรหัส? ส่งลิงก์เข้าระบบทางอีเมล</button><div id="lm"></div></div>' + (extra || "");
     var say = function (k, m) { var e = $("lm"); e.className = "msg " + k; e.textContent = m; };
     var mail = function () { var v = $("em").value.trim(); return /^\S+@\S+\.\S+$/.test(v) ? v : (say("err", "กรอกอีเมลของคุณก่อน"), null); };
     if ($("g")) $("g").onclick = sb.loginGoogle;
+    $("sp1").onchange = function () { $("pw").type = this.checked ? "text" : "password"; };
     $("li").onclick = async function () { var em = mail(), pw = $("pw").value; if (!em) return; if (!pw) return say("err", "ใส่รหัสผ่านก่อน"); this.disabled = true; try { await sb.loginPassword(em, pw); location.reload(); } catch (e) { say("err", e.message); this.disabled = false; } };
     $("su").onclick = async function () { var em = mail(), pw = $("pw").value; if (!em) return; if (pw.length < 8) return say("err", "ตั้งรหัสผ่านอย่างน้อย 8 ตัวในช่องรหัสผ่านก่อน"); this.disabled = true; try { var r = await sb.signUp(em, pw); if (r === "in") location.reload(); else { say("ok", "สมัครแล้ว เช็กอีเมลกดยืนยัน 1 ครั้ง แล้วกลับมาเข้าด้วยรหัสผ่านนี้"); this.disabled = false; } } catch (e) { say("err", e.message); this.disabled = false; } };
     $("ml").onclick = async function () { var em = mail(); if (!em) return; try { await sb.loginEmail(em); say("ok", "ส่งลิงก์แล้ว เช็กอีเมลแล้วกดลิงก์ได้เลย"); } catch (e) { say("err", e.message); } };
   };
   // กล่องตั้ง/เปลี่ยนรหัสผ่านหลังล็อกอิน (ใส่ในหน้า member/admin)
   sb.pwBox = function (box) {
-    box.innerHTML = '<div class="card"><h3>🔑 ตั้ง/เปลี่ยนรหัสผ่าน</h3><p class="mute">ตั้งไว้ครั้งเดียว ครั้งต่อไปเข้าด้วยอีเมล + รหัสผ่าน ไม่ต้องรอลิงก์</p><input id="np" type="password" autocomplete="new-password" placeholder="รหัสผ่านใหม่ อย่างน้อย 8 ตัว"><button class="ghost full" id="npb" style="margin-top:8px">บันทึกรหัสผ่าน</button><div id="npm"></div></div>';
+    box.innerHTML = '<div class="card"><h3>🔑 ตั้ง/เปลี่ยนรหัสผ่าน</h3><p class="mute">ตั้งไว้ครั้งเดียว ครั้งต่อไปเข้าด้วยอีเมล + รหัสผ่าน ไม่ต้องรอลิงก์</p><input id="np" type="password" autocomplete="new-password" placeholder="รหัสผ่านใหม่ อย่างน้อย 8 ตัว"><label class="chk" style="margin-top:6px"><input type="checkbox" id="sp2"><span>👁 แสดงรหัสผ่านที่พิมพ์</span></label><button class="ghost full" id="npb" style="margin-top:8px">บันทึกรหัสผ่าน</button><div id="npm"></div></div>';
+    document.getElementById("sp2").onchange = function () { document.getElementById("np").type = this.checked ? "text" : "password"; };
     document.getElementById("npb").onclick = async function () { var m = document.getElementById("npm"), v = document.getElementById("np").value; if (v.length < 8) { m.className = "msg err"; m.textContent = "อย่างน้อย 8 ตัว"; return; } try { await sb.setPassword(v); m.className = "msg ok"; m.textContent = "ตั้งรหัสผ่านแล้ว"; document.getElementById("np").value = ""; } catch (e) { m.className = "msg err"; m.textContent = e.message; } };
   };
   sb.logout = function () { save(null); location.reload(); };
