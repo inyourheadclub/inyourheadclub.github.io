@@ -1,0 +1,74 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ใบดวงฉบับย่อ ฟรี · เก่งและเฮงได้</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/app.css">
+<style>
+.pil{display:flex;gap:6px}.pil div{flex:1;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:center;padding:8px 2px;filter:blur(5px);user-select:none;font-size:22px;font-weight:600}
+.lockrow{position:relative}.lockrow .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--red)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #0003;vertical-align:-2px;margin-right:4px}
+.pro{height:10px;border-radius:99px;background:#E6E3DF;overflow:hidden;margin:6px 0}.pro i{display:block;height:100%;width:20%;background:var(--red)}
+ul.s{margin:4px 0;padding-left:20px;line-height:1.7}
+</style></head><body>
+<header class="top"><h1>ใบดวงฉบับย่อ ฟรี</h1><p>กรอกวันเกิด ได้ผลทันที · ไม่ต้องสมัคร</p></header>
+<main id="app"><div class="card">กำลังโหลด…</div></main>
+<script src="js/config.js"></script><script src="js/sb.js"></script>
+<script>
+var KEY = "iyh_free_token", NAME = { O: "ไม้", C: "ทอง", E: "ไฟ", A: "ดิน", N: "น้ำ" }, E = sb.esc, app = document.getElementById("app"), timer = null, tries = 0;
+function $(i) { return document.getElementById(i); }
+function say(c, t) { var e = $("fm"); if (e) e.innerHTML = t ? '<div class="msg ' + c + '">' + E(t) + "</div>" : ""; }
+function form() {
+  var src = new URLSearchParams(location.search).get("src") || "";
+  var q = {}; try { q = JSON.parse(localStorage.getItem("iyh_thatu") || "{}"); } catch (_) {}
+  app.innerHTML = '<div class="card"><h2>🔮 วันเกิดของคุณ</h2><p class="mute" style="margin:0 0 6px">ได้ธาตุประจำตัว จุดแข็ง 3 ข้อ จุดระวัง สีมงคล และจังหวะเดือนนี้ · ฟรี</p>' +
+    '<label>ชื่อเล่น</label><input id="nk" maxlength="30" value="' + E(q.nick || "") + '" autocomplete="off">' +
+    '<label>วันเกิด</label><input type="date" id="bd">' +
+    '<label>เวลาเกิด (ไม่ทราบเว้นว่างได้)</label><input type="time" id="bt">' +
+    '<label class="chk"><input type="checkbox" id="pd"><span>ยินยอมให้เก็บวัน-เวลาเกิดของฉันเพื่อทำใบดวงนี้ · เก็บไม่เกิน 30 วัน · กดลบได้ทุกเมื่อ</span></label>' +
+    '<button class="full" id="go">ดูใบดวงฟรี</button><div id="fm"></div></div>';
+  $("go").onclick = async function () {
+    var bd = $("bd").value; if (!bd) return say("err", "ใส่วันเกิดก่อน"); if (!$("pd").checked) return say("err", "ต้องติ๊กยินยอมก่อน");
+    this.disabled = true; say("info", "กำลังส่ง…");
+    try {
+      var t = await sb.rpc("free_card_submit", { p_nick: $("nk").value.trim() || null, p_date: bd, p_time: $("bt").value || null, p_consent: true });
+      localStorage.setItem(KEY, t); wait(t);
+    } catch (e) { say("err", e.message); this.disabled = false; }
+  };
+}
+function wait(t) {
+  tries = 0; app.innerHTML = '<div class="card"><h2>🔮 กำลังคำนวณดวง…</h2><p class="mute" id="ws">ปกติไม่เกิน 2 นาที · หน้านี้อัปเดตเอง ไม่ต้องกดอะไร · ปิดหน้าแล้วกลับมาเปิดใหม่ได้ ผลจะรออยู่</p><div class="pro"><i id="pb" style="width:8%"></i></div></div>';
+  clearInterval(timer); timer = setInterval(async function () {
+    tries++; var b = $("pb"); if (b) b.style.width = Math.min(95, 8 + tries * 3) + "%";
+    try {
+      var r = await sb.rpc("free_card_get", { p_token: t });
+      if (!r) { clearInterval(timer); localStorage.removeItem(KEY); return form(); }
+      if (r.status === "done") { clearInterval(timer); return show(r, t); }
+      if (r.status === "err") { clearInterval(timer); return fail(); }
+    } catch (_) {}
+    if (tries > 100) { clearInterval(timer); var w = $("ws"); if (w) w.textContent = "ใช้เวลานานกว่าปกติ · ปิดหน้านี้แล้วกลับมาเปิดใหม่อีกสักครู่ ผลจะรออยู่"; }
+  }, 3000);
+}
+function fail() { app.innerHTML = '<div class="card"><div class="msg err">คำนวณไม่สำเร็จ ลองกรอกใหม่อีกครั้ง</div><button class="full" id="rt">กรอกใหม่</button></div>'; $("rt").onclick = function () { localStorage.removeItem(KEY); form(); }; }
+function show(r, t) {
+  var d = r.data || {}, nick = r.nick || "", q = null; try { q = JSON.parse(localStorage.getItem("iyh_thatu") || "null"); } catch (_) {}
+  var h = '<div class="card"><small>' + E(nick ? "ใบดวงของ " + nick : "ใบดวงของคุณ") + (d.born ? " · เกิด " + E(d.born) : "") + (d.thday ? " วัน" + E(d.thday) : "") + "</small>" +
+    '<h2 style="font-size:24px;margin:6px 0 2px">ธาตุประจำตัว: ' + E(d.el_name || "-") + "</h2><small>ธาตุประจำตัว = ธาตุของ \"ตัวคุณเอง\" จากวันเกิด (ไม่ใช่ปีเกิด)</small></div>";
+  if (q && q.el && d.el && q.el !== d.el) h += '<div class="msg info" style="font-size:15px">⚠️ <b>คุณอาจใช้ธาตุผิดฝั่งอยู่</b><br>แบบทดสอบบอกว่าคุณเด่นธาตุ' + E(NAME[q.el] || "") + " แต่ดวงวันเกิดคือธาตุ" + E(d.el_name) +
+    ' · สองอย่างไม่ตรงกัน = ตอนนี้คุณอาจทำงาน/ตัดสินใจสวนธาตุตัวเอง<br><a class="btn full" style="margin-top:8px" href="replay.html?src=free">ดูคอร์สบท 1–3 ฟรี ›</a></div>';
+  if ((d.strengths || []).length) h += '<div class="card"><h2>💪 จุดแข็ง 3 ข้อ</h2><ul class="s">' + d.strengths.map(function (x) { return "<li>" + E(x) + "</li>"; }).join("") + "</ul></div>";
+  if (d.caution) h += '<div class="card"><h2>⚠️ จุดที่ต้องระวัง</h2><p style="margin:0">' + E(d.caution) + "</p></div>";
+  if ((d.colors || []).length) h += '<div class="card"><h2>🎨 สีมงคล</h2><p style="margin:0">' + d.colors.map(function (c) { return (c.hex ? '<span class="sw" style="background:' + E(c.hex) + '"></span>' : "") + E(c.name); }).join(" · ") + '</p><small>ใส่ ใช้ หรือวางของสีนี้ใกล้ตัว = เสริมโชคและการเงิน</small></div>';
+  if (d.month) h += '<div class="card"><h2>📅 จังหวะเดือนนี้</h2><p style="margin:0">' + E(d.month) + "</p></div>";
+  h += '<div class="card"><h2>🔒 ผัง 4 เสาเต็ม</h2><p class="mute" style="margin:0 0 8px">เสาราก · เสาการงาน · เสาตัวคุณ · เสาปลายทาง · วัยจร สีเลขเต็ม</p><div class="lockrow"><div class="pil"><div>甲子</div><div>乙丑</div><div>丙寅</div><div>丁卯</div></div><div class="lk">🔒 ปลดล็อกในคลาส</div></div>' +
+    '<p style="margin:10px 0 2px"><b>ปลดล็อกแล้ว 2 จาก 10</b></p><div class="pro"><i></i></div><small>ได้ฟรี: ธาตุประจำตัว + จุดแข็ง/จุดระวัง/สี/จังหวะเดือน · อีก 8 ส่วน (ผัง 4 เสา วัยจร ฯลฯ) อยู่ในใบดวงเต็มของคลาสเสาร์</small>' +
+    '<a class="btn full" style="margin-top:10px" href="class.html?src=free">ดูคลาสเสาร์ + ใบดวงเต็ม ›</a><a class="btn ghost full" style="margin-top:8px" href="replay.html?src=free">ดูคอร์สบท 1–3 ฟรีก่อน ›</a></div>';
+  h += '<div class="card"><button class="ghost full" id="del">ลบวันเกิดและผลของฉัน</button><p class="mute" style="text-align:center;margin:8px 0 0">เพื่อเป็นแนวทาง ไม่ใช่การรับประกันผล</p></div>';
+  app.innerHTML = h;
+  $("del").onclick = async function () { if (!confirm("ลบวันเกิดและใบดวงนี้ทั้งหมด?")) return; try { await sb.rpc("free_card_delete", { p_token: t }); } catch (_) {} localStorage.removeItem(KEY); form(); };
+}
+(async function () {
+  if (!sb.ready) { app.innerHTML = '<div class="card"><div class="msg info">ระบบยังไม่เปิด</div></div>'; return; }
+  var t = localStorage.getItem(KEY);
+  if (!t) return form();
+  try { var r = await sb.rpc("free_card_get", { p_token: t }); if (!r) { localStorage.removeItem(KEY); return form(); } if (r.status === "done") return show(r, t); if (r.status === "err") return fail(); wait(t); }
+  catch (e) { form(); }
+})();
+</script></body></html>
