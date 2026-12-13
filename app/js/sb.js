@@ -33,7 +33,7 @@
   sb.loggedIn = function () { return !!ses(); };
   sb.uid = function () { var s = ses(); return s ? uidOf(s.access_token) : null; };
   sb.loginGoogle = function () { location.href = C.url + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.href.split("#")[0]); };
-  sb.loginEmail = function (email) { return call("POST", "/auth/v1/otp", { email: email, create_user: true, options: { emailRedirectTo: location.href.split("#")[0] } }); };
+  sb.loginEmail = function (email) { return call("POST", "/auth/v1/otp?redirect_to=" + encodeURIComponent(location.href.split("#")[0]), { email: email, create_user: true }); };
   // ล็อกอินด้วยรหัสผ่าน (ไม่ต้องรอเมล · ลิงก์เมลฟรีส่งได้แค่ ~2 ฉบับ/ชม.)
   async function authPost(path, body, method) {
     var t = method === "PUT" ? await token() : null;
@@ -52,7 +52,7 @@
   }
   sb.loginPassword = async function (email, pw) { var s = await authPost("/auth/v1/token?grant_type=password", { email: email, password: pw }); save(s); return s; };
   sb.signUp = async function (email, pw) {
-    var j = await authPost("/auth/v1/signup", { email: email, password: pw, options: { emailRedirectTo: location.href.split("#")[0] } });
+    var j = await authPost("/auth/v1/signup?redirect_to=" + encodeURIComponent(location.href.split("#")[0]), { email: email, password: pw });
     if (j.access_token) { save(j); return "in"; }
     var u = j.user || j; if (u && u.identities && u.identities.length === 0) return "exists";   // อีเมลนี้สมัครแล้ว (ฐานไม่ฟ้อง แต่ส่ง identities ว่าง)
     return "mail";   // ฐานยังเปิดให้ยืนยันอีเมลก่อน
