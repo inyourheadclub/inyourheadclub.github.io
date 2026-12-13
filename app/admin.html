@@ -59,11 +59,24 @@ function slips() {
   D.pay.forEach(function (p) {
     h += '<tr class="tap" data-p="' + p.id + '"><td>' + dt(p.created_at) + "</td><td>" + who(p.user_id) + test(p) + "</td><td>" + B(p.amount) + '</td><td><span class="pill ' + th[p.status][0] + '">' + th[p.status][1] + "</span></td></tr>";
     if (OPEN === p.id) h += '<tr><td colspan="4"><small>' + E(p.kind) + " · " + E(p.tier_code || p.addon_code || "") + '</small><div id="slipimg"></div>' +
-      (p.status === "pending" ? '<div class="row"><button class="ok" data-ok="' + p.id + '">✅ อนุมัติ</button><button class="no" data-no="' + p.id + '">❌ ไม่ผ่าน</button></div>' : "") + "</td></tr>";
+      (p.status === "pending" ? '<div class="row"><button class="ok" data-ok="' + p.id + '">✅ อนุมัติ</button><button class="no" data-no="' + p.id + '">❌ ไม่ผ่าน</button></div>' : "") +
+      (p.status === "approved" ? '<div class="card" style="margin:8px 0"><h3>ยอดคืนเงิน</h3><small>ยอดจ่าย ' + B(p.amount) + ' บาท · คืนแล้ว ' + B(p.refund_amount || 0) + ' บาท · ใส่ได้ 0–' + B(p.amount) + ' (หักจากยอดแชมป์ไตรมาส)</small>' +
+        '<div class="row" style="flex-wrap:wrap;gap:6px"><input type="number" inputmode="numeric" min="0" max="' + p.amount + '" step="1" id="rfv" value="' + (p.refund_amount || 0) + '" style="flex:1;min-width:120px"><button class="ghost" id="rfb" data-rf="' + p.id + '">บันทึกยอดคืน</button></div><div id="rfm"></div></div>' : "") + "</td></tr>";
   });
   $("pane").innerHTML = h + "</table></div>";
   document.querySelectorAll("[data-p]").forEach(function (r) { r.onclick = function () { OPEN = OPEN === r.dataset.p ? null : r.dataset.p; slips(); showSlip(); }; });
   document.querySelectorAll("[data-ok]").forEach(function (b) { b.onclick = async function () { this.disabled = true; try { var r = await sb.rpc("approve_payment", { pid: b.dataset.ok }); say("gm", "ok", "อนุมัติแล้ว (" + r + ")"); await load(); OPEN = null; draw(); } catch (e) { say("gm", "err", e.message); this.disabled = false; } }; });
+  var rb = $("rfb"); if (rb) rb.onclick = async function () {
+    var p = D.pay.find(function (x) { return x.id === rb.dataset.rf; }), raw = $("rfv").value.trim(), v = Number(raw);
+    if (!p || !ME || !ME.is_admin) return say("rfm", "err", "เฉพาะแอดมิน");
+    if (raw === "" || !Number.isInteger(v) || v < 0) return say("rfm", "err", "ใส่ยอดเป็นจำนวนเต็มบาท ตั้งแต่ 0 ขึ้นไป");
+    if (v > p.amount) return say("rfm", "err", "ยอดคืนเกินยอดจ่าย (" + B(p.amount) + " บาท)");
+    if (v === (p.refund_amount || 0)) return say("rfm", "info", "ยอดเท่าเดิม ไม่ต้องบันทึก");
+    if (!confirm("ยืนยันบันทึกยอดคืนเงิน " + B(v) + " บาท ของสลิป " + B(p.amount) + " บาท (" + who(p.user_id).replace(/<[^>]*>/g, "") + ")?\nยอดนี้จะถูกหักจากยอดสะสมแชมป์ไตรมาส")) return;
+    rb.disabled = true;
+    try { await sb.rpc("set_payment_refund", { pid: p.id, amt: v }); say("gm", "ok", "บันทึกยอดคืนแล้ว " + B(v) + " บาท"); await load(); draw(); }
+    catch (e) { say("rfm", "err", e.message); rb.disabled = false; }
+  };
   document.querySelectorAll("[data-no]").forEach(function (b) { b.onclick = async function () { var why = prompt("เหตุผลที่ไม่ผ่าน (ให้ลูกค้าเห็น)", "ยอดไม่ตรง"); if (why === null) return; try { await sb.rpc("reject_payment", { pid: b.dataset.no, why: why }); await load(); OPEN = null; draw(); } catch (e) { say("gm", "err", e.message); } }; });
 }
 async function showSlip() {
