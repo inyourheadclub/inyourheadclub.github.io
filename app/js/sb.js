@@ -54,6 +54,7 @@
   sb.signUp = async function (email, pw) {
     var j = await authPost("/auth/v1/signup", { email: email, password: pw, options: { emailRedirectTo: location.href.split("#")[0] } });
     if (j.access_token) { save(j); return "in"; }
+    var u = j.user || j; if (u && u.identities && u.identities.length === 0) return "exists";   // อีเมลนี้สมัครแล้ว (ฐานไม่ฟ้อง แต่ส่ง identities ว่าง)
     return "mail";   // ฐานยังเปิดให้ยืนยันอีเมลก่อน
   };
   sb.setPassword = function (pw) { return authPost("/auth/v1/user", { password: pw }, "PUT"); };
@@ -69,7 +70,7 @@
     if ($("g")) $("g").onclick = sb.loginGoogle;
     $("sp1").onchange = function () { $("pw").type = this.checked ? "text" : "password"; };
     $("li").onclick = async function () { var em = mail(), pw = $("pw").value; if (!em) return; if (!pw) return say("err", "ใส่รหัสผ่านก่อน"); this.disabled = true; try { await sb.loginPassword(em, pw); location.reload(); } catch (e) { say("err", e.message); this.disabled = false; } };
-    $("su").onclick = async function () { var em = mail(), pw = $("pw").value; if (!em) return; if (pw.length < 8) return say("err", "ตั้งรหัสผ่านอย่างน้อย 8 ตัวในช่องรหัสผ่านก่อน"); this.disabled = true; try { var r = await sb.signUp(em, pw); if (r === "in") location.reload(); else { say("ok", "สมัครแล้ว เช็กอีเมลกดยืนยัน 1 ครั้ง แล้วกลับมาเข้าด้วยรหัสผ่านนี้"); this.disabled = false; } } catch (e) { say("err", e.message); this.disabled = false; } };
+    $("su").onclick = async function () { var em = mail(), pw = $("pw").value; if (!em) return; if (pw.length < 8) return say("err", "ตั้งรหัสผ่านอย่างน้อย 8 ตัวในช่องรหัสผ่านก่อน"); this.disabled = true; try { var r = await sb.signUp(em, pw); if (r === "in") location.reload(); else if (r === "exists") { say("err", "อีเมลนี้สมัครไว้แล้ว · ใส่รหัสผ่านเดิมแล้วกด \"เข้าสู่ระบบ\" · ลืมรหัส กด \"ไม่มีรหัส? ส่งลิงก์เข้าระบบทางอีเมล\""); this.disabled = false; } else { say("ok", "สมัครแล้ว เช็กอีเมลกดยืนยัน 1 ครั้ง แล้วกลับมาเข้าด้วยรหัสผ่านนี้"); this.disabled = false; } } catch (e) { say("err", e.message); this.disabled = false; } };
     $("ml").onclick = async function () { var em = mail(); if (!em) return; try { await sb.loginEmail(em); say("ok", "ส่งลิงก์แล้ว เช็กอีเมลแล้วกดลิงก์ได้เลย"); } catch (e) { say("err", e.message); } };
   };
   // กล่องตั้ง/เปลี่ยนรหัสผ่านหลังล็อกอิน (ใส่ในหน้า member/admin)
