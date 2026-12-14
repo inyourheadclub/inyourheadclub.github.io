@@ -186,9 +186,11 @@
     for (var i = ids.length - 1; i > 0; i--) { var j = r[i] % (i + 1), t = ids[i]; ids[i] = ids[j]; ids[j] = t; }
     return ids;
   }
-  function cardHtml(c, i, big) {
+  var CIR = ["①", "②", "③"];
+  function numOf(T, id) { var k = T.order ? T.order.indexOf(id) : -1; return k > -1 ? k + 1 : 0; }
+  function cardHtml(c, i, big, num) {
     var tc = { "+": "t-p", "~": "t-m", "-": "t-n" }[c.tone];
-    return '<div class="cd ' + tc + '"><div class="pos">ใบที่ ' + (i + 1) + " · " + CARDNAME[i] + '</div><h3>' + E(c.name) + '</h3><div class="set">' + E(c.setName) + " · " + { "+": "ไพ่ดี", "~": "ไพ่กลาง/มีเงื่อนไข", "-": "ไพ่เตือน" }[c.tone] + "</div><p>" + E(c.key) + "</p></div>";
+    return '<div class="cd ' + tc + '"><div class="pos">' + CIR[i] + " ใบที่ " + (i + 1) + " · " + CARDNAME[i] + (num ? ' · <b class="no">เลข ' + num + "</b>" : "") + '</div><h3>' + E(c.name) + '</h3><div class="set">' + E(c.setName) + " · " + { "+": "ไพ่ดี", "~": "ไพ่กลาง/มีเงื่อนไข", "-": "ไพ่เตือน" }[c.tone] + "</div><p>" + E(c.key) + "</p></div>";
   }
   function pane5() {
     if (!DECK) { $("pane").innerHTML = '<div class="msg err">โหลดไพ่ไม่สำเร็จ (data/deck.json)</div>'; return; }
@@ -199,10 +201,10 @@
     h += '<div class="card"><h2>คำถามของคนนี้</h2><textarea id="q5" placeholder="เช่น ปีนี้ควรเปิดร้านใหม่ไหม">' + E(T.q) + '</textarea><label>หัวข้อ (เลือกเอง หรือพิมพ์คำถามให้ระบบเดา)</label><div class="topics">' +
       Object.keys(DECK.topics).map(function (k) { return '<button data-tp="' + k + '" class="' + (T.topic === k ? "on" : "") + '">' + E(DECK.topics[k].name) + "</button>"; }).join("") + "</div></div>";
     if (!T.order && !T.saved) h += '<div class="card"><button id="sh" class="full">🃏 สับไพ่ ๖๗ ใบ</button><p class="mute">ตั้งใจถามเรื่องเดียว แล้วเลือก ๓ ใบ · เปิดทีละใบ</p></div>';
-    else if (!T.saved && T.pick.length < 3) h += '<div class="card"><h2>เลือกไพ่ ๓ ใบ (' + T.pick.length + "/3)</h2><div class=\"fan\">" + T.order.map(function (id, i) { var n = T.pick.indexOf(id); return '<button data-p="' + id + '" class="' + (n > -1 ? "sel" : "") + '">' + (n > -1 ? n + 1 : "") + "</button>"; }).join("") + '</div><button class="ghost sm" id="sh">สับใหม่</button></div>';
+    else if (!T.saved) h += '<div class="card"><h2>เลือกไพ่ ๓ ใบ · พิมพ์เลข 3 ตัวได้ (' + T.pick.length + "/3)</h2><small class=\"mute\">แตะใบที่คนดูบอกเลข หรือพิมพ์เลข ๓ ตัวด้านล่าง</small><div class=\"fan\">" + T.order.map(function (id, i) { var n = T.pick.indexOf(id); return '<button data-p="' + id + '" class="' + (n > -1 ? "sel" : "") + '"><span class="pn">' + (i + 1) + "</span>" + (n > -1 ? '<span class="ord">' + CIR[n] + "</span>" : "") + "</button>"; }).join("") + '</div><div class="row"><input id="mn" inputmode="numeric" placeholder="เช่น 12 45 7" autocomplete="off"><button id="mg">เปิดไพ่เลย</button></div><div id="mm" class="msg" style="display:none"></div><button class="ghost sm" id="sh">สับใหม่</button></div>';
     if (T.pick.length === 3) {
       var cs = T.pick.map(function (id) { return DECK.cards.filter(function (c) { return c.id === id; })[0]; });
-      h += '<div class="slots">' + cs.map(function (c, i) { return i < T.open ? cardHtml(c, i) : '<div class="cd back"><div class="pos">ใบที่ ' + (i + 1) + " · " + CARDNAME[i] + "</div>" + (i === T.open ? '<button data-op="' + i + '">เปิดใบที่ ' + (i + 1) + "</button>" : "<small>รอเปิดใบก่อนหน้า</small>") + "</div>"; }).join("") + "</div>";
+      h += '<div class="slots">' + cs.map(function (c, i) { var nm = numOf(T, c.id); return i < T.open ? cardHtml(c, i, 0, nm) : '<div class="cd back"><div class="pos">' + CIR[i] + " ใบที่ " + (i + 1) + " · " + CARDNAME[i] + "</div>" + (nm ? '<div class="bigno">' + nm + "</div>" : "") + (i === T.open ? '<button data-op="' + i + '">เปิดใบที่ ' + (i + 1) + "</button>" : "<small>รอเปิดใบก่อนหน้า</small>") + "</div>"; }).join("") + "</div>";
       if (T.open === 3) {
         var r = tri(T.pick, T.topic), rd = (P.data && P.data.readings) || {}, key = r.triTopic, rr = rd[key] || rd.general, ds = [], names = [];
         ((rr && rr.parts) || []).forEach(function (p) { ds.push(p.level || lvOf(p.score)); names.push(p.name + " " + LVN[p.level || lvOf(p.score)][0]); });
@@ -224,7 +226,15 @@
     $("q5").oninput = function () { T.q = this.value; if (!T.manual) { var k = detect(T.q); if (k !== T.topic) { T.topic = k; document.querySelectorAll("[data-tp]").forEach(function (b) { b.className = b.dataset.tp === k ? "on" : ""; }); } } };
     document.querySelectorAll("[data-tp]").forEach(function (b) { b.onclick = function () { T.topic = b.dataset.tp; T.manual = true; if (T.open === 3 && !T.saved) { pane5(); } else document.querySelectorAll("[data-tp]").forEach(function (x) { x.className = x.dataset.tp === T.topic ? "on" : ""; }); }; });
     if ($("sh")) $("sh").onclick = function () { T.order = shuffle(); T.pick = []; T.open = 0; T.saved = false; pane5(); };
-    document.querySelectorAll("[data-p]").forEach(function (b) { b.onclick = function () { var id = b.dataset.p, i = T.pick.indexOf(id); if (i > -1) T.pick.splice(i, 1); else if (T.pick.length < 3) T.pick.push(id); pane5(); }; });
+    document.querySelectorAll("[data-p]").forEach(function (b) { b.onclick = function () { var id = b.dataset.p, i = T.pick.indexOf(id); if (i > -1) T.pick.splice(i, 1); else if (T.pick.length < 3) T.pick.push(id); T.open = 0; pane5(); }; });
+    function goNums() {
+      var m = $("mm"), ns = ($("mn").value.match(/\d+/g) || []).map(Number), bad = function (t) { m.style.display = "block"; m.className = "msg err"; m.textContent = t; };
+      if (ns.length !== 3) return bad("ต้องพิมพ์เลข 3 ตัว (ตอนนี้ " + ns.length + ")");
+      if (ns.some(function (n) { return n < 1 || n > T.order.length; })) return bad("เลขต้องอยู่ระหว่าง 1–" + T.order.length);
+      if (ns[0] === ns[1] || ns[0] === ns[2] || ns[1] === ns[2]) return bad("เลขซ้ำกัน ต้องคนละใบ");
+      T.pick = ns.map(function (n) { return T.order[n - 1]; }); T.open = 3; pane5();
+    }
+    if ($("mg")) { $("mg").onclick = goNums; $("mn").onkeydown = function (e) { if (e.key === "Enter") goNums(); }; }
     document.querySelectorAll("[data-op]").forEach(function (b) { b.onclick = function () { T.open = +b.dataset.op + 1; pane5(); }; });
     if ($("nw")) $("nw").onclick = function () { T5 = { q: "", topic: "general", manual: false, order: null, pick: [], open: 0 }; pane5(); };
     if ($("sv") && !T.saved) $("sv").onclick = function () { P.biz.tri = T.result; T.saved = true; saveBiz(); pane5(); };
