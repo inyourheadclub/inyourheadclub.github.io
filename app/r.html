@@ -551,8 +551,10 @@ if(P.get('h'))setTimeout(()=>document.body.setAttribute('data-h',document.docume
   if(!id)return say('ไม่มี id · เปิดจากหน้าคอนซัลต์ → แตะชื่อคน → "เปิดหน้าผลดวงใหม่" <br><a href="consult.html">ไปหน้าคอนซัลต์</a>');
   let row;try{row=(await sb.q('consult_person','id=eq.'+encodeURIComponent(id)+'&select=id,name,status,is_test,biz,r:data->r,err:data->err'))[0]}catch(e){return say('โหลดไม่ได้: '+e.message)}
   if(!row)return say('ไม่พบคนนี้ (อาจถูกลบแล้ว) <br><a href="consult.html">กลับหน้าคอนซัลต์</a>');
-  if(!row.r||row.r.err||!row.r.meta)return say((row.r&&row.r.err?'คำนวณไม่ได้: '+row.r.err:(row.err?'คำนวณไม่ได้: '+row.err:'ระบบกำลังคำนวณหน้าผลดวงของ '+row.name+' (ราว 2 นาที)'))+'<br><button class="btn" onclick="location.reload()">รีเฟรช</button> <a href="consult.html">กลับ</a>');
+  if(!row.r||row.r.err||!row.r.meta){var _k='rwait'+id,_n=+(sessionStorage.getItem(_k)||0)+1;sessionStorage.setItem(_k,_n);if(_n<=45)setTimeout(()=>location.reload(),4000);else sessionStorage.removeItem(_k);}
+  if(!row.r||row.r.err||!row.r.meta)return say((row.r&&row.r.err?'คำนวณไม่ได้: '+row.r.err:(row.err?'คำนวณไม่ได้: '+row.err:'ระบบกำลังคำนวณหน้าผลดวงของ '+row.name+' (หน้านี้อัปเดตเอง ปกติไม่เกิน 2 นาที)'))+'<br><button class="btn" onclick="location.reload()">รีเฟรช</button> <a href="consult.html">กลับ</a>');
   let sh;try{sh=await (await fetch('data/r_shared.json?v='+Date.now())).json()}catch(e){return say('โหลดไพ่ไม่ได้ (data/r_shared.json)')}
+  sessionStorage.removeItem('rwait'+id);
   window.__PERSON={id:row.id,name:row.name,biz:row.biz||{}};
   window.__D=Object.assign({},row.r,sh);window.__D.life.not_computable=sh.not_computable;
   document.title='ผลดวง · '+row.name;
