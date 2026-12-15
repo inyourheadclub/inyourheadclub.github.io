@@ -214,7 +214,7 @@ h2.ot{font-size:40px;margin:56px 0 6px;color:var(--red)}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797335064";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797335148";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
 <script type="text/plain" id="mainjs">
 const D=window.__D;
@@ -478,7 +478,7 @@ ${t1.th_only.length?`<div class="nm"><span class="lab2 t">ไทยเสริ�
 ${traitPane(t1)}${tlBox('①','นิสัยโดยรวม ↓ รายละเอียดอยู่ด้านล่าง',30,b1)}${tlBox('②','อดีต–ปัจจุบัน <button class="lfb" data-m="past">ดูไทม์ไลน์ทั้งชีวิต ›</button>',660,b2)}${tlBox('③','อนาคตต่อจากนี้ <button class="lfb" data-m="fut">ดูไทม์ไลน์ทั้งชีวิต ›</button>',1290,b3)}`,2640)+`<div class="ft" style="padding:10px 18px">คำนวณจากเครื่องคำนวณเดิม (ปาจื้อ · ปีจร/วัยจร · ดาวจรไทย · ๑๒ ฐาน) · อายุ = พ.ศ. นั้น ลบ ${BE0}</div>`}
 const BE0=D.life.be0;
 /* ---------- วาด ---------- */
-function draw(){draw0();askUI();bindShare();penUI()}
+function draw(){draw0();askUI();bindShare();penUI();themeFix()}
 function draw0(){
   document.body.classList.toggle('ph',innerHeight<520||P.get('ph')=='1');
   document.getElementById('who').innerHTML=`<b>คุณ${E(M.nick)}</b><span>${E(M.born)} · ${hideT?'เวลา ••.••':(M.know_time?E(M.tob)+' น.':'ไม่ทราบเวลาเกิด')} · ${E(M.sex)}${ageTxt()} · ปี${E(M.zodiac)}${yearPil()} · ${E(M.dm)}</span><button class="chip tgt" style="font-size:16px;padding:2px 14px;margin-top:6px">${hideT?'👁 แสดงเวลา':'🙈 ซ่อนเวลา'}</button>`;
@@ -619,6 +619,15 @@ function lucksBars(o){return `<div class="lg2" style="gap:12px">${o.lucks.map(l=
 
 function ageTxt(){if(!M.dob)return '';const [y,m,d]=M.dob.split('-').map(Number),n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1==m&&n.getDate()<d))a--;return ` · อายุ ${a} (จีน ${a+1})`}
 function yearPil(){const p=(D.ov.pillars||[]).find(x=>x.k=='ปี');return p&&p.gan&&p.gan!='?'?` ${p.gan}${p.zhi} ${p.gwx}${p.gp=='+'?'หยาง':p.gp=='-'?'หยิน':''}`:''}
+
+const PMAP={'#961C24':'#A8505E','#7A121A':'#8E3F4C','#8F1A22':'#9A4553','#B42318':'#C0575F','#B45309':'#C9824F','#1B6E35':'#4E8F6C','#1565C0':'#4F86C6','#C62828':'#D0605F','#2E7D4F':'#4C9A74','#8B5A2B':'#B07A58','#6B7783':'#8E9AA8','#1D4E89':'#4B78AE','#5B3E8F':'#8A6FC0',
+ '#FFFDF8':'#FCF8FB','#EFEAE3':'#F4EFF6','#E6E3DF':'#EADFEA','#D8D4CE':'#DDD0DE','#FFF3E3':'#FFF1EA','#FFF1DF':'#FFF1EA','#FFF8EA':'#FFF4EE','#F0C28C':'#F2C9AE','#E9C77B':'#EBCB93','#F3D58A':'#F0D9A5','#FDE9A8':'#F6E3B8','#FFF0B8':'#F8EBC8','#E6F3EA':'#E6F3EE','#9ACBA8':'#A9D2BD','#FDECEC':'#F9E6EA','#EEEBE6':'#F1EBF2','#ECE8E2':'#EFE9F0','#FBF9F6':'#FBF7FB','#D9C9B8':'#DDCBD6','#CFC8BD':'#D4C7D4','#6E6E73':'#6F6A78','#5F5B55':'#5E5868','#8E8A84':'#9A93A6','#1D1D1F':'#2B2630'};
+const PST=localStorage.getItem('iyh_theme')=='pst',pstr=t=>t.replace(/#[0-9a-fA-F]{6}\b/g,m=>PMAP[m.toUpperCase()]||m);
+if(PST)document.querySelectorAll('style').forEach(st=>{st.textContent=pstr(st.textContent)});
+function themeFix(){
+  if(PST)document.querySelectorAll('[style*="#"]').forEach(e=>e.setAttribute('style',pstr(e.getAttribute('style'))));
+  const w=document.getElementById('who');if(w&&!document.getElementById('thmT')){const b=document.createElement('button');b.id='thmT';b.className='chip';b.style.cssText='font-size:16px;padding:2px 14px;margin:6px 0 0 8px';b.textContent='🎨 ธีม: '+(PST?'พาสเทล':'เดิม')+' (สลับ)';
+    b.onclick=()=>{try{localStorage.setItem('iyh_theme',PST?'old':'pst')}catch(_){}location.reload()};w.appendChild(b)}}
 
 addEventListener('resize',()=>{small=false;draw()});if(P.get('hide')=='1')hideT=true;
 draw();
