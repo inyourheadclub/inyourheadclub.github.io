@@ -489,9 +489,6 @@ function draw0(){
   lifeLayer();
   if(tab=='sum')roadBind();
 }
-addEventListener('resize',()=>{small=false;draw()});if(P.get('hide')=='1')hideT=true;
-draw();
-if(P.get('h'))setTimeout(()=>document.body.setAttribute('data-h',document.documentElement.scrollHeight),600);
 
 /* ---------- ถามเสี่ยว (ปุ่มลอย · เฉพาะแท็บเปิดไพ่ 3 ใบ + แผนที่นำทาง) ----------
    คำถามเก็บที่ consult_person.biz.asks · เครื่องตอบ (ask_engine ตัวเดิมบนคอมงาน) เขียนคำตอบที่ data.answers[รหัสคำถาม]
@@ -523,6 +520,10 @@ async function askUI(){document.querySelectorAll('.askfab,.askpan').forEach(e=>e
 <div class="ab2" id="askbody">${askList.slice().reverse().map(askCard).join('')||'<div class="sm" style="font-size:18px">พิมพ์คำถามด้านล่าง หรือกดไมค์บนคีย์บอร์ดมือถือเพื่อพูด · คำตอบแบ่ง 3 ส่วน: ดวงจีน · ดวงไทย · สรุปรวม'+(picks.length==3?'<br>เปิดไพ่ 3 ใบไว้แล้ว → ไพ่จะช่วยตัดสินตอนจีนกับไทยไม่ตรงกัน':'<br>ยังไม่ได้เปิดไพ่ 3 ใบ → ถ้าจีนกับไทยไม่ตรงกัน จะบอกว่าสองศาสตร์เห็นต่าง')+'</div>'}</div>
 <div class="af"><textarea id="askq" placeholder="พิมพ์คำถาม เช่น ปีหน้าควรเปลี่ยนงานไหม" ${''}></textarea><div class="r2"><button class="btn" id="asks">ถามเลย</button><span class="sm" style="font-size:16px">ใช้ผลคำนวณจริงของคุณ${E(M.nick)} เท่านั้น ไม่แต่งเพิ่ม</span></div></div>`;
   document.body.appendChild(p);document.getElementById('askx').onclick=()=>{askOpen=false;askUI()};document.getElementById('asks').onclick=askSend}
+
+addEventListener('resize',()=>{small=false;draw()});if(P.get('hide')=='1')hideT=true;
+draw();
+if(P.get('h'))setTimeout(()=>document.body.setAttribute('data-h',document.documentElement.scrollHeight),600);
 </script>
 <script>
 (async function(){
