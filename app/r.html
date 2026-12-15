@@ -467,7 +467,7 @@ const BE0=D.life.be0;
 function draw(){draw0();askUI();bindShare()}
 function draw0(){
   document.body.classList.toggle('ph',innerHeight<520||P.get('ph')=='1');
-  document.getElementById('who').innerHTML=`<b>คุณ${E(M.nick)}</b><span>${E(M.born)} · ${E(M.tob)} น. · ${E(M.sex)} · ปี${E(M.zodiac)} · ${E(M.dm)}</span>`;
+  document.getElementById('who').innerHTML=`<b>คุณ${E(M.nick)}</b><span>${E(M.born)} · ${M.know_time?E(M.tob)+' น.':'ไม่ทราบเวลาเกิด'} · ${E(M.sex)} · ปี${E(M.zodiac)} · ${E(M.dm)}</span>`;
   document.getElementById('tabs').innerHTML=TABS.map(([k,n])=>`<button data-t="${k}" class="${k==tab?'on':''}">${n}</button>`).join('');
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw();scrollTo(0,0)});
   const stage=tab=='wz'||tab=='ov';
