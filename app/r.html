@@ -478,7 +478,7 @@ function draw0(){
   document.getElementById('tabs').innerHTML=TABS.map(([k,n])=>`<button data-t="${k}" class="${k==tab?'on':''}">${n}</button>`).join('');
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw();scrollTo(0,0)});
   const stage=tab=='wz'||tab=='ov';
-  document.getElementById('main').innerHTML=(stage&&isPortPhone()&&!small)?rotate():{wz:tWZ,ov:tOV,cn:tCN,th:tTH,card:tCard,sum:tSum}[tab]();
+  document.getElementById('main').innerHTML={wz:tWZ,ov:tOV,cn:tCN,th:tTH,card:tCard,sum:tSum}[tab]();
   if(stage){fitStage();const g=id=>document.getElementById(id);
     if(g('tg'))g('tg').onclick=()=>{hideT=!hideT;draw()};
     if(g('pgb'))g('pgb').onclick=()=>{rp=rp?0:1;draw()};
