@@ -191,7 +191,7 @@ h2.ot{font-size:40px;margin:56px 0 6px;color:var(--red)}
 @media (max-width:760px){.askfab{font-size:17px;padding:12px 18px}.askpan .ah b{font-size:20px}.askpan textarea{font-size:18px}.qa .qq{font-size:18px}.qa .as{font-size:17px}}
 
 /* พิมพ์/บันทึก PDF A4 (เฟส 3) */
-@media print{@page{size:A4;margin:10mm}.tabs,.askfab,.askpan,.shr,.rdt,.lfb{display:none!important}.hd{padding:10px 18px!important}.hd .t b{font-size:26px!important}.hd .who b{font-size:20px!important}body{background:#fff!important}details{display:block}details>summary{display:none}details>*{display:block!important}.rd,.row{break-inside:avoid}main{padding:0 8px!important}}
+@media print{@page{size:A4;margin:10mm}.tabs,.askfab,.askpan,.shr,.rdt,.lfb,.tgt{display:none!important}.hd{padding:10px 18px!important}.hd .t b{font-size:26px!important}.hd .who b{font-size:20px!important}body{background:#fff!important}details{display:block}details>summary{display:none}details>*{display:block!important}.rd,.row{break-inside:avoid}main{padding:0 8px!important}}
 .shr{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 6px}
 </style>
 
@@ -251,7 +251,7 @@ function tCN(){
   let h=`<p class="intro">ผังปาจื้อ · วัยจร · ปีจร · อ่านจากวันเกิดคุณ${E(M.nick)} · แต่ละหัวข้อมีคำตอบ 1 บรรทัด ข้อควรทำ และข้อระวัง</p>`;
   h+=TOP.map(t=>rowHtml(t.name,t.cn.score,t.cn.head,'',t.cn.do,t.cn.avoid,t.cn.more.map(item).join(''))).join('');
   h+=`<h2 class="ot">อื่นๆ ที่น่าสนใจ</h2><p class="blur">กดเปิดดูทีละเรื่อง</p><div class="ots">`;
-  h+=blk('ผังปาจื้อ 4 เสา',`<div class="pil">${o.pillars.map(p=>`<div><span>เสา${E(p.k)}</span><b>${E(p.gz[0])}</b><b>${E(p.gz[1]||'')}</b></div>`).join('')}</div><div>ตัวเรา ${E(o.dm)} · ${o.strong?'ดวงแข็ง':'ดวงอ่อน ต้องมีคนหนุน'}</div><div class="rw">ธาตุช่วย ${chips(o.fav,'g')}</div>`);
+  h+=blk('ผังปาจื้อ 4 เสา',`<div class="pil">${o.pillars.map(p=>`<div><span>เสา${E(p.k)}</span><b>${p.k=='ยาม'&&hideT?'?':E(p.gz[0])}</b><b>${p.k=='ยาม'&&hideT?'?':E(p.gz[1]||'')}</b></div>`).join('')}</div><div>ตัวเรา ${E(o.dm)} · ${o.strong?'ดวงแข็ง':'ดวงอ่อน ต้องมีคนหนุน'}</div><div class="rw">ธาตุช่วย ${chips(o.fav,'g')}</div>`);
   h+=blk(`ปี ${TN(y.be)} (${E(y.gz||'')})`,`<div>${E(y.head||'')}</div><div class="sm" style="margin-top:6px">${E(y.cn_line||'')}</div>${(y.rules||[]).map(r=>`<div class="it"><i class="z"></i><div>${E(r)}</div></div>`).join('')}${y.mas?`<div class="sm" style="margin-top:8px">${E(y.mas)}</div>`:''}`);
   h+=blk('วัยจร 10 ปี',`<div class="rw">${o.luck.map(l=>`<span class="ch ${l.good?'g':''} ${l.now?'now':''}">อายุ ${E(l.age)} ${E(l.gz)}${l.now?' ← ตอนนี้':''}</span>`).join('')}</div><div class="sm">กรอบเขียว = วัยจรธาตุช่วย · กรอบแดง = ช่วงตอนนี้ (อายุจีน ${M.age_cn})</div>`);
   h+=blk('เลขมงคล',`${Object.entries(o.nums.best).map(([k,v])=>`<div class="rw"><span class="sm">${k} หลัก</span>${chips(v,'g')}</div>`).join('')}<div class="rw"><span class="sm">เลขเลี่ยง</span>${chips(o.nums.bad,'r')}</div><div class="sm">${E(o.nums.phone)}</div>`);
@@ -270,7 +270,7 @@ function tTH(){
   h+=`<h2 class="ot">อื่นๆ ที่น่าสนใจ</h2><p class="blur">กดเปิดดูทีละเรื่อง</p><div class="ots">`;
   h+=blk('ตัวตนจากวันเกิด',`<div>เกิดวัน${E(o.thday)} · ปี${E(M.zodiac)} · ${E(o.animal)}</div>${o.traits.map(x=>`<div class="it"><i class="z"></i><div>${E(x.src.replace('ไทย · ',''))}<small>${E(x.txt)}</small></div></div>`).join('')}`);
   h+=blk('ใบสรุปชีวิต',`<div>${E(o.theme)}</div>`);
-  h+=blk(`ดาวจรไทย ปี ${TN(y.be)}`,`${o.lagna?`<div class="sm">ลัคนา${E(o.lagna)}</div>`:''}<div style="margin-top:6px">${E(y.th_line||'')}</div>`);
+  h+=blk(`ดาวจรไทย ปี ${TN(y.be)}`,`${o.lagna&&!hideT?`<div class="sm">ลัคนา${E(o.lagna)}</div>`:''}<div style="margin-top:6px">${E(y.th_line||'')}</div>`);
   h+=blk('เลข ๗ ฐาน',`<div class="rw">${o.cols.map(c=>`<span class="ch ${c.bad?'r':(c.level=='แรง'||c.level=='ดี')?'g':''}">ฐาน ${TN(c.i+1)} · ${c.sum}${c.name?' '+E(c.name):''}</span>`).join('')}</div><div class="sm">${E(y.ph_line||'')}</div>`);
   h+=blk('กราฟชีวิต 12 ฐาน',`<div class="rw">${o.houses.map(x=>`<span class="ch ${x.tone=='+'?'g':x.tone=='-'?'r':''}">${E(x.house)} · ${E(x.card)}</span>`).join('')}</div>`);
   h+='</div>';
@@ -435,7 +435,7 @@ ${Array.from({length:rp?10:5},(_,i)=>{const M=rp?10:5,st=M>5?40:64,y=(M>5?436:48
 <div class="ab" style="left:30px;bottom:12px;font-size:18px;color:#6E6E73">In Your Head · เก่งและเฮงได้ · ช่องว่างไว้กรอกตอนไลฟ์ · แตะ ✓ = ย้ายเข้า Winning Zone</div>`;
   return stageWrap(h)}
 /* ---------- แท็บ 2 : ภาพรวม ---------- */
-let hideT=!D.meta.know_time, lifeOpen=P.get('life')=='1', lifeSens=P.get('sens')=='1', lifeMode=P.get('lm')||'all', rl=(P.get('lv')||'1').split(',').reduce((o,k)=>(o[k]=1,o),{});
+let hideT=true, lifeOpen=P.get('life')=='1', lifeSens=P.get('sens')=='1', lifeMode=P.get('lm')||'all', rl=(P.get('lv')||'1').split(',').reduce((o,k)=>(o[k]=1,o),{});
 const WXC={'ไม้':'#2E7D4F','ไฟ':'#C62828','ดิน':'#A1762B','ทอง':'#8A7A3A','น้ำ':'#1565C0'};
 const LC=['#B45309','#8E8A84','#1B6E35'];
 const labc=l=>l=='ทั้งคู่ตรงกัน'?'b':l=='จีน'?'c':'t';
@@ -467,7 +467,7 @@ const BE0=D.life.be0;
 function draw(){draw0();askUI();bindShare()}
 function draw0(){
   document.body.classList.toggle('ph',innerHeight<520||P.get('ph')=='1');
-  document.getElementById('who').innerHTML=`<b>คุณ${E(M.nick)}</b><span>${E(M.born)} · ${M.know_time?E(M.tob)+' น.':'ไม่ทราบเวลาเกิด'} · ${E(M.sex)} · ปี${E(M.zodiac)} · ${E(M.dm)}</span>`;
+  document.getElementById('who').innerHTML=`<b>คุณ${E(M.nick)}</b><span>${E(M.born)} · ${hideT?'เวลา ••.••':(M.know_time?E(M.tob)+' น.':'ไม่ทราบเวลาเกิด')} · ${E(M.sex)} · ปี${E(M.zodiac)} · ${E(M.dm)}</span><button class="chip tgt" style="font-size:16px;padding:2px 14px;margin-top:6px">${hideT?'👁 แสดงเวลา':'🙈 ซ่อนเวลา'}</button>`;
   document.getElementById('tabs').innerHTML=TABS.map(([k,n])=>`<button data-t="${k}" class="${k==tab?'on':''}">${n}</button>`).join('');
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw();scrollTo(0,0)});
   const stage=tab=='wz'||tab=='ov';
@@ -527,7 +527,7 @@ async function askUI(){document.querySelectorAll('.askfab,.askpan').forEach(e=>e
 
 /* ---------- ส่งผลกลับลูกค้า แบบแมนนวล (เฟส 3): PDF A4 + รูป → เมนูแชร์มือถือ → LINE ---------- */
 function shareRow(){return `<div class="shr"><button class="chip" id="pdfb">🖨 บันทึก PDF / พิมพ์ A4</button><button class="chip" id="imgb">🖼 บันทึก/แชร์เป็นรูป</button></div><div class="sm">PDF: กดแล้วเลือก "บันทึกเป็น PDF" แล้วแชร์เข้า LINE · รูป: เปิดเมนูแชร์มือถือเลือก LINE ได้เลย (คอมจะดาวน์โหลดไฟล์) · ระดับที่เปิดอยู่บนจอคือระดับที่ถูกส่ง</div>`}
-function bindShare(){const p=document.getElementById('pdfb'),i=document.getElementById('imgb');if(!p)return;
+function bindShare(){document.querySelectorAll('.tgt').forEach(b=>b.onclick=()=>{hideT=!hideT;draw()});const p=document.getElementById('pdfb'),i=document.getElementById('imgb');if(!p)return;
   p.onclick=()=>{rl={1:1,2:1,3:1};draw();setTimeout(()=>print(),400)};
   i.onclick=async()=>{i.textContent='กำลังทำรูป…';try{
     if(!window.html2canvas)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
