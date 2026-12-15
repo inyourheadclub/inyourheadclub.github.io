@@ -553,7 +553,7 @@ function penUI(){document.querySelectorAll('.pencv,.penbar').forEach(e=>e.remove
   const pt=(e,r)=>[(e.clientX-r.left)/cw,(e.clientY-r.top)/ch];
   cv.onpointerdown=e=>{if(e.pointerType=='pen'){const r=cv.getBoundingClientRect();cur=[pt(e,r)];penStrokes.push(cur);try{cv.setPointerCapture(e.pointerId)}catch(_){}paint();e.preventDefault()}
     else{fin={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,id:e.pointerId,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}}};
-  cv.onpointermove=e=>{if(cur&&e.pointerType=='pen'){const r=cv.getBoundingClientRect();(e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(p=>cur.push(pt(p,r)));paint();e.preventDefault()}
+  cv.onpointermove=e=>{if(cur&&e.pointerType=='pen'){const r=cv.getBoundingClientRect();const L=e.getCoalescedEvents?e.getCoalescedEvents():[];(L.length?L:[e]).forEach(p=>cur.push(pt(p,r)));paint();e.preventDefault()}
     else if(fin&&e.pointerId==fin.id){if(Math.abs(e.clientX-fin.sx)+Math.abs(e.clientY-fin.sy)>8)fin.moved=true;scrollBy(fin.x-e.clientX,fin.y-e.clientY);fin.x=e.clientX;fin.y=e.clientY}};
   cv.onpointerup=e=>{if(cur){cur=null}else if(fin&&e.pointerId==fin.id){if(!fin.moved){cv.style.pointerEvents='none';const el=document.elementFromPoint(e.clientX,e.clientY);if(el)el.click();cv.style.pointerEvents=penOn?'auto':'none'}fin=null}};
   cv.onpointercancel=()=>{cur=null;fin=null};
