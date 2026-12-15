@@ -545,10 +545,12 @@ function bindShare(){document.querySelectorAll('.tgt').forEach(b=>b.onclick=()=>
       i.textContent='🖼 บันทึก/แชร์เป็นรูป'})}catch(e){i.textContent='ทำรูปไม่สำเร็จ · ใช้ PDF แทน'}}}
 
 /* ---------- ปากกา S Pen ทับแท็บ WZ (ใช้ตอนไลฟ์ · ไม่บันทึกขึ้นเซิร์ฟเวอร์) ----------
-   pointerType=='pen' → วาดเส้น · นิ้ว/เมาส์ → เลื่อนหน้า (แตะ = ส่งคลิปต่อให้ช่อง ✓ ใต้ชั้นวาด) · เส้นเก็บเป็นสัดส่วน 0–1 วาดซ้ำได้เมื่อหน้าวาดใหม่ */
+   pointerType=='pen' → วาด/ลบ · นิ้ว/เมาส์ → เลื่อนหน้า (แตะ = ส่งคลิปต่อให้ช่อง ✓ ใต้ชั้นวาด) · เส้น {c:สี,w:ขนาด,p:[[x,y,แรงกด]...]} พิกัดสัดส่วน 0–1 · เก็บ localStorage ต่อคน */
 const PENK='iyh_pen_'+(window.__PERSON&&window.__PERSON.id);
-let penOn=true,penStrokes=[];try{penStrokes=JSON.parse(localStorage.getItem(PENK)||'[]')}catch(_){}
+const PENCOL=[['#1565C0','น้ำเงิน'],['#111111','ดำ'],['#1B6E35','เขียว'],['#C62828','แดง']],PENSZ=[['เล็ก',1],['กลาง',1.8],['ใหญ่',3.4]];
+let penOn=true,penStrokes=[],penCol=0,penSz=1,penEr=false;try{penStrokes=JSON.parse(localStorage.getItem(PENK)||'[]')}catch(_){}
 const penSave=()=>{try{penStrokes.length?localStorage.setItem(PENK,JSON.stringify(penStrokes)):localStorage.removeItem(PENK)}catch(_){}};
+const penNorm=s=>Array.isArray(s)?{c:'#1565C0',w:1.5,p:s}:s;
 function penUI(){document.querySelectorAll('.pencv,.penbar').forEach(e=>e.remove());
   if(tab!='wz')return;const sw=document.getElementById('sw');if(!sw)return;
   const cw=sw.clientWidth,ch=sw.clientHeight,dpr=window.devicePixelRatio||1;
@@ -556,20 +558,35 @@ function penUI(){document.querySelectorAll('.pencv,.penbar').forEach(e=>e.remove
   cv.style.cssText='position:absolute;left:0;top:0;width:'+cw+'px;height:'+ch+'px;z-index:30;touch-action:none;pointer-events:'+(penOn?'auto':'none');
   if(getComputedStyle(sw).position=='static')sw.style.position='relative';sw.appendChild(cv);
   const g=cv.getContext('2d');g.scale(dpr,dpr);
-  const paint=()=>{g.clearRect(0,0,cw,ch);g.lineCap='round';g.lineJoin='round';g.strokeStyle='#1565C0';g.lineWidth=4;
-    for(const s of penStrokes){g.beginPath();s.forEach(([x,y],i)=>i?g.lineTo(x*cw,y*ch):g.moveTo(x*cw,y*ch));if(s.length==1)g.lineTo(s[0][0]*cw+.1,s[0][1]*ch);g.stroke()}};
-  paint();let cur=null,fin=null;
-  const pt=(e,r)=>[(e.clientX-r.left)/cw,(e.clientY-r.top)/ch];
-  cv.onpointerdown=e=>{if(e.pointerType=='pen'){const r=cv.getBoundingClientRect();cur=[pt(e,r)];penStrokes.push(cur);try{cv.setPointerCapture(e.pointerId)}catch(_){}paint();e.preventDefault()}
+  const paint=()=>{g.clearRect(0,0,cw,ch);g.lineCap='round';g.lineJoin='round';
+    for(const s0 of penStrokes){const s=penNorm(s0),P=s.p;g.strokeStyle=s.c;
+      if(P.length==1){g.lineWidth=s.w;g.beginPath();g.moveTo(P[0][0]*cw,P[0][1]*ch);g.lineTo(P[0][0]*cw+.1,P[0][1]*ch);g.stroke();continue}
+      for(let i=1;i<P.length;i++){const pr=P[i][2]==null?.5:P[i][2];g.lineWidth=s.w*(.6+.8*pr);g.beginPath();g.moveTo(P[i-1][0]*cw,P[i-1][1]*ch);g.lineTo(P[i][0]*cw,P[i][1]*ch);g.stroke()}}};
+  paint();let cur=null,fin=null,erasing=false;
+  const pt=(e,r)=>[(e.clientX-r.left)/cw,(e.clientY-r.top)/ch,e.pressure||.5];
+  const hit=(P,x,y,R)=>{for(let i=0;i<P.length;i++){const ax=P[i][0]*cw,ay=P[i][1]*ch;if(Math.hypot(ax-x,ay-y)<R)return 1;
+      if(i){const bx=P[i-1][0]*cw,by=P[i-1][1]*ch,dx=ax-bx,dy=ay-by,l=dx*dx+dy*dy;if(l){const t=Math.max(0,Math.min(1,((x-bx)*dx+(y-by)*dy)/l));if(Math.hypot(bx+t*dx-x,by+t*dy-y)<R)return 1}}}return 0};
+  const erase=(e,r)=>{const x=e.clientX-r.left,y=e.clientY-r.top,n=penStrokes.length;penStrokes=penStrokes.filter(s=>!hit(penNorm(s).p,x,y,14));if(penStrokes.length!=n)paint()};
+  const isEr=e=>penEr||(e.buttons&32)||(e.buttons&2)||e.button==5;
+  cv.onpointerdown=e=>{if(e.pointerType=='pen'){const r=cv.getBoundingClientRect();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+      if(isEr(e)){erasing=true;erase(e,r)}else{cur={c:PENCOL[penCol][0],w:PENSZ[penSz][1],p:[pt(e,r)]};penStrokes.push(cur);paint()}e.preventDefault()}
     else{fin={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,id:e.pointerId,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}}};
-  cv.onpointermove=e=>{if(cur&&e.pointerType=='pen'){const r=cv.getBoundingClientRect();const L=e.getCoalescedEvents?e.getCoalescedEvents():[];(L.length?L:[e]).forEach(p=>cur.push(pt(p,r)));paint();e.preventDefault()}
+  cv.onpointermove=e=>{if(e.pointerType=='pen'&&(cur||erasing)){const r=cv.getBoundingClientRect();
+      if(erasing){(e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(p=>erase(p,r))}
+      else{const L=e.getCoalescedEvents?e.getCoalescedEvents():[];(L.length?L:[e]).forEach(p=>cur.p.push(pt(p,r)));paint()}e.preventDefault()}
     else if(fin&&e.pointerId==fin.id){if(Math.abs(e.clientX-fin.sx)+Math.abs(e.clientY-fin.sy)>8)fin.moved=true;scrollBy(fin.x-e.clientX,fin.y-e.clientY);fin.x=e.clientX;fin.y=e.clientY}};
-  cv.onpointerup=e=>{if(cur){cur=null;penSave()}else if(fin&&e.pointerId==fin.id){if(!fin.moved){cv.style.pointerEvents='none';const el=document.elementFromPoint(e.clientX,e.clientY);if(el)el.click();cv.style.pointerEvents=penOn?'auto':'none'}fin=null}};
-  cv.onpointercancel=()=>{cur=null;fin=null};
-  const bar=document.createElement('div');bar.className='penbar';bar.style.cssText='position:fixed;left:10px;bottom:10px;z-index:75;display:flex;gap:8px';
-  bar.innerHTML='<button class="chip" id="penT">✏ ปากกา: '+(penOn?'เปิด':'ปิด')+'</button><button class="chip" id="penC">🧽 ล้างเส้น</button>';
+  cv.onpointerup=e=>{if(cur||erasing){cur=null;erasing=false;penSave()}else if(fin&&e.pointerId==fin.id){if(!fin.moved){cv.style.pointerEvents='none';const el=document.elementFromPoint(e.clientX,e.clientY);if(el)el.click();cv.style.pointerEvents=penOn?'auto':'none'}fin=null}};
+  cv.onpointercancel=()=>{cur=null;erasing=false;fin=null};
+  const bar=document.createElement('div');bar.className='penbar';bar.style.cssText='position:fixed;left:8px;bottom:8px;z-index:75;display:flex;gap:5px;align-items:center;background:#fffd;border:1px solid #ccc;border-radius:99px;padding:3px 8px;font-size:13px';
+  const b=(id,t,on)=>`<button class="chip" id="${id}" style="padding:2px 9px;font-size:13px;${on?'outline:2px solid #961C24':''}">${t}</button>`;
+  bar.innerHTML=b('penT','✏'+(penOn?'':' ปิด'),penOn)+PENCOL.map((c,i)=>`<button id="penc${i}" title="${c[1]}" style="width:22px;height:22px;border-radius:50%;border:2px solid ${!penEr&&i==penCol?'#961C24':'#fff'};background:${c[0]};padding:0;cursor:pointer"></button>`).join('')
+    +PENSZ.map((z,i)=>b('pens'+i,z[0],i==penSz)).join('')+b('penE','🩹 ลบ',penEr)+b('penC','🧽 ล้างทั้งหมด',0);
   document.body.appendChild(bar);
-  document.getElementById('penT').onclick=()=>{penOn=!penOn;penUI()};document.getElementById('penC').onclick=()=>{penStrokes=[];penSave();penUI()}}
+  document.getElementById('penT').onclick=()=>{penOn=!penOn;penUI()};
+  PENCOL.forEach((_,i)=>document.getElementById('penc'+i).onclick=()=>{penCol=i;penEr=false;penUI()});
+  PENSZ.forEach((_,i)=>document.getElementById('pens'+i).onclick=()=>{penSz=i;penUI()});
+  document.getElementById('penE').onclick=()=>{penEr=!penEr;penUI()};
+  document.getElementById('penC').onclick=()=>{penStrokes=[];penSave();penUI()}}
 
 const SIGNS=['มีน','เมษ','พฤษภ','เมถุน','กรกฎ','สิงห์','กันย์','ตุล','พิจิก','ธนู','มังกร','กุมภ์'];
 const SIGN_POS={'มีน':[1,1],'เมษ':[1,2],'พฤษภ':[1,3],'เมถุน':[1,4],'กรกฎ':[2,4],'สิงห์':[3,4],'กันย์':[4,4],'ตุล':[4,3],'พิจิก':[4,2],'ธนู':[4,1],'มังกร':[3,1],'กุมภ์':[2,1]};
