@@ -181,6 +181,12 @@ h2.ot{font-size:40px;margin:56px 0 6px;color:var(--red)}
 .thc .pl{display:inline-block;margin:1px 6px 1px 0;font-weight:600;color:#1D1D1F}.thc .pl small{font-weight:400;color:#6E6E73}
 .thc .ctr{grid-column:2/4;grid-row:2/4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff;font-size:17px}
 .thc .ctr b{color:#961C24;font-size:20px}
+.pc4 .yy{display:block;font-size:25px;line-height:1.25;color:#222;font-weight:600;margin:2px 0 8px}
+.h12 span{font-size:28px;color:#222}.h12 b{font-size:62px}.c7 div{font-size:25px;color:#333}.c7 b{font-size:54px}
+.lg2{height:260px}.lg2 div{font-size:24px;color:#333}
+.lk{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-top:16px}.lk div{border:3px solid;border-radius:16px;text-align:center;padding:6px 0 8px;background:#FFFDF8;font-size:23px;color:#333;line-height:1.25}
+.lk b{display:block;font-family:'Noto Serif SC',serif;font-size:46px;line-height:1.05}.lk span{display:block;font-size:22px;color:#555}
+.tl{top:1270px!important}
 .pil .yy{display:block;font-size:12px;line-height:1.25;color:#5F5B55;margin:0 0 4px;font-weight:400}
 /* ปุ่ม + แผง "ถามเสี่ยว" (15 ธ.ค. 69) */
 .askfab{position:fixed;right:16px;bottom:16px;z-index:70;background:var(--red);color:#fff;border:0;border-radius:99px;padding:14px 22px;font:600 20px Mitr;box-shadow:0 6px 18px #0005;cursor:pointer}
@@ -207,7 +213,7 @@ h2.ot{font-size:40px;margin:56px 0 6px;color:var(--red)}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797334128";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797334255";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
 <script type="text/plain" id="mainjs">
 const D=window.__D;
@@ -466,10 +472,9 @@ ${t1.th_only.length?`<div class="nm"><span class="lab2 t">ไทยเสริ�
   const b3=evHtml(o.t3.main)+(o.t3.later?`<hr>${evHtml(o.t3.later,1)}`:'');
   return stageWrap(`
 <div class="ovt"><b>${E(dtxt)}</b><small>นับวันตามโหราไทย (ก่อน 06:00 ถือเป็นวันก่อนหน้า · ปฏิทินสากลวันนี้คือวัน${E(o.cal_day)})</small><button class="tg" id="tg">${hideT?'👁 แสดงเวลา':'🙈 ซ่อนเวลา'}</button></div>
-<div class="pn" style="left:30px;top:178px;width:900px;height:620px"><h4>ภาพรวมจีน · 4 เสา + วัยจร</h4><div class="pc4">${pil}</div>
-<div style="font-size:21px;color:var(--mute);margin-top:12px">กราฟชีวิตตามวัยจร 10 ปี <span style="color:#1B6E35">■ ธาตุช่วยทั้งคู่</span> <span style="color:#8E8A84">■ ช่วยครึ่งเดียว</span> <span style="color:#B45309">■ ไม่ช่วย</span></div><div class="lg2">${bars}</div></div>
-<div class="pn" style="left:990px;top:178px;width:900px;height:620px"><h4>ภาพรวมไทย · ๑๒ ฐาน + เลขฐาน</h4><div class="h12">${hs}</div><div style="font-size:21px;color:var(--mute);margin-top:10px">เลข ๗ ฐาน (ผลรวมแต่ละฐาน)</div><div class="c7">${c7}</div></div>
-${traitPane(t1)}${tlBox('①','นิสัยโดยรวม ↓ รายละเอียดอยู่ด้านล่าง',30,b1)}${tlBox('②','อดีต–ปัจจุบัน <button class="lfb" data-m="past">ดูไทม์ไลน์ทั้งชีวิต ›</button>',660,b2)}${tlBox('③','อนาคตต่อจากนี้ <button class="lfb" data-m="fut">ดูไทม์ไลน์ทั้งชีวิต ›</button>',1290,b3)}`,2090)+`<div class="ft" style="padding:10px 18px">คำนวณจากเครื่องคำนวณเดิม (ปาจื้อ · ปีจร/วัยจร · ดาวจรไทย · ๑๒ ฐาน) · อายุ = พ.ศ. นั้น ลบ ${BE0}</div>`}
+<div class="pn" style="left:30px;top:178px;width:900px;height:1070px"><h4>ภาพรวมจีน · 4 เสา + วัยจร ๘ ช่วง</h4><div class="pc4">${pil}</div>${lucksRow(o)}<div style="font-size:23px;color:#333;margin-top:14px">กราฟชีวิตตามวัยจร 10 ปี <span style="color:#1B6E35">■ ธาตุช่วยทั้งคู่</span> <span style="color:#6E6E73">■ ช่วยครึ่งเดียว</span> <span style="color:#B45309">■ ไม่ช่วย</span></div>${lucksBars(o)}</div>
+<div class="pn" style="left:990px;top:178px;width:900px;height:1070px"><h4>ภาพรวมไทย · ๑๒ ฐาน + เลขฐาน</h4><div class="h12">${hs}</div><div style="font-size:21px;color:var(--mute);margin-top:10px">เลข ๗ ฐาน (ผลรวมแต่ละฐาน)</div><div class="c7">${c7}</div></div>
+${traitPane(t1)}${tlBox('①','นิสัยโดยรวม ↓ รายละเอียดอยู่ด้านล่าง',30,b1)}${tlBox('②','อดีต–ปัจจุบัน <button class="lfb" data-m="past">ดูไทม์ไลน์ทั้งชีวิต ›</button>',660,b2)}${tlBox('③','อนาคตต่อจากนี้ <button class="lfb" data-m="fut">ดูไทม์ไลน์ทั้งชีวิต ›</button>',1290,b3)}`,2540)+`<div class="ft" style="padding:10px 18px">คำนวณจากเครื่องคำนวณเดิม (ปาจื้อ · ปีจร/วัยจร · ดาวจรไทย · ๑๒ ฐาน) · อายุ = พ.ศ. นั้น ลบ ${BE0}</div>`}
 const BE0=D.life.be0;
 /* ---------- วาด ---------- */
 function draw(){draw0();askUI();bindShare();penUI()}
@@ -603,7 +608,12 @@ function traitPane(t){
   const it=a=>(a||[]).map(x=>`<div style="font-size:23px;line-height:1.45;margin-bottom:10px"><b style="color:#5F5B55">${E(x.src.replace(/^(จีน|ไทย) · /,''))}</b><br>${E(x.txt)}</div>`).join('')||'<div style="font-size:22px;color:#6E6E73">ยังไม่มีข้อมูลจากเครื่องคำนวณ</div>';
   const cf=(t.conflicts||[]).map(c=>`<div style="font-size:23px;line-height:1.45;margin-bottom:12px;border-left:6px solid #B45309;padding-left:12px"><b>${E(c.nm)}</b><br>${E(c.a)}บอก “${E(c.aw.join('/'))}” แต่${E(c.b)}บอก “${E(c.bw.join('/'))}”<br><span style="color:#6E6E73;font-size:20px">เป็นคนมีสองด้าน อ่านจากทั้งคู่ ดูว่าสถานการณ์ไหนด้านไหนออกมา</span></div>`).join('')||'<div style="font-size:23px;color:#1B6E35">จีนกับไทยไม่ขัดกันชัดเจน นิสัยไปทางเดียวกัน</div>';
   const mt=(t.match||[]).map(m=>E(m.theme)).join(' · ');
-  return `<div class="pn" style="left:30px;top:1330px;width:1860px;height:720px"><h4>นิสัยโดยรวม · แยกจีน / ไทย / จุดที่ขัดกัน</h4><div style="display:flex;gap:30px">${col('จีน (ปาจื้อ)','#961C24',it(t.cn_items))}${col('ไทย (โหราศาสตร์)','#1D4E89',it(t.th_items))}${col('จุดที่ขัดกัน','#B45309',cf+(mt?`<div style="font-size:22px;margin-top:6px"><b style="color:#1B6E35">ตรงกัน</b> ${mt}</div>`:''))}</div></div>`}
+  return `<div class="pn" style="left:30px;top:1780px;width:1860px;height:720px"><h4>นิสัยโดยรวม · แยกจีน / ไทย / จุดที่ขัดกัน</h4><div style="display:flex;gap:30px">${col('จีน (ปาจื้อ)','#961C24',it(t.cn_items))}${col('ไทย (โหราศาสตร์)','#1D4E89',it(t.th_items))}${col('จุดที่ขัดกัน','#B45309',cf+(mt?`<div style="font-size:22px;margin-top:6px"><b style="color:#1B6E35">ตรงกัน</b> ${mt}</div>`:''))}</div></div>`}
+
+const GANWX={甲:'ไม้',乙:'ไม้',丙:'ไฟ',丁:'ไฟ',戊:'ดิน',己:'ดิน',庚:'ทอง',辛:'ทอง',壬:'น้ำ',癸:'น้ำ'},ZHIWX={子:'น้ำ',亥:'น้ำ',寅:'ไม้',卯:'ไม้',巳:'ไฟ',午:'ไฟ',申:'ทอง',酉:'ทอง',丑:'ดิน',辰:'ดิน',未:'ดิน',戌:'ดิน'};
+const LKB=['#B45309','#8E8A84','#1B6E35'];
+function lucksRow(o){return `<div class="lk">${o.lucks.map(l=>`<div style="border-color:${LKB[l.lvl]};${l.now?'background:#FDECEC;outline:5px solid #961C24;outline-offset:2px':''}"><span>อายุ ${E(l.age)}</span><b style="color:${WXC[GANWX[l.gz[0]]]||'#111'}">${E(l.gz[0])}</b><b style="color:${WXC[ZHIWX[l.gz[1]]]||'#111'}">${E(l.gz[1])}</b><span>พ.ศ. ${l.year}</span>${l.now?'<span style="color:#961C24;font-weight:700">ตอนนี้</span>':''}</div>`).join('')}</div>`}
+function lucksBars(o){return `<div class="lg2" style="gap:12px">${o.lucks.map(l=>`<div><i style="height:${[70,140,220][l.lvl]}px;background:${LC[l.lvl]};${l.now?'outline:5px solid #961C24;outline-offset:3px':''}"></i><span>${E(l.age)}</span></div>`).join('')}</div>`}
 
 addEventListener('resize',()=>{small=false;draw()});if(P.get('hide')=='1')hideT=true;
 draw();
