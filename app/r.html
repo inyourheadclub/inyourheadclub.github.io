@@ -189,6 +189,10 @@ h2.ot{font-size:40px;margin:56px 0 6px;color:var(--red)}
 .qa .as h5{margin:0 0 2px;font-size:19px;color:var(--red)}.qa .as.g{border-color:#1B6E35}.qa .as.o{border-color:#B45309}.qa .as.m{border-color:#8E8A84}
 .qa .as .sm2{font-size:16px;color:var(--mute);font-weight:300}.qa .wt{font-size:18px;color:#B45309}
 @media (max-width:760px){.askfab{font-size:17px;padding:12px 18px}.askpan .ah b{font-size:20px}.askpan textarea{font-size:18px}.qa .qq{font-size:18px}.qa .as{font-size:17px}}
+
+/* พิมพ์/บันทึก PDF A4 (เฟส 3) */
+@media print{@page{size:A4;margin:10mm}.tabs,.askfab,.askpan,.shr,.rdt,.lfb{display:none!important}.hd{padding:10px 18px!important}.hd .t b{font-size:26px!important}.hd .who b{font-size:20px!important}body{background:#fff!important}details{display:block}details>summary{display:none}details>*{display:block!important}.rd,.row{break-inside:avoid}main{padding:0 8px!important}}
+.shr{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 6px}
 </style>
 
 </head><body><div id="app" style="display:none">
@@ -390,7 +394,7 @@ function tSum(){
       b+=a.why.th.length?`<b>ไทย</b>`+a.why.th.map(m=>`<div class="it"><i class="${m.tone=='+'?'p':m.tone=='-'?'n':'z'}"></i><div>${E(m.t)}<small>${E(m.so)}</small></div></div>`).join(''):'';
       b+=`</div>`}
     return `<div class="rd">${b}</div>`}).join('');
-  return h+foot('ชั้นทดลอง · ช่วงเวลามาจากปีจร/วัยจรจีน และดาวจรไทย (เสาร์ ราหู พฤหัส) · ข้อทำ/ข้อระวังมาจากเครื่องคำนวณเดิม ไม่ใช่คำทำนายตายตัว');
+  return h+shareRow()+foot('ชั้นทดลอง · ช่วงเวลามาจากปีจร/วัยจรจีน และดาวจรไทย (เสาร์ ราหู พฤหัส) · ข้อทำ/ข้อระวังมาจากเครื่องคำนวณเดิม ไม่ใช่คำทำนายตายตัว');
 }
 function roadBind(){document.querySelectorAll('.rdt .chip').forEach(b=>b.onclick=()=>{const k=b.dataset.l;
   if(k=='all'){const all=rl[1]&&rl[2]&&rl[3];rl=all?{1:1}:{1:1,2:1,3:1}}else{rl[k]?delete rl[k]:rl[k]=1}draw()})}
@@ -460,7 +464,7 @@ ${t1.th_only.length?`<div class="nm"><span class="lab2 t">ไทยเสริ�
 ${tlBox('①','นิสัยโดยรวม',30,b1)}${tlBox('②','อดีต–ปัจจุบัน <button class="lfb" data-m="past">ดูไทม์ไลน์ทั้งชีวิต ›</button>',660,b2)}${tlBox('③','อนาคตต่อจากนี้ <button class="lfb" data-m="fut">ดูไทม์ไลน์ทั้งชีวิต ›</button>',1290,b3)}`,1340)+`<div class="ft" style="padding:10px 18px">คำนวณจากเครื่องคำนวณเดิม (ปาจื้อ · ปีจร/วัยจร · ดาวจรไทย · ๑๒ ฐาน) · อายุ = พ.ศ. นั้น ลบ ${BE0}</div>`}
 const BE0=D.life.be0;
 /* ---------- วาด ---------- */
-function draw(){draw0();askUI()}
+function draw(){draw0();askUI();bindShare()}
 function draw0(){
   document.body.classList.toggle('ph',innerHeight<520||P.get('ph')=='1');
   document.getElementById('who').innerHTML=`<b>คุณ${E(M.nick)}</b><span>${E(M.born)} · ${E(M.tob)} น. · ${E(M.sex)} · ปี${E(M.zodiac)} · ${E(M.dm)}</span>`;
@@ -520,6 +524,18 @@ async function askUI(){document.querySelectorAll('.askfab,.askpan').forEach(e=>e
 <div class="ab2" id="askbody">${askList.slice().reverse().map(askCard).join('')||'<div class="sm" style="font-size:18px">พิมพ์คำถามด้านล่าง หรือกดไมค์บนคีย์บอร์ดมือถือเพื่อพูด · คำตอบแบ่ง 3 ส่วน: ดวงจีน · ดวงไทย · สรุปรวม'+(picks.length==3?'<br>เปิดไพ่ 3 ใบไว้แล้ว → ไพ่จะช่วยตัดสินตอนจีนกับไทยไม่ตรงกัน':'<br>ยังไม่ได้เปิดไพ่ 3 ใบ → ถ้าจีนกับไทยไม่ตรงกัน จะบอกว่าสองศาสตร์เห็นต่าง')+'</div>'}</div>
 <div class="af"><textarea id="askq" placeholder="พิมพ์คำถาม เช่น ปีหน้าควรเปลี่ยนงานไหม" ${''}></textarea><div class="r2"><button class="btn" id="asks">ถามเลย</button><span class="sm" style="font-size:16px">ใช้ผลคำนวณจริงของคุณ${E(M.nick)} เท่านั้น ไม่แต่งเพิ่ม</span></div></div>`;
   document.body.appendChild(p);document.getElementById('askx').onclick=()=>{askOpen=false;askUI()};document.getElementById('asks').onclick=askSend}
+
+/* ---------- ส่งผลกลับลูกค้า แบบแมนนวล (เฟส 3): PDF A4 + รูป → เมนูแชร์มือถือ → LINE ---------- */
+function shareRow(){return `<div class="shr"><button class="chip" id="pdfb">🖨 บันทึก PDF / พิมพ์ A4</button><button class="chip" id="imgb">🖼 บันทึก/แชร์เป็นรูป</button></div><div class="sm">PDF: กดแล้วเลือก "บันทึกเป็น PDF" แล้วแชร์เข้า LINE · รูป: เปิดเมนูแชร์มือถือเลือก LINE ได้เลย (คอมจะดาวน์โหลดไฟล์) · ระดับที่เปิดอยู่บนจอคือระดับที่ถูกส่ง</div>`}
+function bindShare(){const p=document.getElementById('pdfb'),i=document.getElementById('imgb');if(!p)return;
+  p.onclick=()=>{rl={1:1,2:1,3:1};draw();setTimeout(()=>print(),400)};
+  i.onclick=async()=>{i.textContent='กำลังทำรูป…';try{
+    if(!window.html2canvas)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+    const c=await html2canvas(document.getElementById('main'),{scale:2,backgroundColor:'#FFFDF8'});
+    c.toBlob(async b=>{const f=new File([b],'ผลดวง-'+M.nick+'.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'ผลดวง '+M.nick})}catch(e){}}
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}
+      i.textContent='🖼 บันทึก/แชร์เป็นรูป'})}catch(e){i.textContent='ทำรูปไม่สำเร็จ · ใช้ PDF แทน'}}}
 
 addEventListener('resize',()=>{small=false;draw()});if(P.get('hide')=='1')hideT=true;
 draw();
