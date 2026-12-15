@@ -539,7 +539,9 @@ function bindShare(){document.querySelectorAll('.tgt').forEach(b=>b.onclick=()=>
 
 /* ---------- ปากกา S Pen ทับแท็บ WZ (ใช้ตอนไลฟ์ · ไม่บันทึกขึ้นเซิร์ฟเวอร์) ----------
    pointerType=='pen' → วาดเส้น · นิ้ว/เมาส์ → เลื่อนหน้า (แตะ = ส่งคลิปต่อให้ช่อง ✓ ใต้ชั้นวาด) · เส้นเก็บเป็นสัดส่วน 0–1 วาดซ้ำได้เมื่อหน้าวาดใหม่ */
-let penOn=true,penStrokes=[];
+const PENK='iyh_pen_'+(window.__PERSON&&window.__PERSON.id);
+let penOn=true,penStrokes=[];try{penStrokes=JSON.parse(localStorage.getItem(PENK)||'[]')}catch(_){}
+const penSave=()=>{try{penStrokes.length?localStorage.setItem(PENK,JSON.stringify(penStrokes)):localStorage.removeItem(PENK)}catch(_){}};
 function penUI(){document.querySelectorAll('.pencv,.penbar').forEach(e=>e.remove());
   if(tab!='wz')return;const sw=document.getElementById('sw');if(!sw)return;
   const cw=sw.clientWidth,ch=sw.clientHeight,dpr=window.devicePixelRatio||1;
@@ -555,12 +557,12 @@ function penUI(){document.querySelectorAll('.pencv,.penbar').forEach(e=>e.remove
     else{fin={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,id:e.pointerId,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}}};
   cv.onpointermove=e=>{if(cur&&e.pointerType=='pen'){const r=cv.getBoundingClientRect();const L=e.getCoalescedEvents?e.getCoalescedEvents():[];(L.length?L:[e]).forEach(p=>cur.push(pt(p,r)));paint();e.preventDefault()}
     else if(fin&&e.pointerId==fin.id){if(Math.abs(e.clientX-fin.sx)+Math.abs(e.clientY-fin.sy)>8)fin.moved=true;scrollBy(fin.x-e.clientX,fin.y-e.clientY);fin.x=e.clientX;fin.y=e.clientY}};
-  cv.onpointerup=e=>{if(cur){cur=null}else if(fin&&e.pointerId==fin.id){if(!fin.moved){cv.style.pointerEvents='none';const el=document.elementFromPoint(e.clientX,e.clientY);if(el)el.click();cv.style.pointerEvents=penOn?'auto':'none'}fin=null}};
+  cv.onpointerup=e=>{if(cur){cur=null;penSave()}else if(fin&&e.pointerId==fin.id){if(!fin.moved){cv.style.pointerEvents='none';const el=document.elementFromPoint(e.clientX,e.clientY);if(el)el.click();cv.style.pointerEvents=penOn?'auto':'none'}fin=null}};
   cv.onpointercancel=()=>{cur=null;fin=null};
   const bar=document.createElement('div');bar.className='penbar';bar.style.cssText='position:fixed;left:10px;bottom:10px;z-index:75;display:flex;gap:8px';
   bar.innerHTML='<button class="chip" id="penT">✏ ปากกา: '+(penOn?'เปิด':'ปิด')+'</button><button class="chip" id="penC">🧽 ล้างเส้น</button>';
   document.body.appendChild(bar);
-  document.getElementById('penT').onclick=()=>{penOn=!penOn;penUI()};document.getElementById('penC').onclick=()=>{penStrokes=[];penUI()}}
+  document.getElementById('penT').onclick=()=>{penOn=!penOn;penUI()};document.getElementById('penC').onclick=()=>{penStrokes=[];penSave();penUI()}}
 
 addEventListener('resize',()=>{small=false;draw()});if(P.get('hide')=='1')hideT=true;
 draw();
