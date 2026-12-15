@@ -191,7 +191,7 @@ h2.ot{font-size:40px;margin:56px 0 6px;color:var(--red)}
 @media (max-width:760px){.askfab{font-size:17px;padding:12px 18px}.askpan .ah b{font-size:20px}.askpan textarea{font-size:18px}.qa .qq{font-size:18px}.qa .as{font-size:17px}}
 
 /* พิมพ์/บันทึก PDF A4 (เฟส 3) */
-@media print{@page{size:A4;margin:10mm}.tabs,.askfab,.askpan,.shr,.rdt,.lfb,.tgt{display:none!important}.hd{padding:10px 18px!important}.hd .t b{font-size:26px!important}.hd .who b{font-size:20px!important}body{background:#fff!important}details{display:block}details>summary{display:none}details>*{display:block!important}.rd,.row{break-inside:avoid}main{padding:0 8px!important}}
+@media print{@page{size:A4;margin:10mm}.tabs,.askfab,.askpan,.shr,.rdt,.lfb,.tgt,.penbar,.pencv{display:none!important}.hd{padding:10px 18px!important}.hd .t b{font-size:26px!important}.hd .who b{font-size:20px!important}body{background:#fff!important}details{display:block}details>summary{display:none}details>*{display:block!important}.rd,.row{break-inside:avoid}main{padding:0 8px!important}}
 .shr{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 6px}
 </style>
 
@@ -464,7 +464,7 @@ ${t1.th_only.length?`<div class="nm"><span class="lab2 t">ไทยเสริ�
 ${tlBox('①','นิสัยโดยรวม',30,b1)}${tlBox('②','อดีต–ปัจจุบัน <button class="lfb" data-m="past">ดูไทม์ไลน์ทั้งชีวิต ›</button>',660,b2)}${tlBox('③','อนาคตต่อจากนี้ <button class="lfb" data-m="fut">ดูไทม์ไลน์ทั้งชีวิต ›</button>',1290,b3)}`,1340)+`<div class="ft" style="padding:10px 18px">คำนวณจากเครื่องคำนวณเดิม (ปาจื้อ · ปีจร/วัยจร · ดาวจรไทย · ๑๒ ฐาน) · อายุ = พ.ศ. นั้น ลบ ${BE0}</div>`}
 const BE0=D.life.be0;
 /* ---------- วาด ---------- */
-function draw(){draw0();askUI();bindShare()}
+function draw(){draw0();askUI();bindShare();penUI()}
 function draw0(){
   document.body.classList.toggle('ph',innerHeight<520||P.get('ph')=='1');
   document.getElementById('who').innerHTML=`<b>คุณ${E(M.nick)}</b><span>${E(M.born)} · ${hideT?'เวลา ••.••':(M.know_time?E(M.tob)+' น.':'ไม่ทราบเวลาเกิด')} · ${E(M.sex)} · ปี${E(M.zodiac)} · ${E(M.dm)}</span><button class="chip tgt" style="font-size:16px;padding:2px 14px;margin-top:6px">${hideT?'👁 แสดงเวลา':'🙈 ซ่อนเวลา'}</button>`;
@@ -537,6 +537,31 @@ function bindShare(){document.querySelectorAll('.tgt').forEach(b=>b.onclick=()=>
       else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}
       i.textContent='🖼 บันทึก/แชร์เป็นรูป'})}catch(e){i.textContent='ทำรูปไม่สำเร็จ · ใช้ PDF แทน'}}}
 
+/* ---------- ปากกา S Pen ทับแท็บ WZ (ใช้ตอนไลฟ์ · ไม่บันทึกขึ้นเซิร์ฟเวอร์) ----------
+   pointerType=='pen' → วาดเส้น · นิ้ว/เมาส์ → เลื่อนหน้า (แตะ = ส่งคลิปต่อให้ช่อง ✓ ใต้ชั้นวาด) · เส้นเก็บเป็นสัดส่วน 0–1 วาดซ้ำได้เมื่อหน้าวาดใหม่ */
+let penOn=true,penStrokes=[];
+function penUI(){document.querySelectorAll('.pencv,.penbar').forEach(e=>e.remove());
+  if(tab!='wz')return;const sw=document.getElementById('sw');if(!sw)return;
+  const cw=sw.clientWidth,ch=sw.clientHeight,dpr=window.devicePixelRatio||1;
+  const cv=document.createElement('canvas');cv.className='pencv';cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);
+  cv.style.cssText='position:absolute;left:0;top:0;width:'+cw+'px;height:'+ch+'px;z-index:30;touch-action:none;pointer-events:'+(penOn?'auto':'none');
+  if(getComputedStyle(sw).position=='static')sw.style.position='relative';sw.appendChild(cv);
+  const g=cv.getContext('2d');g.scale(dpr,dpr);
+  const paint=()=>{g.clearRect(0,0,cw,ch);g.lineCap='round';g.lineJoin='round';g.strokeStyle='#1565C0';g.lineWidth=4;
+    for(const s of penStrokes){g.beginPath();s.forEach(([x,y],i)=>i?g.lineTo(x*cw,y*ch):g.moveTo(x*cw,y*ch));if(s.length==1)g.lineTo(s[0][0]*cw+.1,s[0][1]*ch);g.stroke()}};
+  paint();let cur=null,fin=null;
+  const pt=(e,r)=>[(e.clientX-r.left)/cw,(e.clientY-r.top)/ch];
+  cv.onpointerdown=e=>{if(e.pointerType=='pen'){const r=cv.getBoundingClientRect();cur=[pt(e,r)];penStrokes.push(cur);try{cv.setPointerCapture(e.pointerId)}catch(_){}paint();e.preventDefault()}
+    else{fin={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,id:e.pointerId,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}}};
+  cv.onpointermove=e=>{if(cur&&e.pointerType=='pen'){const r=cv.getBoundingClientRect();const L=e.getCoalescedEvents?e.getCoalescedEvents():[];(L.length?L:[e]).forEach(p=>cur.push(pt(p,r)));paint();e.preventDefault()}
+    else if(fin&&e.pointerId==fin.id){if(Math.abs(e.clientX-fin.sx)+Math.abs(e.clientY-fin.sy)>8)fin.moved=true;scrollBy(fin.x-e.clientX,fin.y-e.clientY);fin.x=e.clientX;fin.y=e.clientY}};
+  cv.onpointerup=e=>{if(cur){cur=null}else if(fin&&e.pointerId==fin.id){if(!fin.moved){cv.style.pointerEvents='none';const el=document.elementFromPoint(e.clientX,e.clientY);if(el)el.click();cv.style.pointerEvents=penOn?'auto':'none'}fin=null}};
+  cv.onpointercancel=()=>{cur=null;fin=null};
+  const bar=document.createElement('div');bar.className='penbar';bar.style.cssText='position:fixed;left:10px;bottom:10px;z-index:75;display:flex;gap:8px';
+  bar.innerHTML='<button class="chip" id="penT">✏ ปากกา: '+(penOn?'เปิด':'ปิด')+'</button><button class="chip" id="penC">🧽 ล้างเส้น</button>';
+  document.body.appendChild(bar);
+  document.getElementById('penT').onclick=()=>{penOn=!penOn;penUI()};document.getElementById('penC').onclick=()=>{penStrokes=[];penUI()}}
+
 addEventListener('resize',()=>{small=false;draw()});if(P.get('hide')=='1')hideT=true;
 draw();
 if(P.get('h'))setTimeout(()=>document.body.setAttribute('data-h',document.documentElement.scrollHeight),600);
@@ -551,10 +576,8 @@ if(P.get('h'))setTimeout(()=>document.body.setAttribute('data-h',document.docume
   if(!id)return say('ไม่มี id · เปิดจากหน้าคอนซัลต์ → แตะชื่อคน → "เปิดหน้าผลดวงใหม่" <br><a href="consult.html">ไปหน้าคอนซัลต์</a>');
   let row;try{row=(await sb.q('consult_person','id=eq.'+encodeURIComponent(id)+'&select=id,name,status,is_test,biz,r:data->r,err:data->err'))[0]}catch(e){return say('โหลดไม่ได้: '+e.message)}
   if(!row)return say('ไม่พบคนนี้ (อาจถูกลบแล้ว) <br><a href="consult.html">กลับหน้าคอนซัลต์</a>');
-  if(!row.r||row.r.err||!row.r.meta){var _k='rwait'+id,_n=+(sessionStorage.getItem(_k)||0)+1;sessionStorage.setItem(_k,_n);if(_n<=45)setTimeout(()=>location.reload(),4000);else sessionStorage.removeItem(_k);}
-  if(!row.r||row.r.err||!row.r.meta)return say((row.r&&row.r.err?'คำนวณไม่ได้: '+row.r.err:(row.err?'คำนวณไม่ได้: '+row.err:'ระบบกำลังคำนวณหน้าผลดวงของ '+row.name+' (หน้านี้อัปเดตเอง ปกติไม่เกิน 2 นาที)'))+'<br><button class="btn" onclick="location.reload()">รีเฟรช</button> <a href="consult.html">กลับ</a>');
+  if(!row.r||row.r.err||!row.r.meta)return say((row.r&&row.r.err?'คำนวณไม่ได้: '+row.r.err:(row.err?'คำนวณไม่ได้: '+row.err:'ระบบกำลังคำนวณหน้าผลดวงของ '+row.name+' (ราว 2 นาที)'))+'<br><button class="btn" onclick="location.reload()">รีเฟรช</button> <a href="consult.html">กลับ</a>');
   let sh;try{sh=await (await fetch('data/r_shared.json?v='+Date.now())).json()}catch(e){return say('โหลดไพ่ไม่ได้ (data/r_shared.json)')}
-  sessionStorage.removeItem('rwait'+id);
   window.__PERSON={id:row.id,name:row.name,biz:row.biz||{}};
   window.__D=Object.assign({},row.r,sh);window.__D.life.not_computable=sh.not_computable;
   document.title='ผลดวง · '+row.name;
