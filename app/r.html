@@ -175,6 +175,12 @@ h2.ot{font-size:40px;margin:56px 0 6px;color:var(--red)}
 .ov3 p{font-size:26px;line-height:1.6;margin:6px 0}.ov3 .dd{font-size:23px;color:#6B4F1D;font-weight:600;background:#fff;border-radius:12px;padding:8px 14px;margin-top:8px}
 @media (max-width:760px){.qbox label{font-size:17px}.qbox input{font-size:19px;min-width:0}.qbox .chip{height:48px}.ov3{padding:12px 14px}.ov3 h3{font-size:21px}.ov3 .q{font-size:17px}.ov3 p{font-size:18px}.ov3 .dd{font-size:16px}}
 
+.thc{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(92px,auto);gap:0;border:3px solid #961C24;border-radius:12px;background:#FFFDF8;margin:10px 0;overflow:hidden}
+.thc>div{border:1px solid #D9C9B8;padding:4px 6px;font-size:15px;line-height:1.3;position:relative}
+.thc .sg{font-size:12px;color:#8E8A84;display:block}.thc .lg{background:#FFF1DF}.thc .lg:after{content:"ลัคนา";position:absolute;right:6px;top:4px;font-size:12px;color:#961C24;font-weight:600}
+.thc .pl{display:inline-block;margin:1px 6px 1px 0;font-weight:600;color:#1D1D1F}.thc .pl small{font-weight:400;color:#6E6E73}
+.thc .ctr{grid-column:2/4;grid-row:2/4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff;font-size:17px}
+.thc .ctr b{color:#961C24;font-size:20px}
 .pil .yy{display:block;font-size:12px;line-height:1.25;color:#5F5B55;margin:0 0 4px;font-weight:400}
 /* ปุ่ม + แผง "ถามเสี่ยว" (15 ธ.ค. 69) */
 .askfab{position:fixed;right:16px;bottom:16px;z-index:70;background:var(--red);color:#fff;border:0;border-radius:99px;padding:14px 22px;font:600 20px Mitr;box-shadow:0 6px 18px #0005;cursor:pointer}
@@ -265,7 +271,7 @@ function tCN(){
 /* ---------- แท็บไทย ---------- */
 function tTH(){
   const o=D.th_other,y=o.year;
-  let h=`<p class="intro">โหราศาสตร์ไทย · กราฟชีวิต 12 ฐาน · เลข ๗ ฐาน · ดาวจร · คำของเราเอง</p>`;
+  let h=`<p class="intro">โหราศาสตร์ไทย · กราฟชีวิต 12 ฐาน · เลข ๗ ฐาน · ดาวจร · คำของเราเอง</p>`+thChart(o);
   h+=TOP.map(t=>{const x=t.th;const more=x.more.map(item).join('')+x.levels.map(l=>`<div class="lvh">${E(l.title)}</div><div class="sm" style="font-size:20px;color:#444">${E(l.text)}</div>`).join('');
     return rowHtml(t.name,x.score,x.head,'',x.do,x.avoid,more)}).join('');
   h+=`<h2 class="ot">อื่นๆ ที่น่าสนใจ</h2><p class="blur">กดเปิดดูทีละเรื่อง</p><div class="ots">`;
@@ -564,6 +570,15 @@ function penUI(){document.querySelectorAll('.pencv,.penbar').forEach(e=>e.remove
   bar.innerHTML='<button class="chip" id="penT">✏ ปากกา: '+(penOn?'เปิด':'ปิด')+'</button><button class="chip" id="penC">🧽 ล้างเส้น</button>';
   document.body.appendChild(bar);
   document.getElementById('penT').onclick=()=>{penOn=!penOn;penUI()};document.getElementById('penC').onclick=()=>{penStrokes=[];penSave();penUI()}}
+
+const SIGNS=['มีน','เมษ','พฤษภ','เมถุน','กรกฎ','สิงห์','กันย์','ตุล','พิจิก','ธนู','มังกร','กุมภ์'];
+const SIGN_POS={'มีน':[1,1],'เมษ':[1,2],'พฤษภ':[1,3],'เมถุน':[1,4],'กรกฎ':[2,4],'สิงห์':[3,4],'กันย์':[4,4],'ตุล':[4,3],'พิจิก':[4,2],'ธนู':[4,1],'มังกร':[3,1],'กุมภ์':[2,1]};
+function thChart(o){
+  const c=o.chart; if(!c) return '';
+  const lag=(!hideT&&c.lagna)||'';
+  const cells=SIGNS.map(sg=>{const ps=c.planets.filter(p=>p.sign==sg);const [r,cl]=SIGN_POS[sg];
+    return `<div class="${lag&&sg==lag?'lg':''}" style="grid-row:${r};grid-column:${cl}"><span class="sg">ราศี${E(sg)}</span>${ps.map(p=>`<span class="pl">${TN(+p.n)}<small> ${E(p.name)} ${p.deg}°</small></span>`).join('')}</div>`}).join('');
+  return `<div class="blk" style="margin:12px 0"><h3 style="margin:0 0 4px">ผังดวงไทย (ดวงกำเนิด)</h3><div class="thc">${cells}<div class="ctr"><b>${E(M.nick)}</b>เกิดวัน${E(o.thday)}<br>${E(M.born)}<br>${lag?'ลัคนาราศี'+E(lag):(hideT?'ซ่อนเวลา · ไม่แสดงลัคนา':'ไม่ทราบเวลาเกิด · ไม่มีลัคนา')}</div></div><div class="sm" style="font-size:14px;color:#6E6E73">เลขในช่อง = เลขดาว ๑อาทิตย์ ๒จันทร์ ๓อังคาร ๔พุธ ๕พฤหัส ๖ศุกร์ ๗เสาร์ ๘ราหู ๙เกตุ · ตำแหน่งดาวจากเครื่องคำนวณจริง${c.known?'':' · ไม่ทราบเวลา จันทร์อาจคลาดราศี'}</div></div>`}
 
 addEventListener('resize',()=>{small=false;draw()});if(P.get('hide')=='1')hideT=true;
 draw();
