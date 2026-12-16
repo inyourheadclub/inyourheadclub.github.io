@@ -14,21 +14,29 @@ ul.s{margin:4px 0;padding-left:20px;line-height:1.7}
 <script>
 var KEY = "iyh_free_token", NAME = { O: "ไม้", C: "ทอง", E: "ไฟ", A: "ดิน", N: "น้ำ" }, E = sb.esc, app = document.getElementById("app"), timer = null, tries = 0;
 function $(i) { return document.getElementById(i); }
+var SRC = new URLSearchParams(location.search).get("src") || "", LIVE = SRC === "live", TH = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"], MON = "ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.".split(" ");
+/* รอบไลฟ์ = อังคารถัดไป (เวลาไทย) · อังคารหลัง 17:00 = อังคารหน้า · ต้องตรงกับ free_round_week() ใน SQL */
+function thNow() { return new Date(Date.now() + 7 * 3600e3); }
+function curRound() { var t = thNow(), add = (2 - t.getUTCDay() + 7) % 7; if (add === 0 && t.getUTCHours() >= 17) add = 7; var d = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate() + add)); return d; }
+function iso(d) { return d.toISOString().slice(0, 10); }
+function thDate(d) { return d.getUTCDate() + " " + MON[d.getUTCMonth()] + " " + (d.getUTCFullYear() + 543); }
+function closedNote() { var t = thNow(); return t.getUTCDay() === 2 && t.getUTCHours() >= 17; }
 function say(c, t) { var e = $("fm"); if (e) e.innerHTML = t ? '<div class="msg ' + c + '">' + E(t) + "</div>" : ""; }
 function form() {
-  var src = new URLSearchParams(location.search).get("src") || "";
-  var q = {}; try { q = JSON.parse(localStorage.getItem("iyh_thatu") || "{}"); } catch (_) {}
+    var q = {}; try { q = JSON.parse(localStorage.getItem("iyh_thatu") || "{}"); } catch (_) {}
   app.innerHTML = '<div class="card"><h2>🔮 วันเกิดของคุณ</h2><p class="mute" style="margin:0 0 6px">ได้ธาตุประจำตัว จุดแข็ง 3 ข้อ จุดระวัง สีมงคล และจังหวะเดือนนี้ · ฟรี</p>' +
+    (LIVE ? '<div class="msg info" style="margin:8px 0">🎙️ ส่งล่วงหน้าสำหรับ <b>ไลฟ์ฟรีอังคาร ' + E(thDate(curRound())) + ' 17:15</b> · ได้ใบดวงทันที + เลขคิว · ปิดรับทุกอังคาร 17:00' + (closedNote() ? '<br>⏰ รอบวันนี้ปิดรับแล้ว ส่งตอนนี้จะนับเข้ารอบอังคารหน้า' : "") + '</div>' : "") +
     '<label>ชื่อเล่น</label><input id="nk" maxlength="30" value="' + E(q.nick || "") + '" autocomplete="off">' +
     '<label>วันเกิด</label><input type="date" id="bd">' +
     '<label>เวลาเกิด (ไม่ทราบเว้นว่างได้)</label><input type="time" id="bt">' +
     '<label class="chk"><input type="checkbox" id="pd"><span>ยินยอมให้เก็บวัน-เวลาเกิดของฉันเพื่อทำใบดวงนี้ · เก็บไม่เกิน 30 วัน · กดลบได้ทุกเมื่อ</span></label>' +
-    '<button class="full" id="go">ดูใบดวงฟรี</button><div id="fm"></div></div>';
+    (LIVE ? '<label class="chk"><input type="checkbox" id="lv"><span>ยินดีให้อ่านดวงในไลฟ์ โดยเรียกชื่อเล่นของฉัน (ถ้าถูกสุ่ม ไม่ต้องอยู่ดูสดก็ได้)</span></label>' : "") +
+    '<button class="full" id="go">' + (LIVE ? "ส่งวันเกิด รับใบดวง + เลขคิว" : "ดูใบดวงฟรี") + '</button><div id="fm"></div></div>';
   $("go").onclick = async function () {
     var bd = $("bd").value; if (!bd) return say("err", "ใส่วันเกิดก่อน"); if (!$("pd").checked) return say("err", "ต้องติ๊กยินยอมก่อน");
     this.disabled = true; say("info", "กำลังส่ง…");
     try {
-      var t = await sb.rpc("free_card_submit", { p_nick: $("nk").value.trim() || null, p_date: bd, p_time: $("bt").value || null, p_consent: true });
+      var t = await sb.rpc("free_card_submit", { p_nick: $("nk").value.trim() || null, p_date: bd, p_time: $("bt").value || null, p_consent: true, p_src: SRC || null, p_live_ok: LIVE ? !!($("lv") && $("lv").checked) : false });
       localStorage.setItem(KEY, t); wait(t);
     } catch (e) { say("err", e.message); this.disabled = false; }
   };
@@ -49,7 +57,13 @@ function wait(t) {
 function fail() { app.innerHTML = '<div class="card"><div class="msg err">คำนวณไม่สำเร็จ ลองกรอกใหม่อีกครั้ง</div><button class="full" id="rt">กรอกใหม่</button></div>'; $("rt").onclick = function () { localStorage.removeItem(KEY); form(); }; }
 function show(r, t) {
   var d = r.data || {}, nick = r.nick || "", q = null; try { q = JSON.parse(localStorage.getItem("iyh_thatu") || "null"); } catch (_) {}
-  var h = '<div class="card"><small>' + E(nick ? "ใบดวงของ " + nick : "ใบดวงของคุณ") + (d.born ? " · เกิด " + E(d.born) : "") + (d.thday ? " วัน" + E(d.thday) : "") + "</small>" +
+  var h = "";
+  if (LIVE) {
+    if (r.queue_no && r.src === "live") h += '<div class="card" style="text-align:center;border:2px solid var(--red)"><small>🎟️ เลขคิวไลฟ์ของคุณ</small><div style="font-size:54px;font-weight:700;color:var(--red);line-height:1.1">#' + E(r.queue_no) + '</div><div>ไลฟ์ฟรีอังคาร ' + E(thDate(new Date(r.round_week + "T00:00:00Z"))) + ' 17:15</div>' +
+      (r.picked ? '<div class="msg ok" style="margin-top:8px">🎉 คุณถูกสุ่มขึ้นจอแล้ว! ท่านพี่จะอ่านดวงให้ในไลฟ์</div>' : '<p class="mute" style="margin:8px 0 0">' + (r.live_ok ? "ถ้าถูกสุ่ม ท่านพี่จะเรียกชื่อเล่น “" + E(nick) + "” บนจอ · ไม่ต้องอยู่ดูสดก็ได้ · กลับมาเปิดหน้านี้ดูผลได้" : "คุณไม่ได้ติ๊กให้อ่านในไลฟ์ · ได้ใบดวงย่อด้านล่างตามปกติ") + "</p>") + "</div>";
+    h += '<div class="card"><b>อยากลองอีกทาง?</b><p class="mute" style="margin:4px 0 0">ตอนไลฟ์ พิมพ์เลขไพ่ 3 ใบ (1–67) ในแชต เช่น “12 45 7” เพื่ออ่านไพ่พรหมญาณ 3 ใบ ไม่ต้องใช้วันเกิด</p></div>';
+  }
+  h += '<div class="card"><small>' + E(nick ? "ใบดวงของ " + nick : "ใบดวงของคุณ") + (d.born ? " · เกิด " + E(d.born) : "") + (d.thday ? " วัน" + E(d.thday) : "") + "</small>" +
     (d.born ? '<div class="mute" style="font-size:13px;margin-top:4px">คำนวณจากวันเกิดที่คุณกรอก: ' + E(d.born) + "</div>" : "") +
     '<h2 style="font-size:24px;margin:6px 0 2px">ธาตุประจำตัว: ' + E(d.el_name || "-") + "</h2><small>ธาตุประจำตัว = ธาตุของ \"ตัวคุณเอง\" จากวันเกิด (ไม่ใช่ปีเกิด)</small></div>";
   if (q && q.el && d.el && q.el !== d.el) h += '<div class="msg info" style="font-size:15px">⚠️ <b>คุณอาจใช้ธาตุผิดฝั่งอยู่</b><br>แบบทดสอบบอกว่าคุณเด่นธาตุ' + E(NAME[q.el] || "") + " แต่ดวงวันเกิดคือธาตุ" + E(d.el_name) +
@@ -69,7 +83,7 @@ function show(r, t) {
   if (!sb.ready) { app.innerHTML = '<div class="card"><div class="msg info">ระบบยังไม่เปิด</div></div>'; return; }
   var t = localStorage.getItem(KEY);
   if (!t) return form();
-  try { var r = await sb.rpc("free_card_get", { p_token: t }); if (!r) { localStorage.removeItem(KEY); return form(); } if (r.status === "done") return show(r, t); if (r.status === "err") return fail(); wait(t); }
+  try { var r = await sb.rpc("free_card_get", { p_token: t }); if (!r) { localStorage.removeItem(KEY); return form(); } if (LIVE && !(r.src === "live" && r.round_week === iso(curRound()))) return form(); if (r.status === "done") return show(r, t); if (r.status === "err") return fail(); wait(t); }
   catch (e) { form(); }
 })();
 </script></body></html>

@@ -13,21 +13,25 @@
 <main>
   <div class="hero"><h2>มาจากไลฟ์? เริ่มตรงนี้</h2><p>เลือกข้อที่ตรงกับคุณ · ทุกข้อฟรี ไม่ต้องจ่ายอะไร</p></div>
   <div id="done"></div>
-  <a class="big main" id="b1" href="free.html?src=live"><span class="ic">🔮</span><span><b>ยังไม่เคยลอง · ใบดวงฉบับย่อ ฟรี</b><small>กรอกวันเกิด · รู้ธาตุประจำตัว จุดแข็ง สีมงคล</small></span><span class="go">›</span></a>
-  <a class="big" href="https://inyourheadclub.github.io/thatu/?src=live"><span class="ic">🧠</span><span><b>อยากรู้ธาตุเด่นของนิสัย · แบบทดสอบ 3 นาที</b><small>ได้ภารกิจ 30 วัน</small></span><span class="go">›</span></a>
+  <a class="big main" id="b1" href="free.html?src=live"><span class="ic">🔮</span><span><b>ส่งวันเกิดรับใบดวงฟรี</b><small>ได้ใบดวงทันที + เลขคิวลุ้นขึ้นจอ · ไม่ต้องอยู่ดูสดก็ได้</small></span><span class="go">›</span></a>
+  <a class="big" href="#cards"><span class="ic">🃏</span><span><b>พิมพ์เลขไพ่ 3 ใบในแชต</b><small>เลือกเลข 1–67 อ่านไพ่พรหมญาณ ไม่ต้องใช้วันเกิด</small></span><span class="go">›</span></a>
   <a class="big" href="member.html"><span class="ic">🔑</span><span><b>เคยทำแล้ว · เข้าแอป</b><small>ใช้อีเมลเดิม · ดูใบดวง จองคลาสเสาร์</small></span><span class="go">›</span></a>
   <a class="big" href="replay.html"><span class="ic">🎬</span><span><b>อยากดูก่อน · คอร์สบท 1–3 ฟรี</b><small>ดูตัวอย่างจริง ไม่ต้องสมัคร</small></span><span class="go">›</span></a>
+  <a class="big" href="https://inyourheadclub.github.io/thatu/?src=live"><span class="ic">🧠</span><span><b>ของแถม · แบบทดสอบธาตุเด่น 3 นาที</b><small>ได้ภารกิจ 30 วัน (ไม่ต้องทำก็เข้าไลฟ์ได้)</small></span><span class="go">›</span></a>
   <div class="card"><div class="cols">
     <div><h3>🟢 ฟรี</h3><ul><li>ใบดวงฉบับย่อ</li><li>ผลธาตุเด่น</li><li>ภารกิจ 30 วัน</li><li>คอร์สบท 1–3</li><li>ตัวอย่างในไลฟ์</li></ul></div>
     <div><h3>🔒 มากับคลาส</h3><ul><li>ใบดวงเต็ม</li><li>ผัง 4 เสา วัยจร</li><li>คอร์สครบทุกบท</li><li>ห้องสมาชิก</li></ul></div>
   </div></div>
-  <div class="card"><h2>ไลฟ์ฟรีทุกวันอังคาร</h2><p class="mute">17:15–18:30 · ลงชื่อรับไข่ แล้วพิมพ์รหัส KH-xxx (เลขที่ได้) ในแชตไลฟ์ ลุ้นขึ้นจอรับใบดวงเต็มฟรี</p></div>
+  <div class="card"><h2>ไลฟ์ฟรีทุกวันอังคาร</h2><p class="mute">17:15–18:30 · ส่งวันเกิดล่วงหน้า (ปิดรับทุกอังคาร 17:00) ท่านพี่กดสุ่ม 3 คนบนจอ · หรือพิมพ์เลขไพ่ 3 ใบในแชตตอนไลฟ์</p></div>
+  <div class="card" id="cards"><h2>🃏 เลือกเลขไพ่ 3 ใบ</h2><p class="mute">ไพ่ 67 ใบ สลับใหม่ทุกครั้งในไลฟ์ · เลขคือตำแหน่งบนจอ · พิมพ์ในแชตเช่น <b>12 45 7</b> (3 เลขไม่ซ้ำ)</p><div id="cg" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px"></div></div>
+  <style>.cn{aspect-ratio:2/3;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#FDE9A8;background:repeating-linear-gradient(45deg,#8F1A22 0 4px,#7A121A 4px 8px);box-shadow:inset 0 0 0 2px #E9C77B}</style>
   <p class="mute" style="text-align:center">เพื่อเป็นแนวทาง ไม่ใช่การรับประกันผล</p>
 </main>
 <script>
+document.getElementById("cg").innerHTML=Array.from({length:67},function(_,i){return '<div class="cn">'+(i+1)+'</div>'}).join("");
 (function(){try{var r=JSON.parse(localStorage.getItem("iyh_thatu")||"null");if(!r||!r.el)return;
 var N={O:"ไม้",C:"ทอง",E:"ไฟ",A:"ดิน",N:"น้ำ"},e=document.createElement("div");e.className="msg ok";
-e.textContent="✅ คุณทำแบบทดสอบแล้ว · ธาตุเด่น "+(N[r.el]||"")+(r.nick?" ของ "+r.nick:"")+" · ไปข้อ 2 เข้าแอปได้เลย";
+e.textContent="✅ คุณทำแบบทดสอบแล้ว · ธาตุเด่น "+(N[r.el]||"")+(r.nick?" ของ "+r.nick:"")+" · เข้าแอปได้เลย";
 document.getElementById("done").appendChild(e);document.getElementById("b1").classList.remove("main");
 var b=document.querySelectorAll(".big")[2];b.classList.add("main");}catch(_){}})();
 </script></body></html>
