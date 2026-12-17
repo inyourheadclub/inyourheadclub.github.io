@@ -6,7 +6,7 @@
 <script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/command-room.js"></script>
 <script>
 var $ = function (i) { return document.getElementById(i); }, E = sb.esc, B = sb.baht, app = $("app");
-var ME, D = {}, TAB = location.hash.slice(1) || "ov", OPEN = null;
+var ME, D = {}, TAB = location.hash.slice(1) || "cr", OPEN = null;
 function say(id, c, t) { var e = $(id); if (e) e.innerHTML = t ? '<div class="msg ' + c + '">' + E(t) + "</div>" : ""; }
 function dt(s) { return s ? new Date(s).toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" }) : "-"; }
 function test(r) { return r.is_test ? ' <span class="test">🧪</span>' : ""; }
@@ -20,17 +20,19 @@ async function boot() {
 }
 async function load() {
   var r = await Promise.all([sb.q("payment", "order=created_at.desc&limit=300"), sb.q("profile", "order=created_at.desc&limit=500"), sb.q("subscription", ""),
-    sb.q("question", "order=created_at.desc&limit=200"), sb.q("tier", "order=sort"), sb.q("addon", "order=sort"), sb.q("setting", "order=key"), sb.q("horoscope_profile", "select=owner_user_id,slot_no,deleted_at")]);
-  D = { pay: r[0], prof: r[1], sub: r[2], q: r[3], tier: r[4], addon: r[5], set: r[6], hp: r[7] };
+    sb.q("question", "order=created_at.desc&limit=200"), sb.q("tier", "order=sort"), sb.q("addon", "order=sort"), sb.q("setting", "order=key"), sb.q("horoscope_profile", "select=owner_user_id,slot_no,deleted_at"), sb.q("seat", "status=eq.pending&select=id,qty")]);
+  D = { pay: r[0], prof: r[1], sub: r[2], q: r[3], tier: r[4], addon: r[5], set: r[6], hp: r[7], seatp: r[8] };
   D.pm = {}; D.prof.forEach(function (p) { D.pm[p.id] = p; });
 }
 function who(id) { var p = D.pm[id]; return p ? E(p.nick || p.email || id.slice(0, 6)) : "?"; }
 
 function draw() {
-  var pend = D.pay.filter(function (p) { return p.status === "pending"; }).length, pq = D.q.filter(function (q) { return q.status === "pending"; }).length;
-  var tabs = [["cr", "ห้องบัญชาการ"], ["ov", "ภาพรวม"], ["sl", "สลิป" + (pend ? " (" + pend + ")" : "")], ["mb", "สมาชิก"], ["pr", "ราคา/ค่าตั้ง"], ["qq", "คิวคำถามดวง" + (pq ? " (" + pq + ")" : "")], ["cl", "คลาส"], ["rp", "คอร์สย้อนหลัง"], ["qa", "แชมป์ไตรมาส"], ["cs", "คอนซัลต์"], ["ts", "ทดสอบ"]];
-  app.innerHTML = '<div class="tabs">' + tabs.map(function (t) { return '<button class="' + (TAB === t[0] ? "on" : "") + '" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '</div><div id="pane"></div><div id="gm"></div><div id="pwbox" style="margin-top:12px"></div>';
+  var pend = D.pay.filter(function (p) { return p.status === "pending"; }).length, pq = D.q.filter(function (q) { return q.status === "pending"; }).length, ps = (D.seatp || []).length;
+  var tabs = [["cr", "ห้องบัญชาการ"], ["ov", "ภาพรวม"], ["sl", "สลิป" + (pend ? " (" + pend + ")" : "")], ["mb", "สมาชิก"], ["pr", "ราคา/ค่าตั้ง"], ["qq", "คิวคำถามดวง" + (pq ? " (" + pq + ")" : "")], ["cl", "คลาส" + (ps ? " (" + ps + ")" : "")], ["rp", "คอร์สย้อนหลัง"], ["qa", "แชมป์ไตรมาส"]];
+  app.innerHTML = '<div class="tabs">' + tabs.map(function (t) { return '<button class="' + (TAB === t[0] ? "on" : "") + '" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '</div><div id="crx"></div><div id="pane"></div><div id="gm"></div><div id="pwbox" style="margin-top:12px"></div><div style="margin-top:16px"><button class="ghost sm" id="tsb">โหมดทดสอบ (ระวัง · เกี่ยวกับสวิตช์ระบบ)</button></div>';
   sb.pwBox(document.getElementById("pwbox"));
+  if (TAB === "cr") $("crx").innerHTML = '<div class="card"><b>คอนซัลต์ธุรกิจคู่ดวง</b><br><small>เพิ่มคน เปิดขั้นดวง/ธุรกิจ ดูจุดชนะ</small><a class="btn full" style="margin-top:6px" href="consult.html">เปิดหน้าคอนซัลต์</a></div>';
+  $("tsb").onclick = function () { TAB = "ts"; OPEN = null; draw(); };
   document.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { TAB = b.dataset.tab; OPEN = null; draw(); }; });
   Promise.resolve(({ cr: function () { return CR.load($("pane")); }, ov: ov, sl: slips, mb: members, pr: prices, qq: queue, cl: klass, rp: replay, qa: qaward, cs: consultLink, ts: testTab })[TAB]()).catch(function (e) { say("gm", "err", e.message); });
 }
@@ -212,6 +214,6 @@ async function testTab() {
   $("tg").onclick = async function () { try { await sb.upsert("setting", { key: "test_mode", value: !on, updated_at: new Date().toISOString() }, "key"); await load(); testTab(); } catch (e) { say("gm", "err", e.message); } };
   $("rs").onclick = async function () { if (!confirm("ล้างข้อมูลทดสอบทั้งหมด? (ลบเฉพาะที่มีป้าย 🧪)")) return; try { var r = await sb.rpc("reset_test_data"); say("gm", "ok", "ล้างแล้ว: " + JSON.stringify(r)); await load(); testTab(); } catch (e) { say("gm", "err", e.message); } };
 }
-boot().catch(function (e) { app.innerHTML = '<div class="card"><div class="msg err">ผิดพลาด: ' + E(e.message) + "</div></div>"; });
+if (TAB === "cs") location.replace("consult.html"); else boot().catch(function (e) { app.innerHTML = '<div class="card"><div class="msg err">ผิดพลาด: ' + E(e.message) + "</div></div>"; });
 </script><script src="js/guide.js"></script>
 </body></html>
