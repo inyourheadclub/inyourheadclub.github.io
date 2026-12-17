@@ -1,0 +1,124 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สมัครเรียน · เก่งและเฮงได้</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/app.css">
+<style>
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #0003;vertical-align:-2px;margin-right:4px}
+.pro{height:10px;border-radius:99px;background:#E6E3DF;overflow:hidden;margin:6px 0}.pro i{display:block;height:100%;width:20%;background:var(--red)}
+ul.s{margin:4px 0;padding-left:20px;line-height:1.7}
+.pil{display:flex;gap:6px}.pil div{flex:1;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:center;padding:8px 2px;filter:blur(5px);user-select:none;font-size:22px;font-weight:600}
+.lockrow{position:relative}.lockrow .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--red);text-align:center}
+.lockrow .lk span{background:#FFFDF8ee;padding:6px 14px;border-radius:99px;border:1px solid var(--line)}
+.pay-amt{font-size:26px;font-weight:600;color:var(--red);text-align:center;margin:4px 0}
+</style></head><body>
+<header class="top"><h1>สมัครเรียน · เก่งและเฮงได้</h1><p>กรอกครั้งเดียว ดูใบดวงย่อฟรีก่อน แล้วค่อยตัดสินใจสมัคร</p></header>
+<main id="app"><div class="card">กำลังโหลด…</div></main>
+<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/pp.js"></script>
+<script>
+var KEY = "iyh_apply_token", E = sb.esc, app = document.getElementById("app"), timer = null, tries = 0, S = {};
+var PROV = ["กรุงเทพมหานคร", "กระบี่", "กาญจนบุรี", "กาฬสินธุ์", "กำแพงเพชร", "ขอนแก่น", "จันทบุรี", "ฉะเชิงเทรา", "ชลบุรี", "ชัยนาท", "ชัยภูมิ", "ชุมพร", "เชียงราย", "เชียงใหม่", "ตรัง", "ตราด", "ตาก", "นครนายก", "นครปฐม", "นครพนม", "นครราชสีมา", "นครศรีธรรมราช", "นครสวรรค์", "นนทบุรี", "นราธิวาส", "น่าน", "บึงกาฬ", "บุรีรัมย์", "ปทุมธานี", "ประจวบคีรีขันธ์", "ปราจีนบุรี", "ปัตตานี", "พระนครศรีอยุธยา", "พะเยา", "พังงา", "พัทลุง", "พิจิตร", "พิษณุโลก", "เพชรบุรี", "เพชรบูรณ์", "แพร่", "ภูเก็ต", "มหาสารคาม", "มุกดาหาร", "แม่ฮ่องสอน", "ยโสธร", "ยะลา", "ร้อยเอ็ด", "ระนอง", "ระยอง", "ราชบุรี", "ลพบุรี", "ลำปาง", "ลำพูน", "เลย", "ศรีสะเกษ", "สกลนคร", "สงขลา", "สตูล", "สมุทรปราการ", "สมุทรสงคราม", "สมุทรสาคร", "สระแก้ว", "สระบุรี", "สิงห์บุรี", "สุโขทัย", "สุพรรณบุรี", "สุราษฎร์ธานี", "สุรินทร์", "หนองคาย", "หนองบัวลำภู", "อ่างทอง", "อำนาจเจริญ", "อุดรธานี", "อุตรดิตถ์", "อุทัยธานี", "อุบลราชธานี"];
+function $(i) { return document.getElementById(i); }
+var SRC = (new URLSearchParams(location.search).get("src") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 20);
+function say(c, t, id) { var e = $(id || "fm"); if (e) e.innerHTML = t ? '<div class="msg ' + c + '">' + E(t) + "</div>" : ""; }
+function canBuy() { return S.sales_open === true || S.test_mode === true; }
+function amount() { var a = Number(S.apply_amount); return a > 0 ? a : 0; }
+function form() {
+  var opts = PROV.map(function (p) { return "<option>" + E(p) + "</option>"; }).join("");
+  app.innerHTML = '<div class="card"><h2>🔮 ข้อมูลของคุณ</h2><p class="mute" style="margin:0 0 6px">กรอกแล้วได้ใบดวงย่อฟรีทันที (ธาตุประจำตัว จุดแข็ง จุดระวัง สีมงคล) · ยังไม่ต้องจ่ายเงิน</p>' +
+    '<label>ชื่อเล่น</label><input id="nk" maxlength="30" autocomplete="off">' +
+    '<label>อาชีพ</label><input id="jb" maxlength="60" autocomplete="off" placeholder="เช่น เจ้าของร้านอาหาร พนักงานบริษัท">' +
+    '<label>วันเดือนปีเกิด</label><input type="date" id="bd">' +
+    '<label>เวลาเกิด (ไม่ทราบเว้นว่างได้)</label><input type="time" id="bt">' +
+    '<label>เพศ (ใช้ในสูตรดวงจีน)</label><select id="gd"><option value="">เลือก</option><option value="m">ชาย</option><option value="f">หญิง</option></select>' +
+    '<label>จังหวัดที่เกิด</label><select id="pv"><option value="">เลือกจังหวัด</option>' + opts + '<option value="__abroad">เกิดต่างประเทศ</option></select>' +
+    '<div id="ab" hidden><label>เมืองที่เกิด</label><input id="ct" maxlength="60" autocomplete="off"><label>ประเทศที่เกิด</label><input id="cn" maxlength="60" autocomplete="off"></div>' +
+    '<label>ช่องทางติดต่อ (เบอร์โทร / LINE / อีเมล)</label><input id="ctt" maxlength="80" autocomplete="off">' +
+    '<label class="chk"><input type="checkbox" id="pd"><span>ยินยอมให้เก็บข้อมูลข้างต้นของฉันเพื่อทำใบดวงและติดต่อเรื่องคอร์ส · ถ้าไม่สมัครคอร์สจะลบเองใน 30 วัน · กดลบได้ทุกเมื่อ</span></label>' +
+    '<button class="full" id="go">ดูใบดวงย่อฟรี</button><div id="fm"></div></div>';
+  $("pv").onchange = function () { $("ab").hidden = this.value !== "__abroad"; };
+  $("go").onclick = async function () {
+    var v = function (i) { return $(i).value.trim(); }, ab = $("pv").value === "__abroad";
+    if (!v("nk")) return say("err", "ใส่ชื่อเล่นก่อน");
+    if (!$("bd").value) return say("err", "ใส่วันเกิดก่อน");
+    if (!$("gd").value) return say("err", "เลือกเพศก่อน");
+    if (!$("pv").value) return say("err", "เลือกจังหวัดที่เกิดก่อน");
+    if (ab && (!v("ct") || !v("cn"))) return say("err", "ใส่เมืองและประเทศที่เกิดก่อน");
+    if (!v("ctt")) return say("err", "ใส่ช่องทางติดต่อก่อน");
+    if (!$("pd").checked) return say("err", "ต้องติ๊กยินยอมก่อน");
+    this.disabled = true; say("info", "กำลังส่ง…");
+    try {
+      var t = await sb.rpc("apply_submit", { p_nick: v("nk"), p_job: v("jb") || null, p_date: $("bd").value, p_time: $("bt").value || null, p_gender: $("gd").value,
+        p_place: ab ? v("ct") : $("pv").value, p_country: ab ? v("cn") : "ไทย", p_contact: v("ctt"), p_consent: true, p_src: SRC || null });
+      localStorage.setItem(KEY, t); wait(t);
+    } catch (e) { say("err", e.message); this.disabled = false; }
+  };
+}
+function wait(t) {
+  tries = 0; app.innerHTML = '<div class="card"><h2>🔮 กำลังคำนวณดวง…</h2><p class="mute" id="ws">ปกติไม่เกิน 2 นาที · หน้านี้อัปเดตเอง ไม่ต้องกดอะไร · ปิดหน้าแล้วกลับมาเปิดใหม่ได้ ผลจะรออยู่</p><div class="pro"><i id="pb" style="width:8%"></i></div></div>';
+  clearInterval(timer); timer = setInterval(async function () {
+    tries++; var b = $("pb"); if (b) b.style.width = Math.min(95, 8 + tries * 3) + "%";
+    try {
+      var r = await sb.rpc("free_card_get", { p_token: t });
+      if (!r) { clearInterval(timer); localStorage.removeItem(KEY); return form(); }
+      if (r.status === "done") { clearInterval(timer); return show(r, t); }
+      if (r.status === "err") { clearInterval(timer); return fail(); }
+    } catch (_) {}
+    if (tries > 100) { clearInterval(timer); var w = $("ws"); if (w) w.textContent = "ใช้เวลานานกว่าปกติ · ปิดหน้านี้แล้วกลับมาเปิดใหม่อีกสักครู่ ผลจะรออยู่"; }
+  }, 3000);
+}
+function fail() { app.innerHTML = '<div class="card"><div class="msg err">คำนวณไม่สำเร็จ ลองกรอกใหม่อีกครั้ง</div><button class="full" id="rt">กรอกใหม่</button></div>'; $("rt").onclick = function () { localStorage.removeItem(KEY); form(); }; }
+function card(r) {
+  var d = r.data || {}, nick = r.nick || "", h = "";
+  h += '<div class="card"><small>' + E(nick ? "ใบดวงของ " + nick : "ใบดวงของคุณ") + (d.born ? " · เกิด " + E(d.born) : "") + (d.thday ? " วัน" + E(d.thday) : "") + '</small>' +
+    '<h2 style="font-size:24px;margin:6px 0 2px">ธาตุประจำตัว: ' + E(d.el_name || "-") + '</h2><small>ธาตุประจำตัว = ธาตุของ "ตัวคุณเอง" จากวันเกิด (ไม่ใช่ปีเกิด)</small></div>';
+  if ((d.strengths || []).length) h += '<div class="card"><h2>💪 จุดแข็ง 3 ข้อ</h2><ul class="s">' + d.strengths.map(function (x) { return "<li>" + E(x) + "</li>"; }).join("") + "</ul></div>";
+  if (d.caution) h += '<div class="card"><h2>⚠️ จุดที่ต้องระวัง</h2><p style="margin:0">' + E(d.caution) + "</p></div>";
+  if ((d.colors || []).length) h += '<div class="card"><h2>🎨 สีมงคล</h2><p style="margin:0">' + d.colors.map(function (c) { return (c.hex ? '<span class="sw" style="background:' + E(c.hex) + '"></span>' : "") + E(c.name); }).join(" · ") + '</p><small>ใส่ ใช้ หรือวางของสีนี้ใกล้ตัว = เสริมโชคและการเงิน</small></div>';
+  if (d.month) h += '<div class="card"><h2>📅 จังหวะเดือนนี้</h2><p style="margin:0">' + E(d.month) + "</p></div>";
+  return h;
+}
+async function show(r, t) {
+  var a = null; try { a = await sb.rpc("apply_get", { p_token: t }); } catch (_) {}
+  var st = a && a.status || "new", h = card(r);
+  h += '<div class="card"><h2>🔒 ผัง 4 เสาเต็ม + อีก 8 ส่วน</h2><p class="mute" style="margin:0 0 8px">เสาราก · เสาการงาน · เสาตัวคุณ · เสาปลายทาง · วัยจร สีเลขเต็ม</p><div class="lockrow"><div class="pil"><div>甲子</div><div>乙丑</div><div>丙寅</div><div>丁卯</div></div><div class="lk"><span>🔒 อยู่ในคอร์ส</span></div></div>' +
+    '<p style="margin:10px 0 2px"><b>ปลดล็อกแล้ว 2 จาก 10</b></p><div class="pro"><i></i></div><small>ได้ฟรีแล้ว: ธาตุประจำตัว + จุดแข็ง/จุดระวัง/สี/จังหวะเดือน</small></div>';
+  h += '<div class="card" id="cta"></div><div id="paybox"></div>';
+  h += '<div class="card"><button class="ghost full" id="del">ลบข้อมูลและผลของฉัน</button><p class="mute" style="text-align:center;margin:8px 0 0">เพื่อเป็นแนวทาง ไม่ใช่การรับประกันผล</p></div>';
+  app.innerHTML = h;
+  cta(t, st);
+  $("del").onclick = async function () { if (!confirm("ลบข้อมูลและใบดวงนี้ทั้งหมด?")) return; try { await sb.rpc("apply_delete", { p_token: t }); } catch (_) {} localStorage.removeItem(KEY); form(); };
+}
+function cta(t, st) {
+  var c = $("cta"); if (!c) return;
+  if (st === "slip" || st === "paid") { c.innerHTML = '<div class="msg ok">' + (st === "paid" ? "ชำระเงินเรียบร้อยแล้ว ขอบคุณครับ" : "ส่งสลิปแล้ว รอท่านพี่ตรวจ (ปกติไม่เกินวันเดียว) ทีมจะติดต่อกลับทางช่องทางที่คุณให้ไว้") + "</div>"; return; }
+  c.innerHTML = '<h2>🎓 อยากรู้ครบทุกส่วน?</h2><p class="mute" style="margin:0 0 10px">สมัครคอร์ส เก่งและเฮงได้ เพื่อปลดล็อกผัง 4 เสาเต็ม วัยจร และอีก 8 ส่วนของใบดวงคุณ</p>' +
+    '<button class="full" id="ap"' + (canBuy() ? "" : " disabled") + ">" + (canBuy() ? "สมัครคอร์สเลย" : "ยังไม่เปิดรับสมัคร") + '</button>' +
+    (canBuy() ? "" : '<div class="msg info">ตอนนี้ยังไม่เปิดรับสมัคร · ข้อมูลของคุณถูกเก็บไว้ ทีมจะแจ้งเมื่อเปิด</div>') + '<div id="cm"></div>';
+  if (canBuy()) $("ap").onclick = async function () { this.disabled = true; try { await sb.rpc("apply_interest", { p_token: t }); } catch (_) {} payBox(t); };
+}
+function payBox(t) {
+  var b = $("paybox"), amt = amount();
+  if (!amt) { b.innerHTML = '<div class="card"><div class="msg info">ทีมจะแจ้งยอดและวิธีจ่ายทางช่องทางที่คุณให้ไว้</div></div>'; return; }
+  b.innerHTML = '<div class="card"><h2>จ่ายเงิน · สมัครคอร์ส</h2><p style="margin:0;text-align:center">ยอดโอน</p><div class="pay-amt">' + sb.baht(amt) + ' บาท</div><div id="qrb"></div>' +
+    '<label>แนบสลิปโอน</label><input type="file" id="slip" accept="image/*"><button class="full" id="sp" style="margin-top:8px" disabled>ส่งสลิป</button><div id="pmsg"></div></div>';
+  pp.render($("qrb"), S.promptpay_id, amt);
+  $("slip").onchange = function () { $("sp").disabled = !$("slip").files.length; };
+  $("sp").onclick = async function () {
+    this.disabled = true; say("info", "กำลังส่ง…", "pmsg");
+    try {
+      var path = "apply/" + t + "/" + Date.now() + ".jpg";
+      await sb.upload(path, $("slip").files[0]);
+      await sb.rpc("apply_pay", { p_token: t, p_path: path, p_amount: amt });
+      b.innerHTML = '<div class="card"><div class="msg ok">ส่งสลิปแล้ว รอท่านพี่ตรวจ (ปกติไม่เกินวันเดียว) ทีมจะติดต่อกลับทางช่องทางที่คุณให้ไว้</div></div>';
+    } catch (e) { say("err", "ส่งไม่สำเร็จ: " + e.message, "pmsg"); this.disabled = false; }
+  };
+  b.scrollIntoView({ behavior: "smooth" });
+}
+(async function () {
+  if (!sb.ready) { app.innerHTML = '<div class="card"><div class="msg info">ระบบยังไม่เปิด</div></div>'; return; }
+  try { S = await sb.settings(); } catch (_) { S = {}; }
+  var t = localStorage.getItem(KEY);
+  if (!t) return form();
+  try { var r = await sb.rpc("free_card_get", { p_token: t }); if (!r) { localStorage.removeItem(KEY); return form(); } if (r.status === "done") return show(r, t); if (r.status === "err") return fail(); wait(t); }
+  catch (e) { form(); }
+})();
+</script></body></html>
