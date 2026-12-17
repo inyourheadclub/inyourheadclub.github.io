@@ -1,8 +1,8 @@
-/* สไตล์เดิมแอปดวง: ครีมอุ่น + แดงช่อง · Mitr · มือถือ 360px · ปุ่ม 44px · ตัวอักษร ≥14px */
-@import url('https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;600&display=swap');
+/* สไตล์เดิมแอปดวง: ครีมอุ่น + แดงช่อง · Kanit · มือถือ 360px · ปุ่ม 44px · ตัวอักษร ≥14px */
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
 :root{--red:#961C24;--cream:#FFFDF8;--bg:#F6F5F3;--line:#E6E3DF;--ink:#1D1D1F;--mute:#6E6E73;--ok:#1F7A3A;--warn:#B45309;--bad:#B42318}
 *{box-sizing:border-box}
-body{margin:0;font-family:Mitr,sans-serif;font-weight:300;font-size:15px;background:var(--bg);color:var(--ink);line-height:1.5}
+body{margin:0;font-family:Kanit,sans-serif;font-weight:300;font-size:15px;background:var(--bg);color:var(--ink);line-height:1.5}
 header.top{background:var(--red);color:#fff;padding:16px 16px 14px}
 header.top h1{margin:0;font-size:21px;font-weight:600}
 header.top p{margin:3px 0 0;font-size:14px;opacity:.92}
