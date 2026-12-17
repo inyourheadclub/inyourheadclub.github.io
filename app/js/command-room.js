@@ -1,0 +1,46 @@
+/* ห้องบัญชาการ · แท็บในหน้าแอดมิน · อ่านจาก ops_live + ops_feed (เฉพาะแอดมิน · RLS) · [command-room]
+   CR.render(el, live, feed) แยกจากการดึงข้อมูล เพื่อทดสอบหน้าตาด้วยข้อมูลตัวอย่างได้ */
+(function () {
+  var REPORT = "https://claude.ai/artifact/TbrqVzXkMaFHzi16n7vgNW";
+  var CR = window.CR = {};
+  function e(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function num(n) { return Number(n).toLocaleString("th-TH"); }
+  function mil(n) { return n == null ? null : (n >= 1e9 ? (n / 1e9).toFixed(2) + " พันล้าน" : (n / 1e6).toFixed(1) + " ล้าน"); }
+  var LABEL = { red: "รอท่านพี่/ติด", yellow: "เฝ้าดู", green: "ปกติ", gray: "อ่านไม่ได้" };
+  function pill(l) { return '<span class="cr-pill ' + l + '">' + LABEL[l] + "</span>"; }
+  function ago(ms) { var m = Math.round(ms / 60000); return m < 1 ? "เมื่อสักครู่" : m < 60 ? m + " นาทีที่แล้ว" : Math.round(m / 60) + " ชม.ที่แล้ว"; }
+  function hhmm(s) { return new Date(s).toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }); }
+  function card(k, v, s, lv) { return '<div class="cr-n ' + lv + '"><div class="k">' + k + '</div><div class="v' + (v == null ? " na" : "") + '">' + (v == null ? "อ่านไม่ได้" : String(v).replace(/ (ล้าน|พันล้าน)$/, '<span class="u"> $1</span>')) + '</div><div class="s">' + s + "</div>" + pill(lv) + "</div>"; }
+  function book(p) {
+    var st = p.saved == null ? '<span class="mute">วัดไม่ได้</span>' : "≈ " + String(mil(p.saved)).replace(/ (ล้าน|พันล้าน)$/, '<span class="u"> $1</span>');
+    var f = function (x) { return x == null ? "-" : (p.metric.indexOf("ส่วนแบ่ง") === 0 ? Math.round(x * 100) + "%" : mil(x)); };
+    return "<tr><td><b>" + e(p.name) + "</b><br><small>เริ่ม " + e(p.since) + " · " + e(p.metric) + (p.base == null && p.now == null ? "" : "<br>ค่าฐาน " + f(p.base) + " → ตอนนี้ " + f(p.now)) + (p.note ? "<br>" + e(p.note) : "") + '</small></td><td class="n">' + st + "</td></tr>";
+  }
+  CR.render = function (el, live, feed) {
+    var d = live && live.data || {}, c = d.cards || {}, t = c.tokens, r = c.revenue, k = c.tasks, age = live ? Date.now() - new Date(live.updated_at).getTime() : null;
+    var stale = age == null || age > 40 * 60000, lv = !live ? "gray" : stale ? "yellow" : (d.level || "green");
+    var h = '<div class="cr"><div class="cr-bar"><span class="cr-dot ' + (stale ? "yellow" : "green") + '"></span><b>ห้องบัญชาการ</b><span class="t">' +
+      (live ? (stale ? "ข้อมูลเก่า · " : "สด · ") + "อัปเดต " + hhmm(live.updated_at) + " (" + ago(age) + ")" : "ยังไม่มีข้อมูล") + "</span></div>";
+    h += '<div class="cr-sum">' + (live ? e(d.summary || "") : "ตัวเก็บตัวเลขยังไม่เคยเขียนข้อมูล") + (d.errors && d.errors.length ? "<small>อ่านไม่ได้บางส่วน: " + e(d.errors.join(" · ")) + "</small>" : "") + "</div>";
+    h += '<div class="cr-grid">';
+    h += card("โทเค็นวันนี้", t ? mil(t.today) : null, t ? "เซสชันวันนี้ " + t.sessions_today + " · เฉลี่ย 7 วัน " + mil(t.avg7) : "", t ? t.level : "gray");
+    h += card("รายได้วันนี้", r ? "฿" + num(r.today) : null, r ? "เดือนนี้ ฿" + num(r.month) : "", r ? "green" : "gray");
+    h += card("ออเดอร์เดือนนี้", r ? num(r.orders_month) : null, r ? "สมาชิกที่จ่ายแล้ว " + num(r.members_paid) + " · วันนี้ " + num(r.orders_today) : "", r ? "green" : "gray");
+    h += card("งานตั้งเวลา", k ? k.ok + "/" + k.total : null, k ? (k.fail.length ? "ติด: " + e(k.fail.join(", ")) : "ปกติทั้งหมดที่เคยรัน") + (k.never ? " · ยังไม่เคยรัน " + k.never : "") : "", k ? (k.fail.length ? "red" : "green") : "gray");
+    h += "</div>";
+    feed = feed || [];
+    var done = feed.filter(function (x) { return x.kind === "done"; }).slice(0, 8);
+    var wait = feed.filter(function (x) { return x.kind === "wait" || x.kind === "task"; });
+    var doing = d.doing || [];
+    h += '<div class="cr-cols"><div class="cr-sec"><h3>เพิ่งเสร็จ</h3>' + (done.length ? done.map(function (x) { return '<div class="cr-row"><span class="d green"></span><div class="x">' + e(x.title) + "<small>" + e(x.detail || "") + '</small></div><span class="w">' + hhmm(x.at) + "</span></div>"; }).join("") : '<div class="cr-row"><span class="d gray"></span><div class="x">ยังไม่มีงานเสร็จวันนี้</div></div>') + "</div>";
+    h += '<div class="cr-sec"><h3>กำลังทำ / รอท่านพี่</h3>' + wait.map(function (x) { return '<div class="cr-row"><span class="d ' + x.level + '"></span><div class="x">' + e(x.title) + "<small>" + e(x.detail || "") + "</small></div></div>"; }).join("") +
+      (doing.length ? doing.map(function (x) { return '<div class="cr-row"><span class="d yellow"></span><div class="x">' + e(x.label) + "<small>" + x.turns + " รอบคุย · " + x.minutes + " นาที · " + mil(x.tokens) + '</small></div></div>'; }).join("") : (wait.length ? "" : '<div class="cr-row"><span class="d gray"></span><div class="x">ตอนนี้ไม่มีเซสชันที่กำลังทำงาน</div></div>')) + "</div></div>";
+    if (d.playbook) h += '<div class="cr-sec"><h3>สมุดวิธีประหยัด <small>(ตัวเลขทั้งหมดเป็นค่าประมาณ)</small></h3><table class="cr-book">' + d.playbook.map(book).join("") + '</table></div><div class="cr-note">ค่าฐาน = เฉลี่ยเซสชันที่เริ่ม 1–14 ธ.ค. · ประหยัดสะสมนับเป็นโทเค็นเทียบกับถ้าไม่เปลี่ยนวิธี</div>';
+    h += '<div class="cr-foot"><a href="' + REPORT + '" target="_blank" rel="noopener">รายงานเช้า</a></div></div>';
+    el.innerHTML = h;
+  };
+  CR.load = async function (el) {
+    var r = await Promise.all([sb.q("ops_live", "id=eq.1"), sb.q("ops_feed", "order=at.desc&limit=50")]);
+    CR.render(el, r[0][0] || null, r[1]);
+  };
+})();

@@ -1,9 +1,9 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>แอดมิน · In Your Head</title><meta name="robots" content="noindex">
-<link rel="stylesheet" href="css/app.css"></head><body>
+<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/command-room.css"></head><body>
 <header class="top"><h1>หลังบ้านท่านพี่</h1><p>สรุปก่อน แตะดูลึก</p></header>
 <main id="app"><div class="card">กำลังโหลด…</div></main>
-<script src="js/config.js"></script><script src="js/sb.js"></script>
+<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/command-room.js"></script>
 <script>
 var $ = function (i) { return document.getElementById(i); }, E = sb.esc, B = sb.baht, app = $("app");
 var ME, D = {}, TAB = location.hash.slice(1) || "ov", OPEN = null;
@@ -28,11 +28,11 @@ function who(id) { var p = D.pm[id]; return p ? E(p.nick || p.email || id.slice(
 
 function draw() {
   var pend = D.pay.filter(function (p) { return p.status === "pending"; }).length, pq = D.q.filter(function (q) { return q.status === "pending"; }).length;
-  var tabs = [["ov", "ภาพรวม"], ["sl", "สลิป" + (pend ? " (" + pend + ")" : "")], ["mb", "สมาชิก"], ["pr", "ราคา/ค่าตั้ง"], ["qq", "คิวคำถามดวง" + (pq ? " (" + pq + ")" : "")], ["cl", "คลาส"], ["rp", "คอร์สย้อนหลัง"], ["qa", "แชมป์ไตรมาส"], ["cs", "คอนซัลต์"], ["ts", "ทดสอบ"]];
+  var tabs = [["cr", "ห้องบัญชาการ"], ["ov", "ภาพรวม"], ["sl", "สลิป" + (pend ? " (" + pend + ")" : "")], ["mb", "สมาชิก"], ["pr", "ราคา/ค่าตั้ง"], ["qq", "คิวคำถามดวง" + (pq ? " (" + pq + ")" : "")], ["cl", "คลาส"], ["rp", "คอร์สย้อนหลัง"], ["qa", "แชมป์ไตรมาส"], ["cs", "คอนซัลต์"], ["ts", "ทดสอบ"]];
   app.innerHTML = '<div class="tabs">' + tabs.map(function (t) { return '<button class="' + (TAB === t[0] ? "on" : "") + '" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '</div><div id="pane"></div><div id="gm"></div><div id="pwbox" style="margin-top:12px"></div>';
   sb.pwBox(document.getElementById("pwbox"));
   document.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { TAB = b.dataset.tab; OPEN = null; draw(); }; });
-  Promise.resolve(({ ov: ov, sl: slips, mb: members, pr: prices, qq: queue, cl: klass, rp: replay, qa: qaward, cs: consultLink, ts: testTab })[TAB]()).catch(function (e) { say("gm", "err", e.message); });
+  Promise.resolve(({ cr: function () { return CR.load($("pane")); }, ov: ov, sl: slips, mb: members, pr: prices, qq: queue, cl: klass, rp: replay, qa: qaward, cs: consultLink, ts: testTab })[TAB]()).catch(function (e) { say("gm", "err", e.message); });
 }
 
 /* ---- ภาพรวม ---- */
