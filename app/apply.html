@@ -20,7 +20,9 @@ function $(i) { return document.getElementById(i); }
 var SRC = (new URLSearchParams(location.search).get("src") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 20);
 function say(c, t, id) { var e = $(id || "fm"); if (e) e.innerHTML = t ? '<div class="msg ' + c + '">' + E(t) + "</div>" : ""; }
 function canBuy() { return S.sales_open === true || S.test_mode === true; }
-function amount() { var a = Number(S.apply_amount); return a > 0 ? a : 0; }
+function priceSolo() { return Number(S.price_solo) || 0; }
+function pricePair() { return Number(S.price_pair) || 0; }
+function unit(q) { return q === 1 ? priceSolo() : pricePair(); }
 function form() {
   var opts = PROV.map(function (p) { return "<option>" + E(p) + "</option>"; }).join("");
   app.innerHTML = '<div class="card"><h2>🔮 ข้อมูลของคุณ</h2><p class="mute" style="margin:0 0 6px">กรอกแล้วได้ใบดวงย่อฟรีทันที (ธาตุประจำตัว จุดแข็ง จุดระวัง สีมงคล) · ยังไม่ต้องจ่ายเงิน</p>' +
@@ -90,15 +92,24 @@ async function show(r, t) {
 function cta(t, st) {
   var c = $("cta"); if (!c) return;
   if (st === "slip" || st === "paid") { c.innerHTML = '<div class="msg ok">' + (st === "paid" ? "ชำระเงินเรียบร้อยแล้ว ขอบคุณครับ" : "ส่งสลิปแล้ว รอท่านพี่ตรวจ (ปกติไม่เกินวันเดียว) ทีมจะติดต่อกลับทางช่องทางที่คุณให้ไว้") + "</div>"; return; }
+  var ok = canBuy() && priceSolo() > 0 && pricePair() > 0;
+  var opt = function (q) { return '<option value="' + q + '">' + (q === 1 ? "มาคนเดียว · " + sb.baht(priceSolo()) + " บาท" : (q === 2 ? "มาคู่" : "มา " + q + " คน") + " · " + sb.baht(pricePair()) + " บาท/คน") + "</option>"; };
   c.innerHTML = '<h2>🎓 อยากรู้ครบทุกส่วน?</h2><p class="mute" style="margin:0 0 10px">สมัครคอร์ส เก่งและเฮงได้ เพื่อปลดล็อกผัง 4 เสาเต็ม วัยจร และอีก 8 ส่วนของใบดวงคุณ</p>' +
-    '<button class="full" id="ap"' + (canBuy() ? "" : " disabled") + ">" + (canBuy() ? "สมัครคอร์สเลย" : "ยังไม่เปิดรับสมัคร") + '</button>' +
-    (canBuy() ? "" : '<div class="msg info">ตอนนี้ยังไม่เปิดรับสมัคร · ข้อมูลของคุณถูกเก็บไว้ ทีมจะแจ้งเมื่อเปิด</div>') + '<div id="cm"></div>';
-  if (canBuy()) $("ap").onclick = async function () { this.disabled = true; try { await sb.rpc("apply_interest", { p_token: t }); } catch (_) {} payBox(t); };
+    (ok ? '<label>มากี่คน</label><select id="qt">' + [1, 2, 3, 4, 5].map(opt).join("") + '</select><div id="tot" class="pay-amt"></div>' : "") +
+    '<button class="full" id="ap"' + (ok ? "" : " disabled") + ' style="margin-top:8px">' + (ok ? "สมัครคอร์สเลย" : "ยังไม่เปิดรับสมัคร") + '</button>' +
+    (ok ? "" : '<div class="msg info">ตอนนี้ยังไม่เปิดรับสมัคร · ข้อมูลของคุณถูกเก็บไว้ ทีมจะแจ้งเมื่อเปิด</div>') + '<div id="cm"></div>';
+  if (!ok) return;
+  var tot = function () { var q = Number($("qt").value); $("tot").textContent = "รวม " + sb.baht(q * unit(q)) + " บาท"; };
+  $("qt").onchange = tot; tot();
+  $("ap").onclick = async function () {
+    this.disabled = true; var q = Number($("qt").value);
+    try { var amt = await sb.rpc("apply_interest", { p_token: t, p_qty: q }); payBox(t, Number(amt), q); }
+    catch (e) { say("err", e.message, "cm"); this.disabled = false; }
+  };
 }
-function payBox(t) {
-  var b = $("paybox"), amt = amount();
-  if (!amt) { b.innerHTML = '<div class="card"><div class="msg info">ทีมจะแจ้งยอดและวิธีจ่ายทางช่องทางที่คุณให้ไว้</div></div>'; return; }
-  b.innerHTML = '<div class="card"><h2>จ่ายเงิน · สมัครคอร์ส</h2><p style="margin:0;text-align:center">ยอดโอน</p><div class="pay-amt">' + sb.baht(amt) + ' บาท</div><div id="qrb"></div>' +
+function payBox(t, amt, q) {
+  var b = $("paybox");
+  b.innerHTML = '<div class="card"><h2>จ่ายเงิน · สมัครคอร์ส</h2><p style="margin:0;text-align:center">' + (q === 1 ? "มาคนเดียว" : q + " คน × " + sb.baht(unit(q)) + " บาท") + '<br>ยอดโอน</p><div class="pay-amt">' + sb.baht(amt) + ' บาท</div><div id="qrb"></div>' +
     '<label>แนบสลิปโอน</label><input type="file" id="slip" accept="image/*"><button class="full" id="sp" style="margin-top:8px" disabled>ส่งสลิป</button><div id="pmsg"></div></div>';
   pp.render($("qrb"), S.promptpay_id, amt);
   $("slip").onchange = function () { $("sp").disabled = !$("slip").files.length; };
@@ -107,7 +118,7 @@ function payBox(t) {
     try {
       var path = "apply/" + t + "/" + Date.now() + ".jpg";
       await sb.upload(path, $("slip").files[0]);
-      await sb.rpc("apply_pay", { p_token: t, p_path: path, p_amount: amt });
+      await sb.rpc("apply_pay", { p_token: t, p_path: path });
       b.innerHTML = '<div class="card"><div class="msg ok">ส่งสลิปแล้ว รอท่านพี่ตรวจ (ปกติไม่เกินวันเดียว) ทีมจะติดต่อกลับทางช่องทางที่คุณให้ไว้</div></div>';
     } catch (e) { say("err", "ส่งไม่สำเร็จ: " + e.message, "pmsg"); this.disabled = false; }
   };
