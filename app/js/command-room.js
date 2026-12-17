@@ -41,11 +41,25 @@
     h += '<div class="cr-parn">ส่งผังเข้ากลุ่มล่าสุด ' + (f.sent ? e(f.sent.slice(0, 16).replace("T", " ")) : "-") + " · จันทร์ 12:00 ส่งผังสัปดาห์ · เวลาเตะเปลี่ยนส่งใหม่ทันที</div></div>";
     return h;
   }
+  /* กล่อง "เครดิต GPU" · data.gpu (ตัวเก็บอ่านไฟล์สถานะรายชั่วโมง) · ไม่มีคีย์ RunPod บนหน้านี้ · เตือน = แดง + ขึ้นบนสุด */
+  function gpuBox(g) {
+    if (!g) return "";
+    var al = g.alerts || [], bad = al.length > 0;
+    var cr = g.credit_usd == null ? "ไม่ทราบ" : "$" + Number(g.credit_usd).toFixed(2);
+    var h = '<div class="cr-sec cr-gpu' + (bad ? " bad" : "") + '"><h3>💳 เครดิต GPU</h3>';
+    h += '<div class="cr-gbig"><b>' + cr + '</b><span>เหลือ</span></div>';
+    if (bad) h += al.map(function (x) { return '<div class="cr-row"><span class="d red"></span><div class="x"><b>' + e(x) + "</b></div></div>"; }).join("");
+    h += '<div class="cr-parn">คาดว่าเครดิตหมด ' + (g.runout_date ? e(g.runout_date) : "ยังไม่มีอัตราใช้จริง") +
+      " · Pod " + (g.pod_open ? "เปิดอยู่" : "ไม่มีที่เปิด") + " · เช็กล่าสุด " + (g.checked_at ? e(String(g.checked_at).replace("T", " ")) : "-") +
+      (g.source ? "<br>" + e(g.source) : "") + "</div></div>";
+    return h;
+  }
   CR.render = function (el, live, feed) {
     var d = live && live.data || {}, c = d.cards || {}, t = c.tokens, r = c.revenue, k = c.tasks, age = live ? Date.now() - new Date(live.updated_at).getTime() : null;
     var stale = age == null || age > 40 * 60000, lv = !live ? "gray" : stale ? "yellow" : (d.level || "green");
     var h = '<div class="cr"><div class="cr-bar"><span class="cr-dot ' + (stale ? "yellow" : "green") + '"></span><b>ห้องบัญชาการ</b><span class="t">' +
       (live ? (stale ? "ข้อมูลเก่า · " : "สด · ") + "อัปเดต " + hhmm(live.updated_at) + " (" + ago(age) + ")" : "ยังไม่มีข้อมูล") + "</span></div>";
+    if (d.gpu && d.gpu.alerts && d.gpu.alerts.length) h += gpuBox(d.gpu);
     h += '<div class="cr-sum">' + (live ? e(d.summary || "") : "ตัวเก็บตัวเลขยังไม่เคยเขียนข้อมูล") + (d.errors && d.errors.length ? "<small>อ่านไม่ได้บางส่วน: " + e(d.errors.join(" · ")) + "</small>" : "") + "</div>";
     h += '<div class="cr-grid">';
     h += card("โทเค็นวันนี้", t ? mil(t.today) : null, t ? "เซสชันวันนี้ " + t.sessions_today + " · เฉลี่ย 7 วัน " + mil(t.avg7) : "", t ? t.level : "gray");
@@ -60,6 +74,7 @@
     h += '<div class="cr-cols"><div class="cr-sec"><h3>เพิ่งเสร็จ</h3>' + (done.length ? done.map(function (x) { return '<div class="cr-row"><span class="d green"></span><div class="x">' + e(x.title) + "<small>" + e(x.detail || "") + '</small></div><span class="w">' + hhmm(x.at) + "</span></div>"; }).join("") : '<div class="cr-row"><span class="d gray"></span><div class="x">ยังไม่มีงานเสร็จวันนี้</div></div>') + "</div>";
     h += '<div class="cr-sec"><h3>กำลังทำ / รอท่านพี่</h3>' + wait.map(function (x) { return '<div class="cr-row"><span class="d ' + x.level + '"></span><div class="x">' + e(x.title) + "<small>" + e(x.detail || "") + "</small></div></div>"; }).join("") +
       (doing.length ? doing.map(function (x) { return '<div class="cr-row"><span class="d yellow"></span><div class="x">' + e(x.label) + "<small>" + x.turns + " รอบคุย · " + x.minutes + " นาที · " + mil(x.tokens) + '</small></div></div>'; }).join("") : (wait.length ? "" : '<div class="cr-row"><span class="d gray"></span><div class="x">ตอนนี้ไม่มีเซสชันที่กำลังทำงาน</div></div>')) + "</div></div>";
+    if (!(d.gpu && d.gpu.alerts && d.gpu.alerts.length)) h += gpuBox(d.gpu);
     h += footballBox(d.football);
     h += parityBox(d.parity);
     if (d.playbook) h += '<div class="cr-sec"><h3>สมุดวิธีประหยัด <small>(ตัวเลขทั้งหมดเป็นค่าประมาณ)</small></h3><table class="cr-book">' + d.playbook.map(book).join("") + '</table></div><div class="cr-note">ค่าฐาน = เฉลี่ยเซสชันที่เริ่ม 1–14 ธ.ค. · ประหยัดสะสมนับเป็นโทเค็นเทียบกับถ้าไม่เปลี่ยนวิธี</div>';

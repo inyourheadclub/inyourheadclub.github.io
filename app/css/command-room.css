@@ -44,3 +44,9 @@ main:has(.cr){max-width:1040px}
 .cr-parn{font-size:15px;color:var(--gry);margin-bottom:4px}
 .cr-det{margin:6px 0 2px}.cr-det summary{cursor:pointer;font-weight:600;color:var(--navy);padding:6px 0}
 .cr .mute{font-size:15px}
+
+.cr-gpu .cr-gbig{display:flex;align-items:baseline;gap:8px;margin:2px 0 6px}
+.cr-gpu .cr-gbig b{font-size:30px;font-weight:600;font-family:Kanit,sans-serif}
+.cr-gpu .cr-gbig span{color:#777;font-family:Kanit,sans-serif}
+.cr-gpu.bad{border:2px solid #c62828;background:#fdecea}
+.cr-gpu.bad .cr-gbig b{color:#c62828}
