@@ -29,6 +29,18 @@
     if (ok.length) h += '<details class="cr-det"><summary>ข้อที่เท่ากัน (' + ok.length + ")</summary>" + ok.map(prow).join("") + "</details>";
     return h + "</div>";
   }
+  /* กล่อง "ผังไลฟ์บอลแมนยู" · data.football (ตัวเก็บอ่านจากไฟล์นัดของคลังระบบ) */
+  var WDN = ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."];
+  function footballBox(f) {
+    if (!f || !f.next || !f.next.length) return "";
+    var h = '<div class="cr-sec"><h3>ผังไลฟ์บอลแมนยู</h3>';
+    h += f.next.map(function (x) {
+      var t = new Date(x.at), hm = ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2), d = WDN[t.getDay()] + " " + t.getDate() + "/" + (t.getMonth() + 1);
+      return '<div class="cr-row"><span class="d ' + (x.live ? "green" : "gray") + '"></span><div class="x"><b>' + d + " · " + hm + " แมนยู vs " + e(x.opp) + "</b><small>" + (x.live ? "ไลฟ์ · เปิด 30 นาทีก่อนเตะ" : "ไม่ไลฟ์" + (x.why ? " · " + e(x.why) : "")) + (x.tbc ? " · รอยืนยันเวลา" : "") + " · " + e(x.comp) + "</small></div></div>";
+    }).join("");
+    h += '<div class="cr-parn">ส่งผังเข้ากลุ่มล่าสุด ' + (f.sent ? e(f.sent.slice(0, 16).replace("T", " ")) : "-") + " · จันทร์ 12:00 ส่งผังสัปดาห์ · เวลาเตะเปลี่ยนส่งใหม่ทันที</div></div>";
+    return h;
+  }
   CR.render = function (el, live, feed) {
     var d = live && live.data || {}, c = d.cards || {}, t = c.tokens, r = c.revenue, k = c.tasks, age = live ? Date.now() - new Date(live.updated_at).getTime() : null;
     var stale = age == null || age > 40 * 60000, lv = !live ? "gray" : stale ? "yellow" : (d.level || "green");
@@ -48,6 +60,7 @@
     h += '<div class="cr-cols"><div class="cr-sec"><h3>เพิ่งเสร็จ</h3>' + (done.length ? done.map(function (x) { return '<div class="cr-row"><span class="d green"></span><div class="x">' + e(x.title) + "<small>" + e(x.detail || "") + '</small></div><span class="w">' + hhmm(x.at) + "</span></div>"; }).join("") : '<div class="cr-row"><span class="d gray"></span><div class="x">ยังไม่มีงานเสร็จวันนี้</div></div>') + "</div>";
     h += '<div class="cr-sec"><h3>กำลังทำ / รอท่านพี่</h3>' + wait.map(function (x) { return '<div class="cr-row"><span class="d ' + x.level + '"></span><div class="x">' + e(x.title) + "<small>" + e(x.detail || "") + "</small></div></div>"; }).join("") +
       (doing.length ? doing.map(function (x) { return '<div class="cr-row"><span class="d yellow"></span><div class="x">' + e(x.label) + "<small>" + x.turns + " รอบคุย · " + x.minutes + " นาที · " + mil(x.tokens) + '</small></div></div>'; }).join("") : (wait.length ? "" : '<div class="cr-row"><span class="d gray"></span><div class="x">ตอนนี้ไม่มีเซสชันที่กำลังทำงาน</div></div>')) + "</div></div>";
+    h += footballBox(d.football);
     h += parityBox(d.parity);
     if (d.playbook) h += '<div class="cr-sec"><h3>สมุดวิธีประหยัด <small>(ตัวเลขทั้งหมดเป็นค่าประมาณ)</small></h3><table class="cr-book">' + d.playbook.map(book).join("") + '</table></div><div class="cr-note">ค่าฐาน = เฉลี่ยเซสชันที่เริ่ม 1–14 ธ.ค. · ประหยัดสะสมนับเป็นโทเค็นเทียบกับถ้าไม่เปลี่ยนวิธี</div>';
     h += '<div class="cr-foot"><a href="' + REPORT + '" target="_blank" rel="noopener">รายงานเช้า</a></div></div>';
