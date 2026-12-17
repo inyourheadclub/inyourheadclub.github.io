@@ -15,7 +15,7 @@ main{max-width:640px}
 </style></head><body>
 <header class="top"><h1>คอนซัลต์ธุรกิจคู่ดวง</h1><p>เฉพาะแอดมิน · ข้อมูลลบเองใน 90 วัน</p></header>
 <main id="app"><div class="card">กำลังโหลด…</div></main>
-<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/consult-steps.js"></script>
+<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/consult-steps.js"></script><script src="js/birthplace.js"></script>
 <script>
 var $ = function (i) { return document.getElementById(i); }, E = sb.esc, app = $("app"), ST = window.CONSULT_STEPS;
 var SEL = null, LIST = [], P = null, TAB = "biz", MODE = null, SLOTS = [];
@@ -65,13 +65,13 @@ function startPoll() {
   }, 4000);
 }
 
-var GSEL = '<label>เพศ (ใช้ในสูตรดวงจีน)</label><select id="ag"><option value="m">ชาย</option><option value="f">หญิง</option></select>';
+var GSEL = '<label>เพศ (ใช้ในสูตรดวงจีน)</label><select id="ag"><option value="">เลือก</option><option value="m">ชาย</option><option value="f">หญิง</option></select>' + BP.html("bp");
 async function addBox() {
   var b = $("addbox");
   if (MODE === "self") {
     b.innerHTML = '<label>ชื่อ/ชื่อเล่น</label><input id="an" autocomplete="off"><div id="sg"></div><label>วันเกิด</label><input id="ad" type="date"><label>เวลาเกิด (ไม่รู้ก็เว้นว่าง)</label><input id="at" type="time">' + GSEL +
       '<label class="chk"><input type="checkbox" id="ac"><span>เจ้าตัวยินยอมต่อหน้าให้ใช้วันเกิดทำคอนซัลต์ (ข้อมูลลบเองใน 90 วัน)</span></label><button class="full" id="asv">บันทึก</button>';
-    SEL = null;
+    SEL = null; BP.bind("bp");
     $("an").oninput = function () { SEL = null; var q = this.value.trim().toLowerCase(), m = q ? LIST.filter(function (x) { return x.birth_date && (x.name || "").toLowerCase().indexOf(q) >= 0; }).slice(0, 5) : [];
       $("sg").innerHTML = m.length ? '<div class="msg info" style="margin:6px 0">มีคนนี้ในระบบแล้ว แตะเพื่อใช้คนเดิม (ไม่ต้องคำนวณใหม่)</div>' + m.map(function (x) { return '<button class="ghost full" style="margin:3px 0;text-align:left" data-pk="' + x.id + '">' + E(x.name) + " · เกิด " + dtf(x.birth_date) + (x.status === "done" ? " · พร้อมแล้ว" : " · กำลังคำนวณ") + "</button>"; }).join("") : "";
       document.querySelectorAll("[data-pk]").forEach(function (b) { b.onclick = function () { SEL = LIST.filter(function (x) { return x.id === b.dataset.pk; })[0]; $("an").value = SEL.name; $("ad").value = String(SEL.birth_date).slice(0, 10); $("at").value = SEL.birth_time ? String(SEL.birth_time).slice(0, 5) : ""; $("ag").value = SEL.gender || "m"; $("ac").checked = true;
@@ -79,11 +79,11 @@ async function addBox() {
     };
     $("asv").onclick = async function () {
       var n = $("an").value.trim(), d = $("ad").value, t = $("at").value;
-      if (!n || !d) return say("กรอกชื่อและวันเกิดก่อน", "err"); if (!$("ac").checked) return say("ต้องติ๊กว่าเจ้าตัวยินยอมก่อน", "err");
+      if (!n || !d) return say("กรอกชื่อและวันเกิดก่อน", "err"); if (!$("ag").value) return say("เลือกเพศก่อน (ใช้คำนวณทิศ/กัวจีน)", "err"); if (!$("ac").checked) return say("ต้องติ๊กว่าเจ้าตัวยินยอมก่อน", "err");
       var g = $("ag").value, same = SEL || LIST.filter(function (x) { return x.birth_date && x.name.trim().toLowerCase() === n.toLowerCase() && String(x.birth_date).slice(0, 10) === d && String(x.birth_time || "").slice(0, 5) === t && (x.gender || "m") === g; })[0];
       if (same && String(same.birth_date).slice(0, 10) === d && String(same.birth_time || "").slice(0, 5) === t && (same.gender || "m") === g) { MODE = null; await openPerson(same.id); say("ใช้ผลเดิมของคนนี้ (ไม่ต้องคำนวณใหม่)", "ok"); return; }
-      if (same) { try { await sb.upd("consult_person", "id=eq." + same.id, { name: n, birth_date: d, birth_time: t || null, know_time: !!t, gender: g, status: "new", data: null }); MODE = null; await loadList(); drawList(); say("แก้วันเวลาเกิดแล้ว · กำลังคำนวณใหม่ (หน้านี้อัปเดตเอง)", "ok"); } catch (e) { say(e.message, "err"); } return; }
-      try { await sb.ins("consult_person", { name: n, birth_date: d, birth_time: t || null, know_time: !!t, gender: $("ag").value, consent_at: new Date().toISOString(), consent_by: "present_verbal" }); MODE = null; await loadList(); drawList(); say("เพิ่มแล้ว · กำลังคำนวณ (หน้านี้อัปเดตเอง ปกติไม่เกิน 2 นาที)", "ok"); } catch (e) { say(e.message, "err"); }
+      if (same) { try { var up0 = { name: n, birth_date: d, birth_time: t || null, know_time: !!t, gender: g, status: "new", data: null }; await BP.send(function () { return sb.upd("consult_person", "id=eq." + same.id, Object.assign({ birth_place: BP.read("bp") }, up0)); }, function () { return sb.upd("consult_person", "id=eq." + same.id, up0); }); MODE = null; await loadList(); drawList(); say("แก้วันเวลาเกิดแล้ว · กำลังคำนวณใหม่ (หน้านี้อัปเดตเอง)", "ok"); } catch (e) { say(e.message, "err"); } return; }
+      try { var in0 = { name: n, birth_date: d, birth_time: t || null, know_time: !!t, gender: $("ag").value, consent_at: new Date().toISOString(), consent_by: "present_verbal" }; await BP.send(function () { return sb.ins("consult_person", Object.assign({ birth_place: BP.read("bp") }, in0)); }, function () { return sb.ins("consult_person", in0); }); MODE = null; await loadList(); drawList(); say("เพิ่มแล้ว · กำลังคำนวณ (หน้านี้อัปเดตเอง ปกติไม่เกิน 2 นาที)", "ok"); } catch (e) { say(e.message, "err"); }
     };
   } else if (MODE === "inv") {
     b.innerHTML = '<label>ชื่อคนที่จะเชิญ</label><input id="an"><button class="full" id="asv" style="margin-top:8px">สร้างลิงก์เชิญ</button><div id="lk"></div>';
@@ -105,7 +105,8 @@ async function addBox() {
       b.innerHTML = '<label>เลือกช่องดวง (เฉพาะที่เจ้าตัวยินยอมแล้ว)</label><select id="asl">' + SLOTS.map(function (s, i) { var o = pm[s.owner_user_id] || {}; return '<option value="' + i + '">' + E(s.name || ("ช่อง " + s.slot_no)) + " · เจ้าของ " + E(o.nick || o.email || "?") + "</option>"; }).join("") + "</select>" + GSEL + '<button class="full" id="asv" style="margin-top:8px">เพิ่มเข้าคอนซัลต์</button>';
       $("asv").onclick = async function () {
         var s = SLOTS[+$("asl").value]; if (!s) return;
-        try { await sb.ins("consult_person", { name: s.name || "ช่องดวง", birth_date: s.birth_date, birth_time: s.birth_time, know_time: !!s.birth_time, gender: $("ag").value, consent_at: new Date().toISOString(), consent_by: "member_slot", slot_ref: s.id, is_test: !!s.is_test }); MODE = null; await loadList(); drawList(); say("เพิ่มแล้ว · กำลังคำนวณ (หน้านี้อัปเดตเอง ปกติไม่เกิน 2 นาที)", "ok"); } catch (e) { say(e.message, "err"); }
+        if (!$("ag").value) return say("เลือกเพศก่อน (ใช้คำนวณทิศ/กัวจีน)", "err");
+        try { var sl0 = { name: s.name || "ช่องดวง", birth_date: s.birth_date, birth_time: s.birth_time, know_time: !!s.birth_time, gender: $("ag").value, consent_at: new Date().toISOString(), consent_by: "member_slot", slot_ref: s.id, is_test: !!s.is_test }; await BP.send(function () { return sb.ins("consult_person", Object.assign({ birth_place: BP.read("bp") }, sl0)); }, function () { return sb.ins("consult_person", sl0); }); MODE = null; await loadList(); drawList(); say("เพิ่มแล้ว · กำลังคำนวณ (หน้านี้อัปเดตเอง ปกติไม่เกิน 2 นาที)", "ok"); } catch (e) { say(e.message, "err"); }
       };
     } catch (e) { b.innerHTML = '<div class="msg err">' + E(e.message) + "</div>"; }
   } else b.innerHTML = "";
