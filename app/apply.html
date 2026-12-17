@@ -19,7 +19,8 @@ var PROV = ["กรุงเทพมหานคร", "กระบี่", "�
 function $(i) { return document.getElementById(i); }
 var SRC = (new URLSearchParams(location.search).get("src") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 20);
 function say(c, t, id) { var e = $(id || "fm"); if (e) e.innerHTML = t ? '<div class="msg ' + c + '">' + E(t) + "</div>" : ""; }
-function canBuy() { return S.sales_open === true || S.test_mode === true; }
+/* เปิดให้กดสมัครเมื่อ sales_open เท่านั้น · โหมดทดสอบ (test_mode) ต้องใส่ ?test=1 ในลิงก์ด้วย กันคนทั่วไปเปิดโดยไม่ตั้งใจ */
+function canBuy() { return S.sales_open === true || (S.test_mode === true && new URLSearchParams(location.search).get("test") === "1"); }
 function priceSolo() { return Number(S.price_solo) || 0; }
 function pricePair() { return Number(S.price_pair) || 0; }
 function unit(q) { return q === 1 ? priceSolo() : pricePair(); }
