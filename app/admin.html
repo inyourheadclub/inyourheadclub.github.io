@@ -28,13 +28,13 @@ function who(id) { var p = D.pm[id]; return p ? E(p.nick || p.email || id.slice(
 
 function draw() {
   var pend = D.pay.filter(function (p) { return p.status === "pending"; }).length, pq = D.q.filter(function (q) { return q.status === "pending"; }).length, ps = (D.seatp || []).length;
-  var tabs = [["cr", "ห้องบัญชาการ"], ["ov", "ภาพรวม"], ["sl", "สลิป" + (pend ? " (" + pend + ")" : "")], ["mb", "สมาชิก"], ["pr", "ราคา/ค่าตั้ง"], ["qq", "คิวคำถามดวง" + (pq ? " (" + pq + ")" : "")], ["cl", "คลาส" + (ps ? " (" + ps + ")" : "")], ["rp", "คอร์สย้อนหลัง"], ["qa", "แชมป์ไตรมาส"]];
+  var tabs = [["cr", "ห้องบัญชาการ"], ["dw", "ดวง"], ["ov", "ภาพรวม"], ["sl", "สลิป" + (pend ? " (" + pend + ")" : "")], ["mb", "สมาชิก"], ["pr", "ราคา/ค่าตั้ง"], ["qq", "คิวคำถามดวง" + (pq ? " (" + pq + ")" : "")], ["cl", "คลาส" + (ps ? " (" + ps + ")" : "")], ["rp", "คอร์สย้อนหลัง"], ["qa", "แชมป์ไตรมาส"]];
   app.innerHTML = '<div class="tabs">' + tabs.map(function (t) { return '<button class="' + (TAB === t[0] ? "on" : "") + '" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '</div><div id="crx"></div><div id="pane"></div><div id="gm"></div><div id="pwbox" style="margin-top:12px"></div><div style="margin-top:16px"><button class="ghost sm" id="tsb">โหมดทดสอบ (ระวัง · เกี่ยวกับสวิตช์ระบบ)</button></div>';
   sb.pwBox(document.getElementById("pwbox"));
   if (TAB === "cr") $("crx").innerHTML = '<div class="card"><b>คอนซัลต์ธุรกิจคู่ดวง</b><br><small>เพิ่มคน เปิดขั้นดวง/ธุรกิจ ดูจุดชนะ</small><a class="btn full" style="margin-top:6px" href="consult.html">เปิดหน้าคอนซัลต์</a></div>';
   $("tsb").onclick = function () { TAB = "ts"; OPEN = null; draw(); };
   document.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { TAB = b.dataset.tab; OPEN = null; draw(); }; });
-  Promise.resolve(({ cr: function () { return CR.load($("pane")); }, ov: ov, sl: slips, mb: members, pr: prices, qq: queue, cl: klass, rp: replay, qa: qaward, cs: consultLink, ts: testTab })[TAB]()).catch(function (e) { say("gm", "err", e.message); });
+  Promise.resolve(({ cr: function () { return CR.load($("pane")); }, dw: duangTab, ov: ov, sl: slips, mb: members, pr: prices, qq: queue, cl: klass, rp: replay, qa: qaward, cs: consultLink, ts: testTab })[TAB]()).catch(function (e) { say("gm", "err", e.message); });
 }
 
 /* ---- ภาพรวม ---- */
@@ -169,6 +169,8 @@ async function replay() {
 }
 
 /* ---- คอนซัลต์ (K1) ---- */
+function duangTab() { $("pane").innerHTML = '<div class="card"><h2>ดวง · หน้าผลดวงของลูกค้า</h2><p>เลือกคนในหน้าคอนซัลต์ → แตะ "เปิดหน้าผลดวงใหม่" จะเห็นใบดวงเลเวล 1–10 · ทิศทาง · ฤกษ์ยาม · ดวงจีน/ไทย · เปิดไพ่ 3 ใบ</p><a class="btn full" href="consult.html">เลือกคน → เปิดหน้าผลดวง</a></div><div class="card"><h2>ลิงก์ให้ลูกค้ากรอกวันเกิด</h2><p>ส่งให้คนดูไลฟ์ กรอกวันเกิดล่วงหน้าเพื่อรับใบดวงฟรี</p><a class="btn ghost full" href="free.html?src=live">เปิดหน้าดวงฟรี</a></div>'; }
+
 function consultLink() { $("pane").innerHTML = '<div class="card"><h2>คอนซัลต์ธุรกิจคู่ดวง</h2><p>เพิ่มคน เปิดขั้นดวง/ธุรกิจ ดูจุดชนะ · ข้อมูลลบเองใน 90 วัน</p><a class="btn full" href="consult.html">เปิดหน้าคอนซัลต์</a></div>'; }
 
 /* ---- แชมป์สมาชิกประจำไตรมาส (K1 ส่วน C) · ท่านพี่ยืนยันเอง ระบบไม่ประกาศเอง ---- */
