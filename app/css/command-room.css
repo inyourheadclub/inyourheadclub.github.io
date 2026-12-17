@@ -40,3 +40,6 @@ main:has(.cr){max-width:1040px}
 @media(min-width:900px){.cr-grid{grid-template-columns:repeat(4,1fr)}.cr-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:0 0 0}}
 .cr-n .v .u,.cr-book .u{font-family:'IBM Plex Sans Thai',sans-serif;font-size:18px;font-weight:600}
 .cr small{font-size:15px}
+.cr-par{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}.cr-par .cr-pill{margin-top:0}
+.cr-parn{font-size:15px;color:var(--gry);margin-bottom:4px}
+.cr-det{margin:6px 0 2px}.cr-det summary{cursor:pointer;font-weight:600;color:var(--navy);padding:6px 0}

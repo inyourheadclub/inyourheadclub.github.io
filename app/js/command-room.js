@@ -16,6 +16,19 @@
     var f = function (x) { return x == null ? "-" : (p.metric.indexOf("ส่วนแบ่ง") === 0 ? Math.round(x * 100) + "%" : mil(x)); };
     return "<tr><td><b>" + e(p.name) + "</b><br><small>เริ่ม " + e(p.since) + " · " + e(p.metric) + (p.base == null && p.now == null ? "" : "<br>ค่าฐาน " + f(p.base) + " → ตอนนี้ " + f(p.now)) + (p.note ? "<br>" + e(p.note) : "") + '</small></td><td class="n">' + st + "</td></tr>";
   }
+  var ST = { same: ["✅", "green", "เท่ากัน"], diff: ["⚠️", "yellow", "ต่าง"], missing: ["❌", "red", "ยังไม่มี"] };
+  function prow(x) { var a = ST[x.status] || ["•", "gray", ""]; return '<div class="cr-row"><span class="d ' + a[1] + '"></span><div class="x"><b>' + a[0] + " " + e(x.topic) + "</b><small>IYH: " + e(x.iyh) + " · NEX: " + e(x.nex) + (x.note ? " · " + e(x.note) : "") + "</small></div></div>"; }
+  /* กล่อง "2 อาณาจักรเท่ากันไหม" · อ่านจาก data.parity (ประชุมเลขาเขียน reports/sync/parity-latest.json) · สรุปก่อน แตะดูลึก */
+  function parityBox(p) {
+    if (!p) return '<div class="cr-sec"><h3>2 อาณาจักรเท่ากันไหม</h3><div class="cr-row"><span class="d gray"></span><div class="x">ยังไม่มีผลเทียบ<small>รอประชุมเลขาจันทร์รอบแรก</small></div></div></div>';
+    var c = p.counts || {}, rows = p.rows || [], todo = rows.filter(function (x) { return x.status !== "same"; }), ok = rows.filter(function (x) { return x.status === "same"; });
+    var h = '<div class="cr-sec"><h3>2 อาณาจักรเท่ากันไหม</h3><div class="cr-par"><span class="cr-pill green">✅ เท่ากัน ' + num(c.same || 0) + '</span> <span class="cr-pill yellow">⚠️ ต่าง ' + num(c.diff || 0) + '</span> <span class="cr-pill red">❌ ยังไม่มี ' + num(c.missing || 0) + "</span></div>";
+    h += '<div class="cr-parn">เทียบเมื่อ ' + e(p.date || "-") + " · รอบ" + (p.tier === "light" ? "เบา" : "หนัก") + (p.summary ? " · " + e(p.summary) : "") + "</div>";
+    h += todo.length ? todo.map(prow).join("") : '<div class="cr-row"><span class="d green"></span><div class="x">เท่ากันทุกข้อ</div></div>';
+    if (p.send_to_nex && p.send_to_nex.length) h += '<details class="cr-det"><summary>ที่ต้องฝาก B1 (' + p.send_to_nex.length + ")</summary>" + p.send_to_nex.map(function (x) { return '<div class="cr-row"><span class="d yellow"></span><div class="x">' + e(x) + "</div></div>"; }).join("") + "</details>";
+    if (ok.length) h += '<details class="cr-det"><summary>ข้อที่เท่ากัน (' + ok.length + ")</summary>" + ok.map(prow).join("") + "</details>";
+    return h + "</div>";
+  }
   CR.render = function (el, live, feed) {
     var d = live && live.data || {}, c = d.cards || {}, t = c.tokens, r = c.revenue, k = c.tasks, age = live ? Date.now() - new Date(live.updated_at).getTime() : null;
     var stale = age == null || age > 40 * 60000, lv = !live ? "gray" : stale ? "yellow" : (d.level || "green");
@@ -35,6 +48,7 @@
     h += '<div class="cr-cols"><div class="cr-sec"><h3>เพิ่งเสร็จ</h3>' + (done.length ? done.map(function (x) { return '<div class="cr-row"><span class="d green"></span><div class="x">' + e(x.title) + "<small>" + e(x.detail || "") + '</small></div><span class="w">' + hhmm(x.at) + "</span></div>"; }).join("") : '<div class="cr-row"><span class="d gray"></span><div class="x">ยังไม่มีงานเสร็จวันนี้</div></div>') + "</div>";
     h += '<div class="cr-sec"><h3>กำลังทำ / รอท่านพี่</h3>' + wait.map(function (x) { return '<div class="cr-row"><span class="d ' + x.level + '"></span><div class="x">' + e(x.title) + "<small>" + e(x.detail || "") + "</small></div></div>"; }).join("") +
       (doing.length ? doing.map(function (x) { return '<div class="cr-row"><span class="d yellow"></span><div class="x">' + e(x.label) + "<small>" + x.turns + " รอบคุย · " + x.minutes + " นาที · " + mil(x.tokens) + '</small></div></div>'; }).join("") : (wait.length ? "" : '<div class="cr-row"><span class="d gray"></span><div class="x">ตอนนี้ไม่มีเซสชันที่กำลังทำงาน</div></div>')) + "</div></div>";
+    h += parityBox(d.parity);
     if (d.playbook) h += '<div class="cr-sec"><h3>สมุดวิธีประหยัด <small>(ตัวเลขทั้งหมดเป็นค่าประมาณ)</small></h3><table class="cr-book">' + d.playbook.map(book).join("") + '</table></div><div class="cr-note">ค่าฐาน = เฉลี่ยเซสชันที่เริ่ม 1–14 ธ.ค. · ประหยัดสะสมนับเป็นโทเค็นเทียบกับถ้าไม่เปลี่ยนวิธี</div>';
     h += '<div class="cr-foot"><a href="' + REPORT + '" target="_blank" rel="noopener">รายงานเช้า</a></div></div>';
     el.innerHTML = h;
