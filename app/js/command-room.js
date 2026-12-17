@@ -54,6 +54,16 @@
       (g.source ? "<br>" + e(g.source) : "") + "</div></div>";
     return h;
   }
+  /* กล่อง "งานค้าง" 3 ช่อง · data.backlog (ตัวเก็บอ่าน ops/backlog.json) */
+  function backlogBox(b) {
+    if (!b || !b.cols) return "";
+    var h = '<div class="cr-sec"><h3>งานค้าง' + (b.updated ? ' <small>อัปเดต ' + e(b.updated) + "</small>" : "") + '</h3><div class="cr-bl">';
+    h += b.cols.map(function (c) {
+      return '<div class="cr-blc"><h4><span class="d ' + e(c.color || "gray") + '"></span>' + e(c.title) + " (" + (c.items || []).length + ")</h4>" +
+        (c.items || []).map(function (x) { return '<div class="cr-bli"><b>' + e(x.t) + "</b>" + (x.n ? "<small>" + e(x.n) + "</small>" : "") + "</div>"; }).join("") + "</div>";
+    }).join("");
+    return h + "</div></div>";
+  }
   CR.render = function (el, live, feed) {
     var d = live && live.data || {}, c = d.cards || {}, t = c.tokens, r = c.revenue, k = c.tasks, age = live ? Date.now() - new Date(live.updated_at).getTime() : null;
     var stale = age == null || age > 40 * 60000, lv = !live ? "gray" : stale ? "yellow" : (d.level || "green");
@@ -75,6 +85,7 @@
     h += '<div class="cr-sec"><h3>กำลังทำ / รอท่านพี่</h3>' + wait.map(function (x) { return '<div class="cr-row"><span class="d ' + x.level + '"></span><div class="x">' + e(x.title) + "<small>" + e(x.detail || "") + "</small></div></div>"; }).join("") +
       (doing.length ? doing.map(function (x) { return '<div class="cr-row"><span class="d yellow"></span><div class="x">' + e(x.label) + "<small>" + x.turns + " รอบคุย · " + x.minutes + " นาที · " + mil(x.tokens) + '</small></div></div>'; }).join("") : (wait.length ? "" : '<div class="cr-row"><span class="d gray"></span><div class="x">ตอนนี้ไม่มีเซสชันที่กำลังทำงาน</div></div>')) + "</div></div>";
     if (!(d.gpu && d.gpu.alerts && d.gpu.alerts.length)) h += gpuBox(d.gpu);
+    h += backlogBox(d.backlog);
     h += footballBox(d.football);
     h += parityBox(d.parity);
     if (d.playbook) h += '<div class="cr-sec"><h3>สมุดวิธีประหยัด <small>(ตัวเลขทั้งหมดเป็นค่าประมาณ)</small></h3><table class="cr-book">' + d.playbook.map(book).join("") + '</table></div><div class="cr-note">ค่าฐาน = เฉลี่ยเซสชันที่เริ่ม 1–14 ธ.ค. · ประหยัดสะสมนับเป็นโทเค็นเทียบกับถ้าไม่เปลี่ยนวิธี</div>';

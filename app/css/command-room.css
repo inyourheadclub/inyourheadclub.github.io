@@ -50,3 +50,12 @@ main:has(.cr){max-width:1040px}
 .cr-gpu .cr-gbig span{color:#777;font-family:Kanit,sans-serif}
 .cr-gpu.bad{border:2px solid #c62828;background:#fdecea}
 .cr-gpu.bad .cr-gbig b{color:#c62828}
+
+.cr-bl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.cr-bl{grid-template-columns:1fr}}
+.cr-blc h4{margin:0 0 6px;font:600 16px Kanit,sans-serif;display:flex;align-items:center;gap:8px}
+.cr-bli{padding:8px 0;border-top:1px solid #e6e1d6;font-family:Kanit,sans-serif}
+.cr-bli b{display:block;font-weight:500}
+.cr-bli small{display:block;color:#777;font-size:15px;line-height:1.5}
+.cr-blc h4 .d{width:10px;height:10px;border-radius:50%;flex:none;background:var(--gry)}
+.cr-blc h4 .d.red{background:var(--red)}.cr-blc h4 .d.yellow{background:var(--yel)}.cr-blc h4 .d.green{background:var(--grn)}
