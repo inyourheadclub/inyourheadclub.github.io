@@ -43,3 +43,4 @@ main:has(.cr){max-width:1040px}
 .cr-par{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}.cr-par .cr-pill{margin-top:0}
 .cr-parn{font-size:15px;color:var(--gry);margin-bottom:4px}
 .cr-det{margin:6px 0 2px}.cr-det summary{cursor:pointer;font-weight:600;color:var(--navy);padding:6px 0}
+.cr .mute{font-size:15px}
