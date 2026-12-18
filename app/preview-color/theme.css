@@ -1,0 +1,60 @@
+/* ชุดสีตามดวง · พรีวิว 19 ธ.ค. 69 · สร้างจาก color_preview.py (อย่าแก้มือ) */
+:root{--t-bg:#F6F7F9;--t-surface:#FFFFFF;--t-line:#E2E6ED;--t-primary:#961C24;--t-secondary:#14213D;--t-gold:#C2A354;--t-goldink:#765A12;--t-goldbg:#FBF7EA;--t-ink1:#14213D;--t-ink2:#3D4A66;--t-ink3:#58647A;--t-good:#1D6B37;--t-goodbg:#E6F3EA;--t-warn:#7E4E00;--t-warnbg:#FCF0D6;--t-bad:#A1180F;--t-badbg:#FCE7E4;--t-offbg:#E4E7ED;--t-offink:#48536A;--t-soft:#EEF1F6}
+:root{--red:var(--t-primary);--cream:var(--t-surface);--bg:var(--t-bg);--line:var(--t-line);--ink:var(--t-ink1);--mute:var(--t-ink3);--ok:var(--t-good);--warn:var(--t-warn);--bad:var(--t-bad);--gray:var(--t-ink3)}
+html body{background:var(--t-bg);color:var(--t-ink1);font-family:Kanit,sans-serif}
+body *{font-family:Kanit,sans-serif}
+body .pil b,body .lk b,body .pc4 b,body .h12 b{font-family:'Noto Serif SC',serif}
+header.top{background:var(--t-primary);border-bottom:3px solid var(--t-gold)}
+.card{background:var(--t-surface);border-color:var(--t-line)}
+.card h2,.card h3{color:var(--t-secondary)}
+.card a.lk{background:var(--t-surface);border-color:var(--t-line)}
+input,select,textarea{border-color:#B9C0CD;background:var(--t-surface);color:var(--t-ink1)}
+::placeholder{color:var(--t-ink3);opacity:1}
+button,.btn{background:var(--t-primary);color:#fff}
+button.ghost,.btn.ghost{background:var(--t-surface);color:var(--t-secondary);border:1.5px solid var(--t-secondary)}
+button.ok{background:var(--t-good)} button.no{background:var(--t-bad)}
+button:disabled,button[disabled]{background:var(--t-offbg)!important;color:var(--t-offink)!important;border-color:var(--t-offbg)!important}
+.tabs button{background:var(--t-surface);color:var(--t-secondary);border:1px solid var(--t-line)}
+.tabs button.on{background:var(--t-secondary);color:#fff;border-color:var(--t-secondary)}
+.pill{background:var(--t-soft);color:var(--t-ink2)}.pill.ok{background:var(--t-goodbg);color:var(--t-good)}.pill.warn{background:var(--t-warnbg);color:var(--t-warn)}.pill.bad{background:var(--t-badbg);color:var(--t-bad)}
+.msg.ok{background:var(--t-goodbg);color:var(--t-good)}.msg.err{background:var(--t-badbg);color:var(--t-bad)}.msg.info,.disc{background:var(--t-goldbg);color:var(--t-ink1);border-color:var(--t-gold)}
+.tag{background:var(--t-goldbg);color:var(--t-goldink)}.tag.t{background:var(--t-soft);color:var(--t-secondary)}
+.tier{background:var(--t-surface)}.tier.sel{border-color:var(--t-secondary);box-shadow:0 0 0 2px #14213D22}.tier .price{color:var(--t-secondary)}
+.step,.rd{background:var(--t-surface);border-color:var(--t-line)}
+.lights button{color:var(--t-ink1)}.lights button.g.on{background:var(--t-good);border-color:var(--t-good);color:#fff}.lights button.y.on{background:var(--t-warn);border-color:var(--t-warn);color:#fff}.lights button.r.on{background:var(--t-bad);border-color:var(--t-bad);color:#fff}
+.kpi b{color:var(--t-secondary)}
+/* ห้องบัญชาการ */
+.cr{--ivory:var(--t-surface);--navy:var(--t-secondary);--gold:var(--t-gold);--red:var(--t-bad);--yel:var(--t-warn);--grn:var(--t-good);--gry:var(--t-ink3);--ink:var(--t-ink1);border-color:var(--t-line)}
+.cr-n,.cr-sec h3,.cr-row,.cr-book td{border-color:var(--t-line)}.cr-n{border-top-color:var(--t-gold)}.cr-n.red{border-top-color:var(--t-bad)}.cr-n.yellow{border-top-color:var(--t-warn)}.cr-n.green{border-top-color:var(--t-good)}
+.cr-pill.red{background:var(--t-badbg);color:var(--t-bad)}.cr-pill.yellow{background:var(--t-warnbg);color:var(--t-warn)}.cr-pill.green{background:var(--t-goodbg);color:var(--t-good)}.cr-pill.gray{background:var(--t-soft);color:var(--t-ink2)}
+.cr-bar{color:#fff}.cr-foot a{color:#fff}
+.cr .cr-gbig span,.cr .cr-bli small,.cr .cr-blc small{color:var(--t-ink3)}
+/* หน้าผลดวง */
+.v3{--r:var(--t-primary);--ink:var(--t-ink1);--mute:var(--t-ink3);--bd:var(--t-line);--bg:var(--t-bg)}
+.hd{background:var(--t-primary);border-bottom:3px solid var(--t-gold)}
+.v3 .adm{background:var(--t-goldbg);color:var(--t-goldink)}
+.v3 .nv button.on i{background:var(--t-secondary);border-color:var(--t-secondary);box-shadow:0 6px 18px #14213D33}.v3 .nv button.on span{color:var(--t-secondary)}
+.v3 .cp.on{background:var(--t-secondary);border-color:var(--t-secondary);color:#fff}.v3 button.cp{background-color:var(--t-surface);color:var(--t-ink1)}.v3 button.cp.on{background:var(--t-secondary);color:#fff}
+.v3 .ktg{background:var(--t-soft);color:var(--t-secondary)}
+.v3 .cs .mt{background:var(--t-goldbg);color:var(--t-goldink)}
+.v3 .warn{color:var(--t-warn)}.v3 .bad{color:var(--t-bad)}
+.v3 .sc4 .tr i.f{background:var(--t-secondary)}
+.v3 .kstg h3{color:var(--t-secondary)}.v3 .ktl{border-left-color:var(--t-line)}.v3 .ev::before{border-color:var(--t-gold)}.v3 .ev .yr{color:var(--t-secondary)}
+.v3 .hero{background:var(--t-surface);border:1px solid var(--t-line);border-top:3px solid var(--t-gold)}.v3 .hero>b{color:var(--t-goldink)}
+.v3 .kdr{background:var(--t-goldbg);border-color:var(--t-gold)}.v3 .kdr .drt{background:var(--t-goldink);color:#fff}.v3 .kdr .drs{color:var(--t-goldink)}
+.v3 .gold{background:var(--t-goldbg);border-color:var(--t-gold);color:var(--t-goldink)}
+.v3 .why{background:var(--t-soft);color:var(--t-ink2)}
+.v3 .btns .red{background:var(--t-primary);border-color:var(--t-primary);color:#fff}.v3 .btns .out{background:var(--t-surface);color:var(--t-secondary);border-color:var(--t-secondary)}
+.v3 .bx .big,.v3 .mt3 .gd,.v3 .mt3.cur b{color:var(--t-secondary)}
+.v3 .cn .ti small{color:var(--t-goldink)}.v3 .cn .ar{color:var(--t-secondary)}.v3 .cn .td{background:var(--t-soft);color:var(--t-secondary)}
+.v3 .cal3 .tdy b{color:var(--t-primary)}.v3 .cal3 .sel b{background:var(--t-secondary);color:#fff}
+.v3 .ft,.v3 th{color:var(--t-ink3)}
+.askfab{background:var(--t-secondary)}
+/* จุดที่สีเดิมตกเกณฑ์อ่านง่าย */
+.bk{background:repeating-linear-gradient(45deg,#8F1A22 0 8px,#7A121A 8px 16px)}
+.chip[style*="#A39E97"]{background:var(--t-ink3)!important}.chip[style*="#D9822B"]{background:var(--t-warn)!important}
+.v3 .lb{color:color-mix(in srgb,var(--c) 62%,var(--t-ink1))}.thc .sg{color:var(--t-ink3)}
+[style*="color:#977547"],[style*="color: rgb(151, 117, 71)"]{color:var(--t-goldink)!important}
+@media print{html,html body,.v3{background:#fff!important}.v3 details::details-content{content-visibility:visible!important;display:block!important}.v3 details>summary{display:flex!important}.v3 details{display:block!important}.v3 .kdr{display:none!important}}
+/* เนื้อลึกของเดิม: จัดหน้าแตกตอนทำไฟล์ลูกค้า → ตัดออกจากไฟล์/พิมพ์ (รอท่านพี่เคาะ) */
+.exporting .v3 details.kcd[style*="margin-top"]{display:none!important}@media print{.v3 details.kcd[style*="margin-top"]{display:none!important}}

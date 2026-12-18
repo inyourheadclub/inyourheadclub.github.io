@@ -1,0 +1,199 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คอนซัลต์ · In Your Head</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+main{max-width:640px}
+.disc{background:#FFF6D6;border:1px solid #E9C77B;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 10px}
+.lights{display:flex;gap:8px;margin:8px 0}.lights button{flex:1;background:#fff;color:var(--ink);border:2px solid var(--line);font-weight:400}
+.lights button.g.on{background:#2E7D4F;color:#fff;border-color:#2E7D4F}.lights button.y.on{background:#D9A21B;color:#fff;border-color:#D9A21B}.lights button.r.on{background:#B42318;color:#fff;border-color:#B42318}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:#fff}
+.step h3{margin:0 0 2px}
+.lk{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.chip{display:inline-block;border-radius:99px;padding:2px 10px;font-size:14px;color:#fff;margin:2px 4px 2px 0}
+.rd{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.cp{word-break:break-all;background:#fff;border:1px dashed var(--line);border-radius:8px;padding:8px;font-size:13px}
+</style></head><body>
+<header class="top"><h1>คอนซัลต์ธุรกิจคู่ดวง</h1><p>เฉพาะแอดมิน · ข้อมูลลบเองใน 90 วัน</p></header>
+<main id="app"><div class="card">กำลังโหลด…</div></main>
+<script>window.IYH_CFG={url:"",anon:""}</script><script src="../js/sb.js"></script><script src="mock.js"></script><script src="../js/consult-steps.js"></script><script src="../js/birthplace.js"></script>
+<script>
+var $ = function (i) { return document.getElementById(i); }, E = sb.esc, app = $("app"), ST = window.CONSULT_STEPS;
+var SEL = null, LIST = [], P = null, TAB = "biz", MODE = null, SLOTS = [];
+var DISC = '<div class="disc">เพื่อเป็นแนวทาง ไม่ใช่การรับประกันผล</div>';
+var LV = { "+": ["ดี", "#2E7D4F"], "~": ["กลาง", "#A39E97"], "-": ["ระวัง", "#D9822B"] };
+var TOPIC = { work: "การงาน/ธุรกิจ", money: "การเงิน", love: "ความรัก", health: "สุขภาพ", general: "ภาพรวมชีวิต" };
+function say(t, c) { var e = $("gm"); if (e) e.innerHTML = t ? '<div class="msg ' + (c || "info") + '">' + E(t) + "</div>" : ""; }
+function dtf(s) { return s ? new Date(s).toLocaleDateString("th-TH", { dateStyle: "medium" }) : "-"; }
+
+async function boot() {
+  if (!sb.ready) { app.innerHTML = '<div class="card"><div class="msg info">ยังไม่ได้ตั้งค่าฐานข้อมูล</div></div>'; return; }
+  if (!sb.loggedIn()) { sb.loginForm(app, "เข้าสู่ระบบแอดมิน"); return; }
+  var me = await sb.me();
+  if (!me || !me.is_admin) { app.innerHTML = '<div class="card"><div class="msg err">บัญชีนี้ไม่มีสิทธิ์แอดมิน</div></div>'; return; }
+  await loadList(); drawList();
+}
+async function loadList() { LIST = await sb.q("consult_person", "select=id,name,gender,birth_date,birth_time,status,consent_at,consent_by,invite_token,purge_at,is_test,created_at&order=created_at.desc&limit=200"); }
+
+/* ---------- รายชื่อ + เพิ่มคน ---------- */
+function drawList() {
+  P = null;
+  var h = DISC + '<div id="gm"></div><div class="card"><h2>เพิ่มคน</h2><div class="row"><button class="ghost" data-m="slot">ดึงจากช่องดวงสมาชิก</button><button class="ghost" data-m="self">กรอกเอง</button><button class="ghost" data-m="inv">ส่งลิงก์เชิญ</button></div><div id="addbox"></div></div>';
+  h += '<div class="card"><h2>รายชื่อ (' + LIST.length + ')</h2><div id="lst">' + rowsHtml() + "</div>";
+  app.innerHTML = h + "</div>";
+  document.querySelectorAll("[data-m]").forEach(function (b) { b.onclick = function () { MODE = b.dataset.m; addBox(); }; });
+  bindRows();
+  if (MODE) addBox();
+  startPoll();
+}
+function rowsHtml() {
+  var h = LIST.length ? "" : '<p class="mute">ยังไม่มีใครในรายการ</p>';
+  LIST.forEach(function (p) {
+    var st = !p.consent_at ? ["warn", "รอเจ้าตัวกรอก/ยินยอม"] : p.status === "done" ? ["ok", "พร้อม"] : p.status === "err" ? ["bad", "คำนวณไม่ได้"] : ["warn", "กำลังคำนวณ"];
+    h += '<div class="tier tap" data-id="' + p.id + '" style="cursor:pointer"><b>' + E(p.name) + "</b>" + (p.is_test ? ' <span class="test">🧪</span>' : "") + ' <span class="pill ' + st[0] + '">' + st[1] + "</span><br><small>ลบเองวันที่ " + dtf(p.purge_at) + "</small></div>";
+  });
+  return h;
+}
+function bindRows() { document.querySelectorAll("[data-id]").forEach(function (b) { b.onclick = function () { openPerson(b.dataset.id); }; }); }
+/* รีเฟรชรายชื่อเองทุก 4 วิ ขณะมีคนที่ยังคำนวณอยู่ (ไม่ล้างฟอร์มที่กำลังกรอก) */
+var POLL = null;
+function startPoll() {
+  clearInterval(POLL);
+  POLL = setInterval(async function () {
+    if (P || !$("lst")) { clearInterval(POLL); return; }
+    if (!LIST.some(function (x) { return x.consent_at && x.status === "new"; })) return;
+    try { await loadList(); if ($("lst")) { $("lst").innerHTML = rowsHtml(); bindRows(); } } catch (e) {}
+  }, 4000);
+}
+
+var GSEL = '<label>เพศ (ใช้ในสูตรดวงจีน)</label><select id="ag"><option value="">เลือก</option><option value="m">ชาย</option><option value="f">หญิง</option></select>' + BP.html("bp");
+async function addBox() {
+  var b = $("addbox");
+  if (MODE === "self") {
+    b.innerHTML = '<label>ชื่อ/ชื่อเล่น</label><input id="an" autocomplete="off"><div id="sg"></div><label>วันเกิด</label><input id="ad" type="date"><label>เวลาเกิด (ไม่รู้ก็เว้นว่าง)</label><input id="at" type="time">' + GSEL +
+      '<label class="chk"><input type="checkbox" id="ac"><span>เจ้าตัวยินยอมต่อหน้าให้ใช้วันเกิดทำคอนซัลต์ (ข้อมูลลบเองใน 90 วัน)</span></label><button class="full" id="asv">บันทึก</button>';
+    SEL = null; BP.bind("bp");
+    $("an").oninput = function () { SEL = null; var q = this.value.trim().toLowerCase(), m = q ? LIST.filter(function (x) { return x.birth_date && (x.name || "").toLowerCase().indexOf(q) >= 0; }).slice(0, 5) : [];
+      $("sg").innerHTML = m.length ? '<div class="msg info" style="margin:6px 0">มีคนนี้ในระบบแล้ว แตะเพื่อใช้คนเดิม (ไม่ต้องคำนวณใหม่)</div>' + m.map(function (x) { return '<button class="ghost full" style="margin:3px 0;text-align:left" data-pk="' + x.id + '">' + E(x.name) + " · เกิด " + dtf(x.birth_date) + (x.status === "done" ? " · พร้อมแล้ว" : " · กำลังคำนวณ") + "</button>"; }).join("") : "";
+      document.querySelectorAll("[data-pk]").forEach(function (b) { b.onclick = function () { SEL = LIST.filter(function (x) { return x.id === b.dataset.pk; })[0]; $("an").value = SEL.name; $("ad").value = String(SEL.birth_date).slice(0, 10); $("at").value = SEL.birth_time ? String(SEL.birth_time).slice(0, 5) : ""; $("ag").value = SEL.gender || "m"; $("ac").checked = true;
+        $("sg").innerHTML = '<div class="msg ok" style="margin:6px 0">ใช้คนเดิม: ' + E(SEL.name) + " · ถ้าไม่แก้วันเวลาเกิด กดบันทึกแล้วเปิดผลเดิมทันที · ถ้าแก้ ระบบจะคำนวณใหม่เฉพาะคนนี้</div>"; }; });
+    };
+    $("asv").onclick = async function () {
+      var n = $("an").value.trim(), d = $("ad").value, t = $("at").value;
+      if (!n || !d) return say("กรอกชื่อและวันเกิดก่อน", "err"); if (!$("ag").value) return say("เลือกเพศก่อน (ใช้คำนวณทิศ/กัวจีน)", "err"); if (!$("ac").checked) return say("ต้องติ๊กว่าเจ้าตัวยินยอมก่อน", "err");
+      var g = $("ag").value, same = SEL || LIST.filter(function (x) { return x.birth_date && x.name.trim().toLowerCase() === n.toLowerCase() && String(x.birth_date).slice(0, 10) === d && String(x.birth_time || "").slice(0, 5) === t && (x.gender || "m") === g; })[0];
+      if (same && String(same.birth_date).slice(0, 10) === d && String(same.birth_time || "").slice(0, 5) === t && (same.gender || "m") === g) { MODE = null; await openPerson(same.id); say("ใช้ผลเดิมของคนนี้ (ไม่ต้องคำนวณใหม่)", "ok"); return; }
+      if (same) { try { var up0 = { name: n, birth_date: d, birth_time: t || null, know_time: !!t, gender: g, status: "new", data: null }; await BP.send(function () { return sb.upd("consult_person", "id=eq." + same.id, Object.assign({ birth_place: BP.read("bp") }, up0)); }, function () { return sb.upd("consult_person", "id=eq." + same.id, up0); }); MODE = null; await loadList(); drawList(); say("แก้วันเวลาเกิดแล้ว · กำลังคำนวณใหม่ (หน้านี้อัปเดตเอง)", "ok"); } catch (e) { say(e.message, "err"); } return; }
+      try { var in0 = { name: n, birth_date: d, birth_time: t || null, know_time: !!t, gender: $("ag").value, consent_at: new Date().toISOString(), consent_by: "present_verbal" }; await BP.send(function () { return sb.ins("consult_person", Object.assign({ birth_place: BP.read("bp") }, in0)); }, function () { return sb.ins("consult_person", in0); }); MODE = null; await loadList(); drawList(); say("เพิ่มแล้ว · กำลังคำนวณ (หน้านี้อัปเดตเอง ปกติไม่เกิน 2 นาที)", "ok"); } catch (e) { say(e.message, "err"); }
+    };
+  } else if (MODE === "inv") {
+    b.innerHTML = '<label>ชื่อคนที่จะเชิญ</label><input id="an"><button class="full" id="asv" style="margin-top:8px">สร้างลิงก์เชิญ</button><div id="lk"></div>';
+    $("asv").onclick = async function () {
+      var n = $("an").value.trim(); if (!n) return say("ใส่ชื่อก่อน", "err");
+      try {
+        var r = (await sb.ins("consult_person", { name: n, status: "wait" }))[0], url = sb.SITE + "consult-in.html?t=" + r.invite_token;
+        $("lk").innerHTML = '<p>ส่งลิงก์นี้ให้เจ้าตัว กรอกวันเกิดและกดยินยอมเอง (ใช้ได้ครั้งเดียว)</p><div class="cp">' + E(url) + '</div><button class="ghost full" id="cpb" style="margin-top:8px">คัดลอกลิงก์</button>';
+        $("cpb").onclick = function () { navigator.clipboard.writeText(url).then(function () { say("คัดลอกแล้ว", "ok"); }); };
+        await loadList();
+      } catch (e) { say(e.message, "err"); }
+    };
+  } else if (MODE === "slot") {
+    b.innerHTML = "<p>กำลังโหลดช่องดวง…</p>";
+    try {
+      SLOTS = await sb.q("horoscope_profile", "select=id,name,birth_date,birth_time,owner_user_id,slot_no,consent_at,is_test&birth_date=not.is.null&consent_at=not.is.null&deleted_at=is.null&order=created_at.desc&limit=100");
+      var pr = await sb.q("profile", "select=id,nick,email&limit=500"), pm = {}; pr.forEach(function (x) { pm[x.id] = x; });
+      if (!SLOTS.length) { b.innerHTML = '<p class="mute">ยังไม่มีช่องดวงที่กรอกและยินยอมแล้ว</p>'; return; }
+      b.innerHTML = '<label>เลือกช่องดวง (เฉพาะที่เจ้าตัวยินยอมแล้ว)</label><select id="asl">' + SLOTS.map(function (s, i) { var o = pm[s.owner_user_id] || {}; return '<option value="' + i + '">' + E(s.name || ("ช่อง " + s.slot_no)) + " · เจ้าของ " + E(o.nick || o.email || "?") + "</option>"; }).join("") + "</select>" + GSEL + '<button class="full" id="asv" style="margin-top:8px">เพิ่มเข้าคอนซัลต์</button>';
+      $("asv").onclick = async function () {
+        var s = SLOTS[+$("asl").value]; if (!s) return;
+        if (!$("ag").value) return say("เลือกเพศก่อน (ใช้คำนวณทิศ/กัวจีน)", "err");
+        try { var sl0 = { name: s.name || "ช่องดวง", birth_date: s.birth_date, birth_time: s.birth_time, know_time: !!s.birth_time, gender: $("ag").value, consent_at: new Date().toISOString(), consent_by: "member_slot", slot_ref: s.id, is_test: !!s.is_test }; await BP.send(function () { return sb.ins("consult_person", Object.assign({ birth_place: BP.read("bp") }, sl0)); }, function () { return sb.ins("consult_person", sl0); }); MODE = null; await loadList(); drawList(); say("เพิ่มแล้ว · กำลังคำนวณ (หน้านี้อัปเดตเอง ปกติไม่เกิน 2 นาที)", "ok"); } catch (e) { say(e.message, "err"); }
+      };
+    } catch (e) { b.innerHTML = '<div class="msg err">' + E(e.message) + "</div>"; }
+  } else b.innerHTML = "";
+}
+
+/* ---------- หน้าคน ---------- */
+async function openPerson(id) {
+  P = (await sb.q("consult_person", "id=eq." + id))[0]; if (!P) return;
+  if (!P.steps_open) P.steps_open = {};
+  TAB = P.steps_open.order === "duang" ? "duang" : "biz";
+  drawPerson();
+}
+function so(k) { return Math.max(1, Math.min(ST[k].length, +(P.steps_open && P.steps_open[k]) || 1)); }
+async function saveOpen() { try { await sb.upd("consult_person", "id=eq." + P.id, { steps_open: P.steps_open }); } catch (e) { say(e.message, "err"); } }
+function drawPerson() {
+  var first = P.steps_open.order === "duang" ? "duang" : "biz", tabs = first === "duang" ? [["duang", "ดวง"], ["biz", "ธุรกิจ"], ["win", "จุดชนะ"]] : [["biz", "ธุรกิจ"], ["duang", "ดวง"], ["win", "จุดชนะ"]];
+  var h = '<div id="gm"></div><button class="ghost sm" id="bk">← กลับรายชื่อ</button><div class="card" style="margin-top:10px"><h2>' + E(P.name) + (P.is_test ? ' <span class="test">🧪</span>' : "") + "</h2><small>เกิด " + dtf(P.birth_date) + (P.birth_time ? " เวลา " + E(String(P.birth_time).slice(0, 5)) : " (ไม่ทราบเวลา)") + " · ยินยอม: " + E({ present_verbal: "ต่อหน้า", self_link: "ผ่านลิงก์", member_slot: "ช่องดวงสมาชิก" }[P.consent_by] || "-") + " · ลบเองวันที่ " + dtf(P.purge_at) + "</small>" +
+    '<div class="row" style="margin-top:8px"><a class="btn sm" href="r.html?id=' + P.id + '">เปิดหน้าผลดวงใหม่</a><a class="btn ghost sm" href="p.html?id=' + P.id + '">เปิดหน้าคน (ทดลอง · สำรอง)</a><button class="ghost sm" id="sw">สวิตช์: ' + (first === "biz" ? "ธุรกิจก่อน → เปลี่ยนเป็นดวงก่อน" : "ดวงก่อน → เปลี่ยนเป็นธุรกิจก่อน") + '</button><button class="ghost sm" id="dl" style="color:var(--bad);border-color:var(--bad)">ลบคนนี้ทันที</button></div></div>';
+  h += '<div class="tabs">' + tabs.map(function (t) { return '<button class="' + (TAB === t[0] ? "on" : "") + '" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '</div>' + DISC + '<div id="pane"></div>';
+  app.innerHTML = h;
+  $("bk").onclick = async function () { await loadList(); drawList(); };
+  $("sw").onclick = async function () { P.steps_open.order = first === "biz" ? "duang" : "biz"; await saveOpen(); TAB = P.steps_open.order; drawPerson(); };
+  $("dl").onclick = async function () { if (!confirm("ลบ " + P.name + " ถาวร? กู้คืนไม่ได้")) return; try { await sb.del("consult_person", "id=eq." + P.id); await loadList(); drawList(); } catch (e) { say(e.message, "err"); } };
+  document.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { TAB = b.dataset.tab; drawPerson(); }; });
+  ({ duang: paneDuang, biz: paneBiz, win: paneWin })[TAB]();
+}
+function nav(k) {
+  var n = so(k), tot = ST[k].length;
+  return '<div class="row" style="margin-top:10px">' + (n < tot ? '<button id="nx">เปิดขั้นถัดไป (' + (n + 1) + "/" + tot + ')</button><button class="ghost" id="all">เปิดหมด</button>' : '<p class="mute">เปิดครบ ' + tot + " ขั้นแล้ว</p>") + "</div>";
+}
+function bindNav(k) {
+  var nx = $("nx"), al = $("all");
+  if (nx) nx.onclick = async function () { P.steps_open[k] = so(k) + 1; await saveOpen(); drawPerson(); };
+  if (al) al.onclick = async function () { P.steps_open[k] = ST[k].length; await saveOpen(); drawPerson(); };
+}
+
+/* ---------- แท็บดวง ---------- */
+function paneDuang() {
+  if (P.status !== "done" || !P.data || P.data.err) { $("pane").innerHTML = '<div class="card"><div class="msg info">' + (P.data && P.data.err ? "คำนวณไม่ได้: " + E(P.data.err) : P.consent_at ? "ระบบกำลังคำนวณดวง · หน้านี้อัปเดตเอง (ปกติไม่เกิน 2 นาที)" : "รอเจ้าตัวกรอกวันเกิดและยินยอม") + '</div><button class="ghost" id="rf">รีเฟรช</button></div>'; $("rf").onclick = function () { openPerson(P.id); }; if (P.consent_at && !(P.data && P.data.err)) { var pid = P.id; clearTimeout(window.PT); window.PT = setTimeout(async function () { if (P && P.id === pid && P.status !== "done") { var q = (await sb.q("consult_person", "id=eq." + pid))[0]; if (q && P && P.id === pid && (q.status === "done" || q.status === "err")) { q.steps_open = q.steps_open || {}; P = q; drawPerson(); } else if (P && P.id === pid) paneDuang(); } }, 4000); } return; }
+  var a = P.data.astro || {}, lk = a.luck || {}, bz = a.bazi || {}, wx = lk.wx || {}, n = so("duang"), h = "";
+  var body = [
+    function () { return "<b>" + E(a.daymaster || "-") + "</b>" + (wx.txt ? "<p>" + E(wx.txt) + "</p>" : "") + (bz.fav && bz.fav.length ? "<p><b>ธาตุช่วย:</b> " + E(bz.fav.join(" · ")) + "</p>" : ""); },
+    function () { return ((a.host && a.host.traits) || []).map(function (t) { return '<p><small class="mute">' + E(t.src || "") + "</small><br>" + E(t.txt || "") + (t.plain ? '<br><small class="mute">' + E(t.plain) + "</small>" : "") + "</p>"; }).join("") || "<p class=mute>ไม่มีข้อมูล</p>"; },
+    function () { return '<table style="text-align:center"><tr>' + (bz.cols || []).slice().reverse().map(function (c) { var g = c.gan || {}, z = c.zhi || {}; return "<td><small>" + E(c.name || "") + "</small><br><b>" + E((g.ch || "") + (z.ch || "")) + "</b><br><small>" + E((g.god || "") + " " + (z.god || "")) + "</small></td>"; }).join("") + "</tr></table>"; },
+    function () { return '<div style="display:flex;gap:6px;overflow-x:auto">' + (bz.luck || []).slice(0, 8).map(function (l) { var fav = (l.gan || {}).mark === "fav" || (l.zhi || {}).mark === "fav"; return '<div style="min-width:74px;border:1px solid ' + (fav ? "#2E7D4F" : "var(--line)") + ';border-radius:8px;padding:5px;text-align:center;font-size:13px"><small>อายุ ' + E(l.age || "") + "</small><br><b>" + E(((l.gan || {}).ch || "") + ((l.zhi || {}).ch || "")) + "</b>" + (fav ? "<br>★ ธาตุช่วย" : "") + "</div>"; }).join("") + "</div>"; },
+    function () { var c = lk.colors || {}, hx = lk.hex || {}; return Object.keys(c).map(function (k) { return "<div><small>" + E(k) + "</small> " + (c[k] || []).map(function (x) { return (hx[x] ? '<span class="lk" style="background:' + E(hx[x]) + '"></span>' : "") + E(x); }).join(" · ") + "</div>"; }).join("") || "<p class=mute>ไม่มีข้อมูล</p>"; },
+    function () { var nm = lk.nums || {}; return Object.keys(nm).map(function (k) { return "<div><small>เลข " + E(k) + "</small> <b>" + E((nm[k] || []).slice(0, 4).join(" · ")) + "</b></div>"; }).join("") + (lk.bad && lk.bad.length ? "<p><b>เลขเลี่ยง:</b> " + E(lk.bad.join(" · ")) + "</p>" : ""); },
+    function () { return lk.phone ? "<p>" + E(lk.phone) + "</p>" : "<p class=mute>ไม่มีข้อมูล</p>"; },
+    function () { return readings(P.data.readings || {}); }
+  ];
+  for (var i = 0; i < n; i++) h += '<div class="step"><h3>' + (i + 1) + ". " + E(ST.duang[i][0]) + '</h3><small class="mute">' + E(ST.duang[i][1]) + "</small>" + body[i]() + "</div>";
+  $("pane").innerHTML = h + nav("duang"); bindNav("duang");
+}
+function readings(rd) {
+  return Object.keys(TOPIC).filter(function (k) { return rd[k]; }).map(function (k) {
+    var r = rd[k], lv = r.level ? LV[r.level] : null;
+    return '<div class="rd"><b>' + E(TOPIC[k]) + "</b> " + (r.clarity ? '<span class="chip" style="background:' + (lv ? lv[1] : "#A39E97") + '">' + E(r.clarity) + "</span>" : "") + "<br>" + E(r.head || "") + (r.note ? "<br><small>" + E(r.note) + "</small>" : "") +
+      "<div>" + (r.parts || []).map(function (p) { var l = p.level ? LV[p.level] : null; return l ? '<span class="chip" style="background:' + l[1] + '">' + E(p.name) + " " + l[0] + "</span>" : ""; }).join("") + "</div>" +
+      (r.agree === false ? (r.parts || []).map(function (p) { return "<small>• " + E(p.name) + ": " + E(p.angle || "") + "</small><br>"; }).join("") : "") +
+      (r.warnings || []).map(function (w) { return '<div class="msg err">⚠︎ ' + E(w.name) + " · " + E(w.sci_name) + ": " + E(w.so) + "</div>"; }).join("") + "</div>";
+  }).join("") || "<p class=mute>ยังไม่มีผล</p>";
+}
+
+/* ---------- แท็บธุรกิจ ---------- */
+function paneBiz() {
+  var n = so("biz"), h = "";
+  for (var i = 1; i <= n; i++) {
+    var b = (P.biz || {})[i] || {};
+    h += '<div class="step" data-s="' + i + '"><h3>' + i + ". " + E(ST.biz[i - 1][0]) + '</h3><small class="mute">' + E(ST.biz[i - 1][1]) + '</small><textarea data-a="' + i + '" placeholder="บันทึกคำตอบ/ข้อมูลธุรกิจข้อนี้">' + E(b.a || "") + '</textarea>' +
+      '<div class="lights"><button class="g ' + (b.l === "g" ? "on" : "") + '" data-l="g" data-i="' + i + '">🟢 ไฟเขียว</button><button class="y ' + (b.l === "y" ? "on" : "") + '" data-l="y" data-i="' + i + '">🟡 เหลือง</button><button class="r ' + (b.l === "r" ? "on" : "") + '" data-l="r" data-i="' + i + '">🔴 แดง</button></div></div>';
+  }
+  $("pane").innerHTML = h + nav("biz"); bindNav("biz");
+  var saveBiz = async function () { try { await sb.upd("consult_person", "id=eq." + P.id, { biz: P.biz }); say("บันทึกแล้ว", "ok"); } catch (e) { say(e.message, "err"); } };
+  document.querySelectorAll("textarea[data-a]").forEach(function (t) { t.onchange = function () { P.biz = P.biz || {}; (P.biz[t.dataset.a] = P.biz[t.dataset.a] || {}).a = t.value; saveBiz(); }; });
+  document.querySelectorAll("[data-l]").forEach(function (b) { b.onclick = function () { P.biz = P.biz || {}; var o = P.biz[b.dataset.i] = P.biz[b.dataset.i] || {}; o.l = o.l === b.dataset.l ? "" : b.dataset.l; saveBiz(); paneBiz(); }; });
+}
+
+/* ---------- แท็บจุดชนะ ---------- */
+function paneWin() {
+  var cnt = { g: 0, y: 0, r: 0, none: 0 }, rd = (P.data && P.data.readings) || {};
+  for (var i = 1; i <= ST.biz.length; i++) { var l = ((P.biz || {})[i] || {}).l; if (l) cnt[l]++; else cnt.none++; }
+  var h = '<div class="card"><h2>ธุรกิจ (ไฟ 10 ขั้น)</h2><p><span class="lk" style="background:#2E7D4F"></span>เขียว ' + cnt.g + ' · <span class="lk" style="background:#D9A21B"></span>เหลือง ' + cnt.y + ' · <span class="lk" style="background:#B42318"></span>แดง ' + cnt.r + " · ยังไม่ประเมิน " + cnt.none + "</p>" +
+    ST.biz.map(function (s, i) { var l = ((P.biz || {})[i + 1] || {}).l; return l === "r" || l === "y" ? "<div><small>" + (l === "r" ? "🔴" : "🟡") + " " + (i + 1) + ". " + E(s[0]) + "</small></div>" : ""; }).join("") + "</div>";
+  h += '<div class="card"><h2>ดวง (หัวข้อที่เกี่ยวกับธุรกิจ)</h2>' + (P.status === "done" ? readings({ work: rd.work, money: rd.money, health: rd.health }) : '<p class="mute">ดวงยังไม่พร้อม</p>') + "</div>";
+  h += '<div class="card"><h2>จุดชนะของคนนี้</h2><textarea id="wn" placeholder="เขียนสรุปจุดชนะ: ธุรกิจไฟเขียวตรงกับดวงช่วงไหน ควรลงมือเรื่องอะไรก่อน">' + E(((P.biz || {}).win) || "") + '</textarea><button class="full" id="ws" style="margin-top:8px">บันทึก</button></div>';
+  $("pane").innerHTML = h;
+  $("ws").onclick = async function () { P.biz = P.biz || {}; P.biz.win = $("wn").value; try { await sb.upd("consult_person", "id=eq." + P.id, { biz: P.biz }); say("บันทึกแล้ว", "ok"); } catch (e) { say(e.message, "err"); } };
+}
+boot();
+</script><link rel="stylesheet" href="theme.css"></body></html>

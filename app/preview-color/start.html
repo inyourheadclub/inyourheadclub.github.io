@@ -1,0 +1,85 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ทางเข้าระบบ · In Your Head</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../css/app.css">
+<style>.lk{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}.lk b{display:block;font-size:15px}.lk small{display:block;color:var(--mute);margin-top:2px}.lk .u{word-break:break-all;font-size:12px;color:var(--mute)}.card b{overflow-wrap:anywhere;word-break:break-all}.lk b{word-break:normal}.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:#f3e3b8;color:#6b4e00;margin-left:6px}.tag.t{background:#d9e8f5;color:#16466f}@media(prefers-color-scheme:dark){.lk{background:#2A2622}}</style></head><body>
+<header class="top"><h1>ทางเข้าระบบ</h1><p>ลิงก์ทุกหน้าที่ท่านพี่ต้องใช้ ที่เดียว</p></header>
+<main id="app"><div class="card">กำลังโหลด…</div></main>
+<script>window.IYH_CFG={url:"",anon:""}</script><script src="../js/sb.js"></script><script src="mock.js"></script>
+<script>
+var app = document.getElementById("app"), E = sb.esc, BASE = "https://inyourheadclub.github.io/app/";
+/* หน้านี้เป็น "สารบัญลิงก์" ล้วน ไม่มีรหัส/คีย์ · ต้องผ่านด่านแอดมินเดียวกับ admin.html ก่อนเห็นรายการ
+   ข้อมูลจากการสำรวจจริง 13 ธ.ค. 69 [k13] · เพิ่มหน้าใหม่ → เพิ่มแถวใน GROUPS ที่ไฟล์นี้ที่เดียว */
+var HOW = '<div class="card"><h2>เข้าแอดมินยังไง</h2><p>1) เปิด <b>' + BASE + 'admin.html</b> (กดจากหน้านี้ · หน้านี้เองอยู่ในข้อความที่ปักหมุดใน Telegram)<br>2) ใส่อีเมล Gmail ของบัญชี In Your Head (ตัวเดียวกับที่ล็อกอิน Claude ฝั่ง IYH) + รหัสผ่านของท่านพี่<br>3) แตะ "เข้าสู่ระบบ" · ลืมรหัส แตะ "ไม่มีรหัส? ส่งลิงก์เข้าระบบทางอีเมล" แล้วกดลิงก์ในเมล</p></div>';
+var GROUPS = [
+  ["ก) แอดมิน (หลังบ้าน) — ท่านพี่ใช้คนเดียว", [
+    ["admin.html#cr", "ห้องบัญชาการ", "ภาพรวมงานและงานตั้งเวลา"],
+    ["admin.html#ov", "ภาพรวม", "สรุปสมาชิก รายรับเดือนนี้ ของค้าง"],
+    ["admin.html#sl", "สลิป", "ตรวจสลิป อนุมัติ/ไม่ผ่าน + ใส่ยอดคืนเงิน (แตะแถวสลิปที่อนุมัติแล้ว)"],
+    ["admin.html#mb", "สมาชิก", "ดูรายชื่อ ขั้น สถานะ จ่ายล่าสุด"],
+    ["admin.html#pr", "ราคา/ค่าตั้ง", "แก้ราคาและค่าตั้งของระบบ (ระวัง: เกี่ยวกับเงิน)"],
+    ["admin.html#qq", "คิวคำถามดวง", "คำถามดวงของสมาชิกที่รอตอบ"],
+    ["admin.html#cl", "คลาส", "คลาสเสาร์ ที่นั่ง จบรอบ"],
+    ["admin.html#rp", "คอร์สย้อนหลัง", "จัดบทคอร์สย้อนหลัง"],
+    ["admin.html#qa", "แชมป์ไตรมาส", "ดู 3 อันดับยอดสะสม ยืนยันรางวัล (ไม่ประกาศเอง)"],
+    ["consult.html", "คอนซัลต์", "เพิ่มคน กรอกข้อมูลลูกค้า ดูผลแท็บ ดวง/ธุรกิจ/จุดชนะ · ส่งลิงก์เชิญให้ลูกค้ากรอกเอง"],
+    ["r.html", "หน้าผลดวงใหม่ (หน้าหลัก)", "แอดมินเท่านั้น · เปิดจากหน้าคอนซัลต์ แตะชื่อคน → \"เปิดหน้าผลดวงใหม่\" · 6 แท็บ WZ · ภาพรวม · ดวงจีน · ดวงไทย · เปิดไพ่ 3 ใบ · แผนที่นำทาง + ปุ่มถามเสี่ยว · ดึงจากเครื่องคำนวณจริงของคนที่เลือก (ลิงก์สำรองหลักชั่วคราว ก่อนเปิดขาย)"],
+    ["p.html", "หน้าคน (ทดลอง · สำรอง)", "แอดมินเท่านั้น · ① WZ ธุรกิจ ② ดวง ③ ไทย ④ ลึก ⑤ เปิดไพ่ ๓ ใบ · เปิดจากปุ่ม เปิดหน้าคน ในหน้าคอนซัลต์ (ต้องมี ?id=) · เปิดได้ทุกแท็บข้ามไปไพ่ได้"],
+    ["private.html", "หน้าลับท่านพี่ (ปรึกษาส่วนตัว)", "หน้าให้เจ้าของธุรกิจ/ทีมสมัครปรึกษา · ท่านพี่ดูใบสมัครได้ที่แท็บ คลาส ในแอดมิน"],
+    ["https://claude.ai/artifact/CbRp4r8PLprZyDNRc6xk6K", "หน้าอาณาจักร", "งานค้าง แผน ฟีดทั้งหมดของ IYH (ตัวจริงอยู่บน claude.ai)"],
+    ["https://inyourheadclub.github.io/live/", "ลิงก์สั้นสำหรับไลฟ์", "พิมพ์สั้นในไลฟ์ได้ · เด้งไปหน้า 'มาจากไลฟ์ เริ่มตรงนี้' เอง"]
+  ]],
+  ["ข) ลูกค้าเห็น (หน้าบ้าน) — เรียงตามที่ลูกค้าเดินจริง", [
+    ["live.html", "1. มาจากไลฟ์ เริ่มตรงนี้", "หน้าแรกที่คนจากไลฟ์เปิด · ส่งวันเกิดล่วงหน้า / พิมพ์เลขไพ่ 3 ใบในแชต"],
+    ["index.html", "2. หน้าแรกแอป", "รวมขั้น 1–6 ตั้งแต่แบบทดสอบจนถึงปรึกษา"],
+    ["https://inyourheadclub.github.io/thatu/", "3. แบบทดสอบธาตุ 5 ธาตุ", "ฟรี 2–3 นาที รู้ธาตุเด่น (เว็บแยก)"],
+    ["class.html", "4. คลาสเสาร์", "จองคลาสสด + ได้ใบดวงเต็ม · จ่ายเงินที่หน้านี้"],
+    ["replay.html", "5. คอร์สย้อนหลัง", "บท 1–3 ดูฟรี ที่เหลือเป็นของสมาชิก"],
+    ["member.html", "6. สมาชิก", "เลือกขั้น 199–2,490 · ส่งสลิป · เข้าห้องธุรกิจ+ดวง"],
+    ["consult-in.html?t=ตัวอย่าง", "ลิงก์เชิญกรอกวันเกิด (ลูกค้าคอนซัลต์)", "ลูกค้าได้ลิงก์จากท่านพี่ ใช้ครั้งเดียว · ต้องมีรหัสเชิญจริงถึงจะเปิดได้ · ตัวอย่างนี้จะขึ้น 'ลิงก์ไม่ถูกต้อง'"]
+  ]],
+  ["ค) ระบบดูดวง", [
+    ["free.html?src=live", "ส่งวันเกิดล่วงหน้าไลฟ์ฟรี (QR บนจอ + ปักหมุด)", "ได้ใบดวงย่อ + เลขคิว · ปิดรับอังคาร 17:00 · ท่านพี่กด 'สุ่ม 3' ที่หน้าปุ่ม /admin ตอนไลฟ์"],
+    ["apply.html", "ฟอร์มสมัครเรียนเดียว (ยังไม่เปิดขาย · ยังไม่มีลิงก์จากหน้าสาธารณะ)", "ชื่อเล่น อาชีพ วันเกิด เพศ ที่เกิด → ใบดวงย่อฟรี → สมัครคอร์ส + QR · ต้องรัน supabase/apply_form.sql ก่อนใช้จริง"],
+    ["free.html", "ใบดวงฉบับย่อ ฟรี", "กรอกวันเกิดแล้วได้ธาตุ จุดแข็ง สีมงคล · ทางเข้าหลักของลูกค้าใหม่"],
+    ["birth.html", "กรอกวันเกิด ทำใบดวง", "กรอกครั้งเดียว ใช้ได้ทุกส่วน (ใบดวงเต็มอยู่ในชุด dcard)"],
+    ["member.html", "ใบดวงเต็ม + ปุ่ม ถามเสี่ยวเอ้อ", "สมาชิกดูใบดวงและถามคำถามดวง (ปุ่มถามอยู่ในหน้านี้ ไม่มีหน้าแยก)"],
+    ["http://127.0.0.1:8767/thai", "แท็บดวงไทย (เครื่องไลฟ์ท่านพี่)", "สรุป 6 เรื่อง×เลเวล · วางไพ่ ๗ ฐาน · หลักฐาน · ป้ายทดลองทุกชั้น · เปิดได้เฉพาะบนคอมท่านพี่ตอนเซิร์ฟเวอร์ไลฟ์รัน · ต่อท้าย <b>?k=รหัสจากหน้าแอดมินไลฟ์&amp;dob=YYYY-MM-DD</b> เอง (ไม่ใส่รหัสในลิงก์นี้)"],
+    ["consult.html", "คอนซัลต์ (ดวงไทย+จีน+ธุรกิจ)", "ฝั่งท่านพี่ใช้วิเคราะห์ลูกค้า 8 ขั้นดวง + 10 ขั้นธุรกิจ <b>[ร่าง]</b> ชื่อ Winning Zone ข้อ 1–9 รอท่านพี่ตรวจ"]
+  ]],
+  ["ง) ทดสอบ — อย่าส่งให้ลูกค้า", [
+    ["admin.html#ts", "แท็บทดสอบ (ปุ่มท้ายหน้าแอดมิน)", "เปิด/ปิดโหมดทดสอบ ล้างแถวทดสอบ 🧪 (ห้ามกดมั่ว · เกี่ยวกับสวิตช์ระบบ)"],
+    ["consult-in.html", "ทดสอบลิงก์เชิญ", "ให้ท่านพี่เพิ่มตัวเองแบบรอกรอก แล้วส่งลิงก์เชิญเข้ามือถือตัวเอง"]
+  ]]
+];
+/* ซ้ำ/เลิกใช้ — แค่ลิสต์ ไม่ลบไฟล์ */
+var DEAD = [
+  ["invite.html", "ลิงก์เชิญกรอกวันเกิดรุ่นเก่า (ใช้ฟังก์ชัน invite_info) · คล้าย consult-in.html แต่<b>ยังใช้อยู่จริง</b>: member.html (ช่องครอบครัว/งาน) ยังสร้างลิงก์ invite.html?t= ให้ส่งต่อ · 17 ธ.ค. เช็กแล้วว่าห้ามลบ รอท่านพี่ตัดสินว่าจะรวมกับ consult-in ไหม"],
+  ["/live/ กับ /app/live.html", "หน้าเดียวกัน: /live/ แค่เด้งไป /app/live.html · ใช้ลิงก์สั้นในไลฟ์ได้ ไม่ต้องลบ"],
+  ["connect.html · fb-callback.html · tiktok-callback.html", "หน้าเชื่อมบัญชีระบบโพสต์ (OAuth) ห้ามลบ ไม่ใช่หน้าให้ท่านพี่เปิดเอง"],
+  ["eggs/ (เช็กไข่ซอมบี้)", "เลิกแล้ว 17 ธ.ค. (ท่านพี่สั่ง) · ลบเนื้อหา ลิงก์เก่าเด้งมาหน้านี้ · ลบคำสั่ง /eggs ในบอทแล้ว"],
+  ["google3cc7b2aaf2fb73b1.html · tiktok*.txt · evidence/", "ไฟล์ยืนยันเจ้าของเว็บ/หลักฐานสมัครแอป ห้ามลบ"]
+];
+function href(u) { return /^https?:/.test(u) ? u : BASE + u; }
+function draw() {
+  var h = '<div class="card"><h2>บัญชีนี้เป็นแอดมินแล้ว ✅</h2><small>หน้านี้เห็นได้เฉพาะแอดมิน · ไม่มีรหัสหรือคีย์ในหน้านี้</small></div>' + HOW;
+  GROUPS.forEach(function (g) {
+    h += '<div class="card"><h2>' + E(g[0]) + "</h2>";
+    g[1].forEach(function (l) {
+      var u = href(l[0]), isTest = /^ง/.test(g[0]);
+      h += '<a class="lk" href="' + E(u) + '" target="_blank" rel="noopener"><b>' + E(l[1]) + (isTest ? '<span class="tag t">ทดสอบ</span>' : "") + '</b><small>' + l[2] + '</small><span class="u">' + E(u) + "</span></a>";
+    });
+    h += "</div>";
+  });
+  h += '<div class="card"><h2>ซ้ำ / เลิกใช้ / อย่าส่งผิด</h2><small>แค่ลิสต์ ยังไม่ลบไฟล์ใด</small>';
+  DEAD.forEach(function (d) { h += "<p><b>" + E(d[0]) + "</b><br><small>" + d[1] + "</small></p>"; });
+  app.innerHTML = h + "</div>";
+}
+async function boot() {
+  if (!sb.ready) { app.innerHTML = '<div class="card"><div class="msg info">ยังไม่ได้ตั้งค่าฐานข้อมูล</div></div>'; return; }
+  if (!sb.loggedIn()) { sb.loginForm(app, "เข้าสู่ระบบแอดมิน", HOW); return; }
+  var ME = await sb.me();
+  if (!ME || !ME.is_admin) { app.innerHTML = '<div class="card"><div class="msg err">บัญชีนี้ไม่มีสิทธิ์แอดมิน</div><button class="ghost" onclick="sb.logout()">ออก</button></div>'; return; }
+  draw();
+}
+boot();
+</script><link rel="stylesheet" href="theme.css"></body></html>
