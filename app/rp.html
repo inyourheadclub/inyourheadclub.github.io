@@ -1,0 +1,1043 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ผลดวง · In Your Head</title><meta name="robots" content="noindex"><meta http-equiv="Cache-Control" content="no-cache">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;600;700&family=Kanit:wght@400;600&family=Sarabun:wght@400;600&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* ต้นแบบหน้าผลดวง (15 ธ.ค. 69) · ยึดสไตล์กระดานไลฟ์: แดงเข้ม #961C24 · ตัวใหญ่ · หัวข้อซ้าย เนื้อหาขวา · ครีม #FFFDF8
+   IBCS: เขียว=ดี ส้ม=ระวัง เทา=กลาง · ไฟล์ใหม่ ไม่ใช่หน้าไลฟ์จริง */
+:root{--red:#961C24;--ink:#1D1D1F;--mute:#6E6E73;--line:#E6E3DF;--cream:#FFFDF8;--ok:#1B6E35;--warn:#B45309;--gray:#8E8A84}
+*{box-sizing:border-box}
+html,body{margin:0;background:#EFEAE3;font-family:Mitr,'Noto Sans Thai',Tahoma,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+#app{max-width:1920px;margin:0 auto;background:var(--cream);min-height:100vh}
+.hd{background:var(--red);color:#fff;display:flex;align-items:center;gap:24px;padding:26px 56px;flex-wrap:wrap}
+.hd .t{flex:1 1 520px;min-width:0}
+.hd .t b{display:block;font-size:46px;font-weight:700;line-height:1.15}
+.hd .t span{display:block;font-size:22px;font-weight:300;opacity:.9;margin-top:4px}
+.hd .who{flex:0 1 auto;text-align:right;min-width:0}
+.hd .who b{display:block;font-size:38px;font-weight:600;line-height:1.15;white-space:nowrap}
+.hd .who span{display:block;font-size:20px;font-weight:300;opacity:.92;margin-top:4px}
+.tabs{display:flex;gap:10px;padding:18px 56px 0;border-bottom:3px solid #EFEAE3;background:var(--cream);position:sticky;top:0;z-index:5}
+.tabs button{font:600 28px Mitr,sans-serif;border:0;background:none;padding:14px 26px 16px;color:var(--gray);border-bottom:6px solid transparent;margin-bottom:-3px;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--red);border-color:var(--red)}
+main{padding:28px 56px 56px}
+.intro{font-size:24px;color:var(--mute);font-weight:300;margin:0 0 22px}
+/* แถวหัวข้อ: ซ้ายหัวข้อ · ขวาเนื้อหา */
+.row{display:grid;grid-template-columns:400px 1fr;gap:40px;padding:34px 0;border-bottom:2px solid var(--line)}
+.row .k{display:flex;flex-direction:column;gap:10px}
+.row .k h3{margin:0;font-size:56px;font-weight:700;line-height:1.1;color:var(--ink)}
+.sc{display:flex;align-items:baseline;gap:10px}
+.sc b{font-size:72px;font-weight:700;line-height:1}.sc small{font-size:26px;color:var(--mute);font-weight:300}
+.bar{display:flex;gap:6px;max-width:300px}.bar i{flex:1;height:14px;border-radius:7px;background:#ECE8E2}
+.hw{font-size:27px;font-weight:600}
+.g .sc b,.g .hw{color:var(--ok)}.g .bar i.f{background:var(--ok)}
+.o .sc b,.o .hw{color:var(--warn)}.o .bar i.f{background:var(--warn)}
+.m .sc b,.m .hw{color:#5F5B55}.m .bar i.f{background:var(--gray)}
+.row .v .ans{font-size:38px;font-weight:600;line-height:1.35;margin:0 0 20px}
+.pt{display:flex;gap:18px;align-items:flex-start;font-size:28px;line-height:1.45;margin:10px 0;font-weight:400}
+.pt em{font-style:normal;flex:0 0 118px;text-align:center;font-weight:600;font-size:22px;border-radius:12px;padding:4px 0;margin-top:3px}
+.pt.pos em{background:#EEE7F5;color:#5B3E8F;flex-basis:84px}.pt.pos{font-size:25px;margin:6px 0}
+.pt.do em{background:#E6F3EA;color:var(--ok)}.pt.av em{background:#FFF1DF;color:var(--warn)}
+details{margin-top:14px}
+summary{cursor:pointer;font-size:24px;color:var(--red);font-weight:600;list-style:none;padding:8px 0}
+summary::-webkit-details-marker{display:none}summary:before{content:'＋ ';}details[open]>summary:before{content:'－ '}
+.more{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 24px;margin-top:8px}
+.it{display:flex;gap:14px;font-size:23px;line-height:1.5;padding:7px 0;border-bottom:1px dashed #EFEAE3}.it:last-child{border:0}
+.it i{flex:0 0 14px;height:14px;border-radius:50%;margin-top:11px}.it small{display:block;color:var(--mute);font-size:19px;font-weight:300}
+.it .p{background:var(--ok)}.it .n{background:var(--warn)}.it .z{background:#B9B4AE}
+.lvh{font-size:21px;color:var(--mute);margin:12px 0 2px;font-weight:600}
+/* อื่นๆ ที่น่าสนใจ */
+h2.ot{font-size:40px;margin:56px 0 6px;color:var(--red)}
+.ots{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:18px}
+.ots details{margin:0;background:#fff;border:2px solid var(--line);border-radius:20px;padding:6px 26px}
+.ots summary{font-size:29px;padding:16px 0;color:var(--ink)}.ots summary:before{color:var(--red)}
+.ob{padding:2px 0 18px;font-size:23px;line-height:1.55}
+.ob .rw{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0}
+.ob .ch{border:2px solid var(--line);border-radius:14px;padding:6px 16px;font-size:23px;background:#FFFDF8}
+.ob .ch.g{border-color:#9ACBA8;background:#EAF6EE;color:var(--ok)}.ob .ch.r{border-color:#F0C28C;background:#FFF3E3;color:var(--warn)}.ob .ch.now{outline:3px solid var(--red)}
+.pil{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0}
+.pil div{background:#FFFDF8;border:2px solid var(--line);border-radius:16px;text-align:center;padding:8px 4px}
+.pil span{display:block;font-size:19px;color:var(--mute)}.pil b{font-family:'Noto Serif SC',serif;font-size:42px;color:var(--red);line-height:1.15}
+.sm{font-size:19px;color:var(--mute);font-weight:300}
+/* ไพ่ */
+.card-in{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0 22px}
+.card-in input{font:600 30px Mitr;border:3px solid var(--line);border-radius:16px;padding:12px 20px;width:520px;max-width:100%}
+.btn{font:600 26px Mitr;border:0;border-radius:16px;height:64px;padding:0 30px;background:var(--red);color:#fff;cursor:pointer}.btn.g{background:#fff;color:var(--ink);border:3px solid #D8D4CE}
+.err{color:#B42318;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
+.bk{aspect-ratio:2/3;border-radius:12px;position:relative;cursor:pointer;background:radial-gradient(circle at 50% 50%,#E9C77B 0 9%,transparent 10%),repeating-linear-gradient(45deg,#8F1A22 0 8px,#7A121A 8px 16px);box-shadow:inset 0 0 0 4px #E9C77B,inset 0 0 0 7px #7A121A,0 3px 6px #0003}
+.bk i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:36px;font-weight:700;color:#fff;text-shadow:0 2px 4px #000a}
+.bk.p{transform:translateY(-8px);background:linear-gradient(135deg,#F3D58A,#C9A45C);box-shadow:inset 0 0 0 4px #fff,0 0 0 4px #F3D58A,0 10px 18px #b3242d66}.bk.p i{color:#7A121A;text-shadow:none}
+.bk b{position:absolute;top:-10px;right:-10px;width:42px;height:42px;border-radius:50%;background:#7A121A;color:#FDE9A8;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:10px 0 8px}
+.cd{background:#fff;border:3px solid #E9C77B;border-radius:22px;padding:18px 22px 20px;text-align:center}
+.cd .ps{font-size:22px;color:var(--red);font-weight:600}.cd .no{font-size:20px;color:var(--mute)}
+.cd .nm{font-size:36px;font-weight:700;line-height:1.25;margin:8px 0 6px}.cd .kw{font-size:25px;line-height:1.4}
+.empty{background:#FFF8EA;border:2px dashed #E9C77B;border-radius:20px;padding:30px 36px;font-size:30px;text-align:center;color:#6B4F1D;margin-top:14px}
+/* สรุปรวม */
+.sum{width:100%;border-collapse:separate;border-spacing:0}
+.sum th{font-size:22px;color:var(--mute);font-weight:400;text-align:center;padding:0 8px 12px}.sum th:first-child,.sum th:last-child{text-align:left}
+.sum td{padding:26px 8px;border-top:2px solid var(--line);text-align:center;vertical-align:middle}
+.sum td:first-child{text-align:left;font-size:50px;font-weight:700;width:230px}.sum td:last-child{text-align:left;font-size:28px;line-height:1.4}
+.pill{display:inline-block;border-radius:18px;padding:8px 22px;font-size:30px;font-weight:600;min-width:130px}
+.pill.g{background:#E6F3EA;color:var(--ok)}.pill.o{background:#FFF1DF;color:var(--warn)}.pill.m{background:#EEEBE6;color:#5F5B55}.pill.x{background:#fff;border:2px dashed #CFC8BD;color:var(--gray);font-size:22px;font-weight:400}
+.cl{font-size:30px;font-weight:700}.cl.a{color:var(--ok)}.cl.b{color:var(--ok)}.cl.c{color:var(--warn)}.cl.z{color:var(--gray)}
+.legend{font-size:21px;color:var(--mute);margin-top:22px;line-height:1.6}
+.ft{font-size:19px;color:#9A958F;margin-top:34px;line-height:1.6;font-weight:300}
+.blur{font-size:23px;color:var(--mute);margin:-8px 0 8px;font-weight:300}
+/* มือถือ */
+
+/* ===== เวที 1920x1080 (แท็บ WZ + ภาพรวม) ย่อตามความกว้างจอ ===== */
+.sw{position:relative;overflow:hidden;background:var(--cream)}
+.stg{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;font-family:Mitr,sans-serif;color:var(--ink)}
+.stg .ab{position:absolute}
+.stg .hd2{position:absolute;left:0;top:0;right:0;height:92px;background:#961C24;color:#fff;display:flex;align-items:center;padding:0 30px;gap:18px}
+.stg .hd2 b{font-size:38px;font-weight:700}.stg .hd2 span{font-size:22px;font-weight:300}
+.stg .box{position:absolute;border:3px solid #E6E3DF;border-radius:18px;background:#fff}
+.stg .cell{position:absolute;border-top:2px solid #E6E3DF}
+.stg .tick{position:absolute;display:flex;align-items:center;justify-content:center;font-size:56px;color:#961C24;border-top:2px solid #E6E3DF;border-left:2px solid #E6E3DF;cursor:pointer}
+.stg .tick.on{background:#FFF0B8}
+.stg .pgb{position:absolute;left:1640px;top:842px;width:240px;height:64px;border-radius:32px;background:#961C24;color:#fff;font:600 26px/64px Mitr;text-align:center;cursor:pointer;border:0}
+.ovt{position:absolute;left:0;right:0;top:10px;text-align:center}
+.ovt b{display:block;font-size:50px;font-weight:700;line-height:1.2}.ovt small{display:block;font-size:22px;color:var(--mute);font-weight:300;margin-top:2px}
+.tg{font:600 24px Mitr;border:3px solid #D8D4CE;background:#fff;border-radius:30px;padding:6px 22px;margin-top:6px;cursor:pointer;color:var(--ink)}
+.pn{position:absolute;border:3px solid var(--line);border-radius:26px;background:#fff;padding:20px 26px}
+.pn h4{margin:0;font-size:38px;color:var(--red);font-weight:700}
+.pc4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:12px}
+.pc4 div{border:2px solid var(--line);border-radius:18px;text-align:center;background:#FFFDF8;padding:6px 0 8px}
+.pc4 span{display:block;font-size:22px;color:var(--mute)}.pc4 b{display:block;font-family:'Noto Serif SC',serif;font-size:72px;line-height:1.02}.pc4 i{font-style:normal;font-size:20px;color:var(--mute)}
+.lg2{display:flex;align-items:flex-end;gap:12px;height:215px;margin-top:8px}
+.lg2 div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:19px;color:var(--mute);line-height:1.25;text-align:center}
+.lg2 i{display:block;width:100%;border-radius:10px 10px 0 0}
+.h12{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.h12 div{border-radius:16px;text-align:center;padding:6px 2px 8px;border:2px solid var(--line);background:#FFFDF8}
+.h12 span{display:block;font-size:22px;color:#444}.h12 b{display:block;font-size:46px;line-height:1.1}
+.c7{display:flex;gap:10px;margin-top:12px}.c7 div{flex:1;border-radius:14px;text-align:center;padding:6px 0;border:2px solid var(--line);font-size:19px;color:var(--mute);background:#FFFDF8}.c7 b{display:block;font-size:40px;line-height:1.1;color:var(--ink)}
+.tl{position:absolute;top:820px;width:600px;height:480px;border:3px solid var(--line);border-radius:26px;background:#fff;padding:18px 26px;overflow:hidden}
+.tl h5{margin:0;font-size:32px;font-weight:700;color:var(--red);display:flex;align-items:center;gap:12px}
+.lab2{font:600 21px Mitr;border-radius:14px;padding:3px 14px;color:#fff;white-space:nowrap}.lab2.b{background:#1B6E35}.lab2.c{background:#B45309}.lab2.t{background:#5D7891}
+.tl .big{font-size:36px;font-weight:700;line-height:1.3;margin-top:10px}.tl .nm{font-size:25px;line-height:1.4;margin-top:6px}.tl .sb{font-size:22px;line-height:1.4;color:#555;margin-top:8px}
+.tl .sb b{color:var(--ink)}.tl hr{border:0;border-top:2px dashed var(--line);margin:12px 0 6px}
+.rot{text-align:center;padding:60px 24px;font-size:22px;line-height:1.6}.rot b{display:block;font-size:30px;margin:10px 0}
+.rot .btn{height:54px;font-size:19px;margin:6px 4px}
+.ph .hd{display:none}.ph .tabs{padding:4px 8px 0}.ph .tabs button{font-size:15px;padding:8px 12px 10px;border-bottom-width:4px}.ph main{padding:0}
+@media (max-width:760px){
+ .hd{padding:16px 18px;gap:6px}.hd .t{flex-basis:100%}.hd .t b{font-size:26px}.hd .t span{font-size:15px}.hd .who{flex-basis:100%;text-align:left}.hd .who b{font-size:22px;white-space:normal}.hd .who span{font-size:14px}
+ .tabs{padding:8px 8px 0;gap:0;overflow-x:auto}.tabs button{font-size:16px;padding:10px 11px 12px;border-bottom-width:4px}
+ main{padding:16px 16px 40px}.intro{font-size:15px}
+ .row{grid-template-columns:1fr;gap:12px;padding:22px 0}
+ .row .k{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 16px}.row .k h3{font-size:34px;flex:1 1 100%}
+ .sc b{font-size:44px}.sc small{font-size:17px}.hw{font-size:19px}.bar{max-width:160px;flex:1 1 100%}.bar i{height:10px}
+ .row .v .ans{font-size:22px;margin-bottom:12px}.pt{font-size:17px;gap:10px;margin:8px 0}.pt em{flex-basis:76px;font-size:14px;padding:3px 0;border-radius:9px}
+ summary{font-size:17px}.it{font-size:16px}.it small{font-size:14px}.lvh{font-size:15px}
+ h2.ot{font-size:26px;margin-top:36px}.ots{grid-template-columns:1fr;gap:12px}.ots summary{font-size:19px}.ob{font-size:16px}.ob .ch{font-size:16px;padding:4px 11px}
+ .pil b{font-size:30px}.pil span{font-size:13px}.sm{font-size:14px}
+ .card-in input{font-size:20px;padding:10px 14px;width:100%}.btn{height:50px;font-size:19px;padding:0 20px}.err{font-size:15px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}.bk{border-radius:7px}.bk i{font-size:19px}.bk b{width:26px;height:26px;font-size:17px;top:-7px;right:-7px;border-width:2px}
+ .three{grid-template-columns:1fr;gap:12px}.cd .nm{font-size:25px}.cd .kw{font-size:17px}.cd .ps{font-size:16px}.cd .no{font-size:14px}
+ .empty{font-size:19px;padding:20px}
+ .sum,.sum tbody,.sum tr,.sum td{display:block}.sum thead{display:none}.sum tr{border-top:2px solid var(--line);padding:18px 0}.sum td{border:0;padding:4px 0;text-align:left!important}
+ .sum td:first-child{font-size:32px;width:auto}.sum td:last-child{font-size:18px}.pill{font-size:18px;min-width:0;padding:5px 12px;border-radius:12px}.pill.x{font-size:14px}.cl{font-size:19px}
+ .sum td:nth-child(2),.sum td:nth-child(3),.sum td:nth-child(4){display:inline-block;width:32%;vertical-align:top}.sum .lab{display:block;margin-bottom:2px}.sum td:nth-child(5){margin-top:8px}.pill.x{display:block;padding:3px 4px;line-height:1.3}
+ .legend{font-size:14px}.ft{font-size:13px}.blur{font-size:15px}
+}
+@media (min-width:761px){.sum .lab{display:none}}
+
+/* แอนิเมชันสับไพ่ ~1 วิ */
+@keyframes shfa{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(22px,-14px) rotate(9deg)}}
+@keyframes shfb{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-22px,12px) rotate(-9deg)}}
+.grid.shuf .bk{animation:shfa .22s ease-in-out infinite alternate;pointer-events:none}.grid.shuf .bk:nth-child(even){animation-name:shfb;animation-duration:.27s}.grid.shuf .bk.p{transform:none}
+.card-in:has(#num) #go{opacity:1}
+/* ไทม์ไลน์ทั้งชีวิต + แผนที่นำทาง + ป้ายร่าง */
+.lfb{margin-left:auto;font:600 21px Mitr;border:2px solid var(--red);color:var(--red);background:#fff;border-radius:14px;padding:3px 14px;cursor:pointer;white-space:nowrap}
+.dr{font-style:normal;font-size:.72em;background:#FFF3E3;color:#B45309;border:1px solid #F0C28C;border-radius:8px;padding:1px 8px;white-space:nowrap}
+#life{position:fixed;inset:0;z-index:60;background:var(--cream);overflow:auto;font-family:Mitr,sans-serif;color:var(--ink)}
+#life .in{max-width:1180px;margin:0 auto;padding:22px 26px 60px}
+#life h2{margin:0;font-size:38px}#life .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 8px}
+.chip{font:600 20px Mitr;border:2px solid #D8D4CE;background:#fff;color:var(--ink);border-radius:14px;padding:6px 16px;cursor:pointer}.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.chip.sens{border-color:#F0C28C;color:#B45309}.chip.sens.on{background:#B45309;border-color:#B45309;color:#fff}
+.lp{display:flex;gap:18px;border-top:2px solid var(--line);padding:16px 0}
+.lp .ag{flex:0 0 200px;text-align:right}.lp .ag b{display:block;font-size:32px;line-height:1.1;white-space:nowrap}.lp .ag span{font-size:18px;color:var(--mute);font-weight:300}
+.lp .bd{flex:1;border-left:4px solid #D8D4CE;padding-left:18px}.lp.f .bd{border-color:#5D7891}.lp.n .bd{border-color:var(--red)}
+.lp h4{margin:0;font-size:25px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lp .tk{font-size:23px;margin:6px 0 4px;line-height:1.45}.lp .bs{font-size:17px;color:var(--mute);font-weight:300;line-height:1.5}
+.cl{font:600 17px Mitr;border-radius:10px;padding:1px 10px;border:2px solid #D8D4CE}.cl.a{border-color:#1B6E35;color:#1B6E35}.cl.b{border-color:#5D7891;color:#5D7891}.cl.c{border-color:#B45309;color:#B45309}
+.nowm{background:var(--red);color:#fff;border-radius:14px;padding:8px 18px;font-size:22px;margin:10px 0;text-align:center}
+.rd{border:3px solid var(--line);border-radius:26px;background:#fff;padding:20px 28px;margin-bottom:22px}.rd h3{margin:0 0 8px;font-size:34px;color:var(--red)}
+.rd .l1{font-size:26px;line-height:1.4;font-weight:600}.rd .lv{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line);font-size:23px;line-height:1.5}
+.rd .lv small{display:block;color:var(--mute);font-size:19px;font-weight:600;margin-bottom:4px}.rd .w{margin:8px 0;padding-left:14px;border-left:4px solid #D8D4CE}
+.rd ul{margin:4px 0;padding-left:26px}.rdt{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 20px}
+@media (max-width:760px){#life .in{padding:16px 14px 50px}#life h2{font-size:26px}.lp{gap:10px}.lp .ag{flex-basis:104px}.lp .ag b{font-size:20px}.lp h4{font-size:19px}.lp .tk{font-size:17px}.lp .bs{font-size:14px}.rd{padding:14px}.rd h3{font-size:24px}.rd .l1{font-size:19px}.rd .lv{font-size:17px}.lfb{font-size:17px}.chip{font-size:16px}}
+.qbox{margin:0 0 16px}.qbox label{display:block;font-size:22px;font-weight:600;margin-bottom:6px}
+.qbox .row2{display:flex;gap:10px;flex-wrap:wrap}.qbox input{flex:1;min-width:240px;font:400 26px Mitr;border:3px solid var(--line);border-radius:16px;padding:12px 18px}
+.qbox input.qh{-webkit-text-security:disc;text-security:disc}.qbox .chip{height:64px}
+.ov3{background:#FFF8EA;border:3px solid #E9C77B;border-left:10px solid var(--red);border-radius:22px;padding:18px 26px;margin:22px 0 8px}
+.ov3 h3{margin:0 0 6px;font-size:30px;color:var(--red)}.ov3 .q{font-size:24px;font-weight:600;margin-bottom:6px}.ov3 .q small{display:block;font-size:17px;color:var(--mute);font-weight:300}.ov3 .q i{font-style:normal;color:var(--mute)}
+.ov3 p{font-size:26px;line-height:1.6;margin:6px 0}.ov3 .dd{font-size:23px;color:#6B4F1D;font-weight:600;background:#fff;border-radius:12px;padding:8px 14px;margin-top:8px}
+@media (max-width:760px){.qbox label{font-size:17px}.qbox input{font-size:19px;min-width:0}.qbox .chip{height:48px}.ov3{padding:12px 14px}.ov3 h3{font-size:21px}.ov3 .q{font-size:17px}.ov3 p{font-size:18px}.ov3 .dd{font-size:16px}}
+/* ใบดวงเลเวล 1–10 + ทิศทาง + ฤกษ์ยาม (17 ธ.ค. 69) · มือถือ 390 ก่อน · พื้นครีม #FAF8F4 กล่องขาวกรอบ #E3DDD5 มุม 12 ตัวหลักแดงเลือดหมู #8E1B22 · Kanit หัว + Sarabun เนื้อ */
+.v2{--r:#8E1B22;--bg:#FAF8F4;--bd:#E3DDD5;background:var(--bg);font-family:Sarabun,'Noto Sans Thai',sans-serif;color:#1D1D1F;font-size:16px;line-height:1.55;max-width:760px;margin:0 auto;padding:12px 10px 40px;border-radius:12px}
+.v2 h2,.v2 h3,.v2 h4,.v2 .kn{font-family:Kanit,Mitr,sans-serif}
+.v2 .bx{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:10px 0}
+.v2 .bx small{display:block;color:#6E6E73;font-size:13px}
+.v2 .bx .big{font:600 22px Kanit,Mitr,sans-serif;color:var(--r);line-height:1.25}
+.v2 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.v2 .pair .bx{margin:0}
+.v2 .top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:15px;color:#3b3b3b;margin:4px 2px 10px}.v2 .top b{font:600 18px Kanit,Mitr,sans-serif}
+.v2 .lvbar{display:flex;gap:4px;margin:6px 0}.v2 .lvbar i{flex:1;height:28px;border-radius:6px;background:#E6E3DF;color:#9a958f;font:600 14px Kanit,sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center}
+.v2 .lvbar i.on{background:var(--r);color:#fff}.v2 .lvbar i.cur{outline:3px solid #1D1D1F;outline-offset:1px}
+.v2 .adm{display:inline-block;background:#1D1D1F;color:#F3D27A;border-radius:99px;padding:1px 12px;font:600 13px Kanit,sans-serif}
+.v2 .lvh{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0 0;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
+.v2 .lvh .no{flex:0 0 34px;height:34px;border-radius:99px;background:var(--r);color:#fff;font:600 17px Kanit,sans-serif;display:flex;align-items:center;justify-content:center}
+.v2 .lvh .nm{flex:1;min-width:0}.v2 .lvh .nm b{font:600 17px Kanit,Mitr,sans-serif;display:block}.v2 .lvh .nm span{font-size:14px;color:#5F5B55;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v2 .lvh .pk{font:600 12px Kanit,sans-serif;border:1px solid var(--bd);border-radius:8px;padding:0 7px;color:#6E6E73;white-space:nowrap}.v2 .lvh .ch{color:#9a958f;font-size:20px}
+.v2 .lvb{border:1px solid var(--bd);border-top:0;border-radius:0 0 12px 12px;background:#FFFEFC;padding:4px 12px 12px;margin-top:-4px}
+.v2 .lb{display:inline-block;font:600 13px Kanit,sans-serif;border:1.5px solid var(--c);color:var(--c);border-radius:99px;padding:0 9px;white-space:nowrap}
+.v2 .sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #0003;vertical-align:-2px;margin-right:4px}
+.v2 .ln{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--bd);font-size:15px}.v2 .ln:last-child{border:0}.v2 .ln b{flex:0 0 66px;font:600 15px Kanit,sans-serif}
+.v2 .ln em{font-style:normal;color:#5F5B55;font-size:13.5px;display:block}
+.v2 .sc4{display:flex;align-items:center;gap:8px;margin:6px 0}.v2 .sc4 b{flex:0 0 62px;font:600 15px Kanit,sans-serif}.v2 .sc4 .tr{flex:0 0 96px;display:flex;gap:3px}.v2 .sc4 .tr i{flex:1;height:12px;border-radius:3px;background:#E6E3DF}.v2 .sc4 .tr i.f{background:var(--r)}.v2 .sc4 span{font-size:13.5px;color:#5F5B55;flex:1;min-width:0}
+.v2 .gl{border:3px solid var(--r);border-radius:12px;background:#fff;padding:10px 12px;margin:8px 0}
+.v2 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.v2 .cp{font:600 15px Kanit,sans-serif;border:2px solid #D8D4CE;background:#fff;border-radius:99px;padding:3px 14px;cursor:pointer;color:#1D1D1F}.v2 .cp.on{background:var(--r);border-color:var(--r);color:#fff}
+.v2 .why{background:#F1EFEC;border-radius:8px;padding:6px 10px;font-size:13.5px;color:#4a4742;margin:6px 0}
+.v2 table{width:100%;border-collapse:collapse;font-size:14px}.v2 th,.v2 td{border-bottom:1px solid var(--bd);padding:5px 4px;text-align:left;vertical-align:top}.v2 th{font:600 13px Kanit,sans-serif;color:#6E6E73}
+.v2 .lk2{border:2px dashed #C9C3BA;border-radius:12px;padding:10px 12px;margin:10px 0;color:#6E6E73;font-size:14px}
+.v2 .gold{background:#F7ECCB;border:1px solid #E9C77B;border-radius:12px;padding:9px 12px;margin:10px 0;display:flex;gap:10px;align-items:center;font:600 15px Kanit,sans-serif;color:#6B4F1D;cursor:pointer;width:100%;text-align:left}
+.v2 .one{background:#1D1D1F;color:#F3D27A;border-radius:12px;padding:12px 14px;margin:10px 0;font:600 17px Kanit,Mitr,sans-serif;line-height:1.4}.v2 .one small{display:block;color:#d9cfae;font:400 13px Sarabun,sans-serif;margin-top:4px}
+.v2 .rec{border:2px solid var(--r);border-radius:12px;background:#fff;padding:9px 12px;margin:8px 0}.v2 .rec h4{margin:0;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.v2 .rec p{margin:3px 0 0;font-size:15px}.v2 .rec small{color:#6E6E73;font-size:13px}
+.v2 .btns{display:flex;gap:8px;margin:10px 0}.v2 .btns button{flex:1;font:600 15px Kanit,sans-serif;border-radius:12px;padding:10px 6px;cursor:pointer}.v2 .btns .red{background:var(--r);color:#fff;border:2px solid var(--r)}.v2 .btns .out{background:#fff;color:var(--r);border:2px solid var(--r)}
+.v2 .mid{font-size:13px;color:#6E6E73}
+/* เข็มทิศ */
+.v2 .cg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.v2 .cg>div{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:6px 6px 8px;font-size:12.5px;min-height:112px;line-height:1.35}
+.v2 .cg b.kn{display:block;font-size:14px;line-height:1.2;margin-bottom:3px}.v2 .cg .hl{outline:3px solid var(--r)}.v2 .cg .ct{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#FFF3F0}
+.v2 .yb{display:inline-block;background:#FDE8E8;color:#B3261E;border-radius:6px;padding:0 5px;font-size:11.5px;margin:2px 2px 0 0}
+/* ปฏิทินฤกษ์ */
+.v2 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}.v2 .cal .h{font:600 12px Kanit,sans-serif;text-align:center;color:#6E6E73}
+.v2 .cal button{font:inherit;border:2px solid transparent;border-radius:8px;padding:3px 0;min-height:48px;background:#fff;cursor:pointer;color:#1D1D1F;text-align:center}
+.v2 .cal button b{display:block;font:600 15px Kanit,sans-serif;line-height:1.1}.v2 .cal button span{display:block;font-size:9.5px;line-height:1.15;padding:0 1px}
+.v2 .cal .g1{background:#D8EEDD}.v2 .cal .g2{background:#EAF4E4}.v2 .cal .a1{background:#FCEBCF}.v2 .cal .r1{background:#F9D9D6}.v2 .cal .n0{background:#F1EFEC}
+.v2 .cal .wok{border-color:#1565C0}.v2 .cal .wno{border:2px dashed #1565C0}.v2 .cal .sel{box-shadow:0 0 0 3px var(--r)}.v2 .cal .em{visibility:hidden}
+.v2 .hrs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.v2 .hrs div{border-radius:8px;padding:3px 2px;text-align:center;font-size:12px;background:#F1EFEC}.v2 .hrs .ok{background:#D8EEDD}.v2 .hrs .bd{background:#F9D9D6}
+.v2 .leg{font-size:12.5px;color:#6E6E73;margin:4px 0}.v2 .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 3px 0 8px}
+.v2 .tgl{position:fixed;inset:0;background:#0007;z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}.v2 .tgl .bx{max-width:420px;width:100%}
+.v2 input,.v2 textarea{font:inherit;border:2px solid var(--bd);border-radius:10px;padding:8px 10px;width:100%;margin:4px 0 8px}
+@media (max-width:420px){.v2 .pair{grid-template-columns:1fr}.v2 .lvh .nm span{white-space:normal}}
+@media print{.v2{max-width:none;padding:0}.v2 .lvb{display:block!important}.v2 .lvh .ch,.v2 .gold,.v2 .btns,.v2 .chips.no-print,.v2 .tgl{display:none!important}.v2 .lvb,.v2 .bx,.v2 .rec{break-inside:avoid}}
+/* กันล้นจอมือถือ */
+main:has(.v2){padding:8px 6px 40px!important}
+.v2,.v2 *{min-width:0;box-sizing:border-box}.v2{width:100%;overflow-x:hidden;overflow-wrap:anywhere}
+.v2 .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:760px){.tabs{padding:10px 6px 0!important;gap:2px!important}.tabs button{font-size:16px!important;padding:8px 8px 10px!important}.hd{padding:12px 14px!important}.hd .t b{font-size:22px!important}.hd .t span{font-size:13px!important}.hd .who b{font-size:20px!important}.hd .who span{font-size:12px!important}}
+@media print{.hd,.tabs,.askfab,.askpan{display:none!important}body,#app{background:#fff!important}@page{size:A4;margin:10mm}main:has(.v2){padding:0!important}.v2 .btns,.v2 button.cp,.v2 .chips,.v2 .gold,.v2 .lvh .ch,.v2 .lvbar+div{display:none!important}.v2 .lvh{break-after:avoid}}
+@media print{.v2 .lvb{break-inside:auto}.v2 .lvbar i.cur{outline:0}.v2 details{display:none}}
+
+/* ===== v2 พรีวิว (18 ธ.ค. 69) · แนว Apple/มินิมอล · Kanit ตัวเนื้อ ≥16px · ช่องไฟกว้าง · การ์ดละ 1 เรื่อง แตะเพื่อเปิดลึก · พาสเทลเป็นจุดเน้นเท่านั้น ===== */
+.v3{--r:#8E1B22;--ink:#1D1D1F;--mute:#6E6E73;--bd:#ECE8E2;--bg:#FBFAF8;--g1:#6FBF8B;--g2:#B9DCC4;--a1:#F2B873;--r1:#E58E86;
+  font:400 16.5px/1.75 Kanit,'Noto Sans Thai',sans-serif;color:var(--ink);background:var(--bg);max-width:680px;margin:0 auto;padding:28px 18px 64px;border-radius:0;letter-spacing:.005em}
+.v3,.v3 *{box-sizing:border-box}
+.v3 h1,.v3 h2,.v3 h3,.v3 h4{font-family:Kanit,sans-serif;margin:0;color:var(--ink)}
+.v3 .hd3{display:flex;align-items:center;gap:12px;margin:4px 0 6px}.v3 .hd3 h1{font:600 34px/1.2 Kanit,sans-serif;letter-spacing:-.01em}
+.v3 .adm{font:500 13px Kanit,sans-serif;color:#8a6d1f;background:#F7ECCB;border-radius:99px;padding:2px 12px}
+.v3 .top{font:400 16px/1.6 Kanit,sans-serif;color:var(--mute);gap:2px 14px;margin:0 0 22px}.v3 .top b{font:500 16px Kanit,sans-serif;color:var(--ink)}
+.v3 .mid{font-size:14.5px;color:var(--mute);line-height:1.65}
+/* ปุ่มเลเวล 5 ปุ่ม · เปิดทีละปุ่ม */
+.v3 .nv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 30px}
+.v3 .nv button{background:none;border:0;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:8px;font:inherit;color:var(--mute);cursor:pointer;min-height:44px}
+.v3 .nv button i{width:52px;height:52px;border-radius:50%;background:#fff;border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font:500 20px Kanit,sans-serif;font-style:normal;color:var(--ink);box-shadow:0 1px 2px #0000000a;transition:.18s}
+.v3 .nv button span{font:500 15px/1.2 Kanit,sans-serif}
+.v3 .nv button.on i{background:var(--r);border-color:var(--r);color:#fff;box-shadow:0 6px 18px #8e1b2238}.v3 .nv button.on span{color:var(--r)}
+/* หัวเลเวล */
+.v3 .pn3{margin:0 0 8px}.v3 .pn3 h2{font:600 28px/1.3 Kanit,sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
+.v3 .pn3 h2 span{flex:0 0 34px;height:34px;border-radius:50%;background:var(--r);color:#fff;font:500 17px Kanit,sans-serif;display:flex;align-items:center;justify-content:center}
+.v3 .sub{margin:4px 0 20px 46px;color:var(--mute);font-size:16px}
+.v3 .lead{font:400 18px/1.85 Kanit,sans-serif;margin:0 0 24px}.v3 .lead b{font-weight:600}
+.v3 .ktg{display:inline-block;font:500 12.5px/1.5 Kanit,sans-serif;color:#7a5560;background:#F7EEF0;border-radius:6px;padding:0 8px;vertical-align:1px;white-space:nowrap}
+.v3 .chipline{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.v3 .chipline>span{background:#fff;border:1px solid var(--bd);border-radius:99px;padding:3px 14px;font-size:15.5px}
+/* การ์ด 1 เรื่อง แตะเพื่อเปิดลึก */
+.v3 .kcd{background:#fff;border:1px solid var(--bd);border-radius:22px;margin:0 0 14px;box-shadow:0 1px 2px #0000000a;overflow:hidden}
+.v3 .kcd>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:20px 22px;cursor:pointer;min-height:64px}.v3 .kcd>summary::-webkit-details-marker{display:none}
+.v3 .cs{flex:1;min-width:0;display:block}.v3 .cs b{display:block;font:500 18.5px/1.4 Kanit,sans-serif}.v3 .cs>span{display:block;color:var(--mute);font-size:16px;margin-top:2px}
+.v3 .cs .mt{display:inline;font:500 13px Kanit,sans-serif;color:var(--r);background:#FBEDEE;border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:2px}
+.v3 .chv{flex:0 0 10px;height:10px;border-right:2px solid #B4AEA6;border-bottom:2px solid #B4AEA6;transform:rotate(45deg);transition:.2s;margin-right:4px}.v3 details[open]>summary .chv{transform:rotate(-135deg)}
+.v3 .cb{padding:2px 22px 22px;border-top:1px solid var(--bd)}.v3 .cb>*:first-child{margin-top:16px}
+.v3 .cb h4,.v3 .cd2 h4{font:500 16px Kanit,sans-serif;margin:18px 0 6px}
+.v3 .cb p{margin:10px 0}.v3 .warn{color:#9a5b0f}.v3 .bad{color:#B3261E}
+.v3 .kit{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #F3F0EB;font-size:16.5px;align-items:flex-start}.v3 .kit:last-child{border-bottom:0}
+.v3 .kit>.ktg{flex:0 0 auto;margin-top:3px;min-width:46px;text-align:center}.v3 .kit>div{flex:1;min-width:0}.v3 .kit small{display:block;color:var(--mute);font-size:15px;margin-top:3px;line-height:1.65}.v3 .kit b{font-weight:500}
+.v3 .sc4{display:flex;align-items:center;gap:12px;margin:2px 0 10px}.v3 .sc4 .tr{display:flex;gap:4px;flex:0 0 130px}.v3 .sc4 .tr i{flex:1;height:8px;border-radius:99px;background:#EEEBE6}.v3 .sc4 .tr i.f{background:var(--r)}.v3 .sc4 span{color:var(--mute);font-size:15px}
+.v3 .lb{font:500 13px Kanit,sans-serif;border:0;color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);padding:1px 11px;border-radius:99px}
+/* ไทม์ไลน์ */
+.v3 .kstg{margin:30px 0 8px}.v3 .kstg h3{font:600 20px Kanit,sans-serif;margin:0 0 12px;color:var(--r)}
+.v3 .ktl{position:relative;padding-left:22px;border-left:2px solid #EADFE0;margin-left:6px}
+.v3 .ev{position:relative;margin:0 0 10px;background:#fff;border:1px solid var(--bd);border-radius:18px}.v3 .ev::before{content:"";position:absolute;left:-31px;top:24px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #D9A8AE}
+.v3 .ev>summary{list-style:none;cursor:pointer;display:flex;gap:14px;padding:14px 16px;align-items:flex-start;min-height:56px}.v3 .ev>summary::-webkit-details-marker{display:none}
+.v3 .ev .yr{flex:0 0 92px;font:500 15px/1.4 Kanit,sans-serif;color:var(--r)}.v3 .ev .yr small{display:block;color:var(--mute);font-weight:400;font-size:13.5px}
+.v3 .ev .tt{flex:1;min-width:0}.v3 .ev .tt b{display:block;font:500 16.5px/1.5 Kanit,sans-serif}.v3 .ev .mt{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-items:center}
+.v3 .evb{padding:0 16px 16px 122px}.v3 .tak{margin:0 0 8px;font:500 17px/1.7 Kanit,sans-serif;color:var(--ink)}.v3 .src{margin:0;font-size:15px;color:var(--mute);line-height:1.8}
+.v3 .hero{background:linear-gradient(180deg,#FFF9F3,#fff);border:1px solid #F1DFCB;border-radius:22px;padding:18px 22px;margin:0 0 8px}.v3 .hero>b{display:block;font:600 19px Kanit,sans-serif;color:#8a5a14;margin-bottom:4px}
+/* กรอบ สำหรับหมอดู */
+.v3 .kdr{border:1.5px dashed #D9A66B;background:#FFF9F1;border-radius:18px;padding:16px 18px;margin:16px 0}.v3 .kdr .drt{display:inline-block;font:600 13px Kanit,sans-serif;color:#fff;background:#B5702A;border-radius:99px;padding:1px 12px}.v3 .kdr .drs{font-size:14.5px;color:#7a5a2e;margin:6px 0 4px}.v3 .kdr .ev{background:#fff}
+.v3 .cd2{background:#fff;border:1px solid var(--bd);border-radius:22px;padding:22px;margin:0 0 14px}.v3 .cd2 h3{font:600 22px/1.4 Kanit,sans-serif;margin-bottom:8px}
+/* ปุ่ม ชิป ตาราง */
+.v3 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.v3 .cp{font:500 15.5px Kanit,sans-serif;border:1px solid #DAD5CD;background:#fff;border-radius:99px;padding:6px 18px;min-height:40px;cursor:pointer;color:var(--ink)}.v3 .cp.on{background:var(--r);border-color:var(--r);color:#fff}
+.v3 .chips.hs{flex-wrap:nowrap;overflow-x:auto;margin:14px -18px 18px;padding:0 18px;scrollbar-width:none}.v3 .chips.hs::-webkit-scrollbar{display:none}.v3 .chips.hs .cp{flex:0 0 auto}
+.v3 table{width:100%;border-collapse:collapse;font-size:15.5px}.v3 th,.v3 td{padding:10px 6px;border-bottom:1px solid #F3F0EB;text-align:left}.v3 th{font:500 13.5px Kanit,sans-serif;color:var(--mute)}
+.v3 .why{background:#F4F1EC;border-radius:16px;padding:14px 18px;font-size:14.5px;color:#55514b;margin:20px 0;line-height:1.7}
+.v3 .gold{background:#FBF3DD;border:1px solid #EAD6A0;border-radius:18px;padding:14px 18px;margin:18px 0;display:flex;gap:10px;font:500 16px Kanit,sans-serif;color:#6B4F1D;cursor:pointer;width:100%;text-align:left;min-height:52px;align-items:center}
+.v3 .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 8px}.v3 .btns button{font:500 17px Kanit,sans-serif;border-radius:16px;padding:15px 8px;cursor:pointer;min-height:54px}.v3 .btns .red{background:var(--r);color:#fff;border:1.5px solid var(--r)}.v3 .btns .out{background:#fff;color:var(--r);border:1.5px solid var(--r)}
+.v3 .sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #0002;vertical-align:-1px;margin-right:5px}
+.v3 .ft{font-size:13.5px;color:#908b84;line-height:1.7;margin-top:30px;text-align:center}
+.v3 .bx{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:18px 20px;margin:0 0 14px}.v3 .bx small{color:var(--mute);font-size:14.5px}.v3 .bx .big{font:600 22px Kanit,sans-serif;color:var(--r)}
+.v3 .ln{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #F3F0EB;font-size:16px;align-items:baseline}.v3 .ln b{flex:0 0 70px;font:500 15.5px Kanit,sans-serif}.v3 .ln em{display:block;font-style:normal;color:var(--mute);font-size:14.5px}
+.v3 .cg{gap:8px}.v3 .cg>div{border-radius:16px;font-size:14px;padding:10px;min-height:120px}
+/* ===== ปฏิทินฤกษ์ ทรง iPhone ===== */
+.v3 .cn{display:flex;align-items:center;gap:4px;margin:6px 0 14px}.v3 .cn .ti{flex:1;text-align:left;background:none;border:0;font:600 28px/1.2 Kanit,sans-serif;color:var(--ink);cursor:pointer;padding:6px 4px;letter-spacing:-.01em;min-height:44px}.v3 .cn .ti small{font-size:15px;color:var(--r);font-weight:500;margin-left:2px}
+.v3 .cn b.ti{cursor:default}
+.v3 .cn .ar{width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 0 0 1px var(--bd);font:400 30px/1 Kanit,sans-serif;color:var(--r);cursor:pointer;padding:0 0 4px}
+.v3 .cn .td{border:0;background:#FBEDEE;color:var(--r);font:500 15.5px Kanit,sans-serif;border-radius:99px;padding:0 18px;height:44px;cursor:pointer;margin-left:6px}
+.v3 .cal3{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 0;background:#fff;border:1px solid var(--bd);border-radius:22px;padding:14px 8px 10px}
+.v3 .cal3 .h{text-align:center;font:500 13.5px Kanit,sans-serif;color:var(--mute);padding-bottom:6px}
+.v3 .cal3 button{border:0;background:none;padding:0;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;cursor:pointer;font:inherit;color:var(--ink);position:relative}
+.v3 .cal3 button b{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 18px Kanit,sans-serif;margin-top:2px}
+.v3 .cal3 button i{width:7px;height:7px;border-radius:50%;background:transparent}
+.v3 .cal3 .g1 i{background:var(--g1)}.v3 .cal3 .g2 i{background:var(--g2)}.v3 .cal3 .a1 i{background:var(--a1)}.v3 .cal3 .r1 i{background:var(--r1)}
+.v3 .cal3 .tdy b{color:var(--r);font-weight:600}.v3 .cal3 .sel b{background:var(--r);color:#fff;font-weight:500}
+.v3 .cal3 .wok b{box-shadow:inset 0 0 0 2px #4F86C6}.v3 .cal3 .wno b{box-shadow:inset 0 0 0 2px #4F86C6;border-style:dashed}.v3 .cal3 .wno b{outline:2px dashed #4F86C6;outline-offset:-3px;box-shadow:none}.v3 .cal3 .sel.wok b,.v3 .cal3 .sel.wno b{box-shadow:0 0 0 2px #fff,0 0 0 4px #4F86C6}
+.v3 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:14px 4px}.v3 .leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.v3 .leg i.ring{background:#fff;border:2px solid #4F86C6;width:12px;height:12px;vertical-align:-2px}.v3 .leg i.ring.ds{border-style:dashed}
+.v3 .yg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 16px}
+.v3 .mt3{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:16px 10px 14px;min-height:112px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;font:inherit;color:var(--ink)}
+.v3 .mt3 b{font:500 19px Kanit,sans-serif}.v3 .mt3.cur b{color:var(--r)}.v3 .mt3 .gd{font:600 30px/1.2 Kanit,sans-serif;color:var(--r);margin-top:4px}.v3 .mt3 small{font-size:13.5px;color:var(--mute)}
+.v3 .mt3 .bar{display:block;width:70%;height:5px;border-radius:99px;background:#EFECE7;margin-top:8px;overflow:hidden}.v3 .mt3 .bar u{display:block;height:100%;background:var(--g1);border-radius:99px;text-decoration:none}
+.v3 .hrs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.v3 .hrs div{border-radius:12px;padding:6px 2px;text-align:center;font-size:14px;background:#F4F1EC}.v3 .hrs .ok{background:#DDF0E3}.v3 .hrs .bd{background:#F9DEDB}.v3 .hrs small{font-size:12px}
+.v3 .tgl{position:fixed;inset:0;background:#0007;z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}.v3 .tgl .bx{max-width:440px;width:100%}
+.v3 input,.v3 textarea{font:inherit;border:1px solid #D8D3CB;border-radius:12px;padding:10px 12px;width:100%;margin:4px 0 10px}
+@media (max-width:420px){.v3{padding:22px 14px 56px}.v3 .evb{padding-left:16px}.v3 .ev>summary{flex-direction:column;gap:4px}.v3 .ev .yr{flex:none}.v3 .nv button i{width:46px;height:46px}.v3 .hd3 h1{font-size:30px}.v3 .pn3 h2{font-size:25px}}
+/* พิมพ์ A4 / ส่งไฟล์ลูกค้า: ตัดกรอบหมอดู ปุ่ม และเมนู */
+.exporting .v3 .kdr,.exporting .v3 .btns,.exporting .v3 .nv{display:none!important}
+@media print{.v3 .kdr,.v3 .btns,.v3 .nv,.v3 .chips,.v3 .gold,.v3 button.cp,.v3 .chv{display:none!important}.v3{max-width:none;padding:0;background:#fff}.v3 .kcd,.v3 .ev,.v3 .hero{break-inside:avoid}.v3 details>.cb{display:block!important}.v3 .pn3{break-before:page}.v3 .pn3:first-of-type{break-before:auto}}
+
+/* รีเซ็ตสไตล์ summary/details เดิมของหน้า (ไม่เอา ＋/－ และตัวแดง 24px) */
+.v3 details{margin-top:0}.v3 summary{font-size:inherit;color:inherit;font-weight:inherit;padding:0;text-align:left}
+.v3 summary:before,.v3 details[open]>summary:before{content:none!important}
+.v3 .kdr .ev::before{display:none}.v3 .kdr .ev{margin:8px 0}
+
+
+.thc{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(92px,auto);gap:0;border:3px solid #961C24;border-radius:12px;background:#FFFDF8;margin:10px 0;overflow:hidden}
+.thc>div{border:1px solid #D9C9B8;padding:4px 6px;font-size:15px;line-height:1.3;position:relative}
+.thc .sg{font-size:12px;color:#8E8A84;display:block}.thc .lg{background:#FFF1DF}.thc .lg:after{content:"ลัคนา";position:absolute;right:6px;top:4px;font-size:12px;color:#961C24;font-weight:600}
+.thc .pl{display:inline-block;margin:1px 6px 1px 0;font-weight:600;color:#1D1D1F}.thc .pl small{font-weight:400;color:#6E6E73}
+.thc .ctr{grid-column:2/4;grid-row:2/4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff;font-size:17px}
+.thc .ctr b{color:#961C24;font-size:20px}
+.pc4 .yy{display:block;font-size:25px;line-height:1.25;color:#222;font-weight:600;margin:2px 0 8px}
+.h12 span{font-size:28px;color:#222}.h12 b{font-size:62px}.c7 div{font-size:25px;color:#333}.c7 b{font-size:54px}
+.lg2{height:260px}.lg2 div{font-size:24px;color:#333}
+.lk{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-top:16px}.lk div{border:3px solid;border-radius:16px;text-align:center;padding:6px 0 8px;background:#FFFDF8;font-size:23px;color:#333;line-height:1.25}
+.lk em{display:block;font-style:normal;font-size:21px;font-weight:600;line-height:1.2;margin:0 0 6px}
+.lk b{display:block;font-family:'Noto Serif SC',serif;font-size:46px;line-height:1.05}.lk span{display:block;font-size:22px;color:#555}
+.tl{top:1370px!important}
+.pil .yy{display:block;font-size:12px;line-height:1.25;color:#5F5B55;margin:0 0 4px;font-weight:400}
+/* ปุ่ม + แผง "ถามเสี่ยว" (15 ธ.ค. 69) */
+.askfab{position:fixed;right:16px;bottom:16px;z-index:70;background:var(--red);color:#fff;border:0;border-radius:99px;padding:14px 22px;font:600 20px Mitr;box-shadow:0 6px 18px #0005;cursor:pointer}
+.askpan{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--cream);border-top:4px solid var(--red);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px #0004;max-height:86vh;display:flex;flex-direction:column;max-width:900px;margin:0 auto}
+.askpan .ah{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:2px solid var(--line)}.askpan .ah b{font-size:24px;flex:1}
+.askpan .ab2{overflow:auto;padding:12px 18px;flex:1}
+.askpan .af{padding:10px 18px 16px;border-top:2px solid var(--line);background:#fff}
+.askpan textarea{width:100%;min-height:76px;font:400 22px Mitr;border:3px solid var(--line);border-radius:14px;padding:10px 14px;resize:vertical;box-sizing:border-box}
+.askpan .af .r2{display:flex;gap:10px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.qa{border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:14px;background:#fff}
+.qa .qq{font-size:22px;font-weight:600}.qa .qq small{display:block;font-size:16px;color:var(--mute);font-weight:300}
+.qa .as{margin-top:8px;padding:8px 12px;border-left:6px solid #D8D4CE;border-radius:4px;font-size:20px;line-height:1.5;background:#FBF9F6}
+.qa .as h5{margin:0 0 2px;font-size:19px;color:var(--red)}.qa .as.g{border-color:#1B6E35}.qa .as.o{border-color:#B45309}.qa .as.m{border-color:#8E8A84}
+.qa .as .sm2{font-size:16px;color:var(--mute);font-weight:300}.qa .wt{font-size:18px;color:#B45309}
+@media (max-width:760px){.askfab{font-size:17px;padding:12px 18px}.askpan .ah b{font-size:20px}.askpan textarea{font-size:18px}.qa .qq{font-size:18px}.qa .as{font-size:17px}}
+
+/* พิมพ์/บันทึก PDF A4 (เฟส 3) */
+@media print{@page{size:A4;margin:10mm}.tabs,.askfab,.askpan,.shr,.rdt,.lfb,.tgt,.penbar,.pencv{display:none!important}.hd{padding:10px 18px!important}.hd .t b{font-size:26px!important}.hd .who b{font-size:20px!important}body{background:#fff!important}details{display:block}details>summary{display:none}details>*{display:block!important}.rd,.row{break-inside:avoid}main{padding:0 8px!important}}
+.shr{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 6px}
+</style>
+
+</head><body><div id="app" style="display:none">
+<div class="hd"><div class="t"><b>ผลดวง · เก่งและเฮงได้</b><span>ผลดวงรายบุคคล · ชั้นทดลอง · In Your Head</span></div><div class="who" id="who"></div></div>
+<div class="tabs" id="tabs"></div>
+<main id="main"></main></div>
+<div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797590658";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script src="js/config.js"></script><script src="js/sb.js"></script>
+<script type="text/plain" id="mainjs">
+const D=window.__D;
+const P=new URLSearchParams(location.search);
+const TN=n=>String(n).replace(/\d/g,d=>'๐๑๒๓๔๕๖๗๘๙'[d]);
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TABS=[['wz','WZ'],['ov','ภาพรวม'],['dir','ทิศทาง'],['day','ฤกษ์ยาม'],['card','เปิดไพ่ 3 ใบ']];   // 17 ธ.ค. 69: ดวงจีน/ดวงไทย/แผนที่นำทาง ย้ายเข้ากล่องในภาพรวม (ฟังก์ชันเดิมยังอยู่)
+let tab=P.get('tab')||'wz', picks=(P.get('cards')||'').split(/[ ,]+/).map(Number).filter(n=>n>=1&&n<=67).slice(0,3).map(n=>n-1), cerr='';
+if(new Set(picks).size<picks.length)picks=[];
+const TOP=D.topics, M=D.meta;
+const cls=s=>s>=3.5?'g':s<=2.5?'o':'m';
+const word=s=>s>=3.5?'ไปทางดี':s<=2.5?'ต้องระวัง':'ได้ แต่มีเงื่อนไข';
+const to5=x=>Math.round(Math.max(1,Math.min(5,3+x))*10)/10;
+const dirOf=x=>x>0.2?1:x<-0.2?-1:0;
+function bar(s){let h='';for(let i=1;i<=5;i++)h+=`<i class="${s>=i-0.25?'f':''}"></i>`;return `<div class="bar">${h}</div>`}
+/* ---------- ไพ่ ๓ ใบ (คำนวณเหมือน ask_engine.tri) ---------- */
+const W3=[['ใบที่ ๑ · คำตอบหลัก',.5],['ใบที่ ๒ · ความในใจ',.2],['ใบที่ ๓ · สรุป + คำแนะนำ',.3]];
+/* สุ่มไพ่ใต้เลข 1–67: crypto.getRandomValues + Fisher–Yates · ไม่ใช้ดวง/วันเกิดเป็น seed · สับใหม่ตอนเปิดหน้าและทุกครั้งที่กด "สับไพ่ จับใหม่" */
+function shuffleDeck(){const n=D.deck.length,o=Array.from({length:n},(_,i)=>i),r=new Uint32Array(n);crypto.getRandomValues(r);
+  for(let i=n-1;i>0;i--){const j=r[i]%(i+1);[o[i],o[j]]=[o[j],o[i]]}return o}
+let ord=shuffleDeck(), shuffling=false;
+const cardAt=i=>D.deck[ord[i]];
+function tri(tk){
+  const cs=picks.map((p,k)=>{const c=cardAt(p),s=c.s[tk];return {...c,pos:W3[k][0],w:W3[k][1],sv:s,s5:to5(s),tl:s>=.35?'+':s<=-.35?'-':'~'}});
+  const tot=cs.reduce((a,c)=>a+c.sv*c.w,0),v=tot>=.35?'บวก':tot<=-.35?'ลบ':'กลาง',[c1,c2,c3]=cs;
+  const story=[`คำตอบหลัก (${c1.name}): ${c1.key}`,`ในใจผู้ถาม (${c2.name}): ${c2.key}`+(c2.tl=='-'?' · ใจยังกังวล':''),`บทสรุป (${c3.name}): ${c3.key}`];
+  if(c1.tl=='+'&&c3.tl=='-')story.push('เริ่มดี แต่ใบสรุปเตือน → อย่าประมาท ทำตามคำแนะนำใบ ๓');
+  else if(c1.tl=='-'&&c3.tl=='+')story.push('ตอนนี้ติดขัด แต่ปลายทางคลี่คลาย → อดทนอีกนิด');
+  else if(c1.tl=='+'&&c3.tl=='+')story.push('ใบหลักและใบสรุปดีทั้งคู่ → ไปต่อได้เต็มที่');
+  else if(c1.tl=='-'&&c3.tl=='-')story.push('ใบหลักและใบสรุประวังทั้งคู่ → ชะลอ/ตั้งรับก่อน');
+  const low=[...cs].sort((a,b)=>a.sv-b.sv)[0];
+  return {cs,score:to5(tot),verdict:v,dir:v=='บวก'?1:v=='ลบ'?-1:0,story,c1,c3,low};
+}
+function clarity(dirs){
+  if(!dirs.length)return 'ยังไม่ได้เปิดไพ่';if(dirs.length==1)return 'ค่อนข้างชัด';
+  const top=Math.max(...[1,0,-1].map(v=>dirs.filter(d=>d==v).length));
+  return top==dirs.length?'ชัดมาก':top>dirs.length/2?'ชัด':'ค่อนข้างชัด'}
+/* ---------- ส่วนประกอบ ---------- */
+function item(i){return `<div class="it"><i class="${i.tone=='+'?'p':i.tone=='-'?'n':'z'}"></i><div>${E(i.t)}<small>${E(i.so)}</small></div></div>`}
+function rowHtml(name,score,head,ans,doTx,avTx,moreHtml,ansRaw){
+  return `<div class="row ${cls(score)}"><div class="k"><h3>${E(name)}</h3><div class="sc"><b>${score}</b><small>/ 5</small></div>${bar(score)}<div class="hw">${E(head)}</div></div>
+<div class="v">${ansRaw?ansRaw:(ans?`<p class="ans">${E(ans)}</p>`:'')}<div class="pt do"><em>ควรทำ</em><span>${E(doTx)}</span></div><div class="pt av"><em>ระวัง</em><span>${E(avTx)}</span></div>
+${moreHtml?`<details><summary>รายละเอียด</summary><div class="more">${moreHtml}</div></details>`:''}</div></div>`}
+function blk(t,body){return `<details><summary>${t}</summary><div class="ob">${body}</div></details>`}
+const chips=(a,c='')=>a.map(x=>`<span class="ch ${c}">${E(x)}</span>`).join('');
+/* ---------- แท็บจีน ---------- */
+function tCN(){
+  const o=D.cn_other,y=o.year;
+  let h=`<p class="intro">ผังปาจื้อ · วัยจร · ปีจร · อ่านจากวันเกิดคุณ${E(M.nick)} · แต่ละหัวข้อมีคำตอบ 1 บรรทัด ข้อควรทำ และข้อระวัง</p>`;
+  h+=TOP.map(t=>rowHtml(t.name,t.cn.score,t.cn.head,'',t.cn.do,t.cn.avoid,t.cn.more.map(item).join(''))).join('');
+  h+=`<h2 class="ot">อื่นๆ ที่น่าสนใจ</h2><p class="blur">กดเปิดดูทีละเรื่อง</p><div class="ots">`;
+  h+=blk('ผังปาจื้อ 4 เสา',`<div class="pil">${o.pillars.map(p=>`<div><span>เสา${E(p.k)}</span><b>${p.k=='ยาม'&&hideT?'?':E(p.gz[0])}</b><b>${p.k=='ยาม'&&hideT?'?':E(p.gz[1]||'')}</b></div>`).join('')}</div><div>ตัวเรา ${E(o.dm)} · ${o.strong?'ดวงแข็ง':'ดวงอ่อน ต้องมีคนหนุน'}</div><div class="rw">ธาตุช่วย ${chips(o.fav,'g')}</div>`);
+  h+=blk(`ปี ${TN(y.be)} (${E(y.gz||'')})`,`<div>${E(y.head||'')}</div><div class="sm" style="margin-top:6px">${E(y.cn_line||'')}</div>${(y.rules||[]).map(r=>`<div class="it"><i class="z"></i><div>${E(r)}</div></div>`).join('')}${y.mas?`<div class="sm" style="margin-top:8px">${E(y.mas)}</div>`:''}`);
+  h+=blk('วัยจร 10 ปี',`<div class="rw">${o.luck.map(l=>`<span class="ch ${l.good?'g':''} ${l.now?'now':''}">อายุ ${E(l.age)} ${E(l.gz)}${l.now?' ← ตอนนี้':''}</span>`).join('')}</div><div class="sm">กรอบเขียว = วัยจรธาตุช่วย · กรอบแดง = ช่วงตอนนี้ (อายุจีน ${M.age_cn})</div>`);
+  h+=blk('เลขมงคล',`${Object.entries(o.nums.best).map(([k,v])=>`<div class="rw"><span class="sm">${k} หลัก</span>${chips(v,'g')}</div>`).join('')}<div class="rw"><span class="sm">เลขเลี่ยง</span>${chips(o.nums.bad,'r')}</div><div class="sm">${E(o.nums.phone)}</div>`);
+  h+=blk('สีมงคล',`<div class="rw"><span class="sm">ดีทั้งไทยและจีน</span>${chips(o.colors.both.map(x=>x.c),'g')}</div><div class="rw"><span class="sm">เลี่ยง</span>${chips(o.colors.clash,'r')}</div><div class="sm">ธาตุช่วย ${E(o.colors.fav.join(' · '))}</div>`);
+  h+=blk('ทิศมงคล + ฮวงจุ้ย',`${o.dirs.map(d=>`<div class="it"><i class="${d.both?'p':'z'}"></i><div>${E(d.th)} ${d.both?'✓ ดีทั้งไทยและจีน':''}<small>${E(d.cn)}</small></div></div>`).join('')}${o.feng?`<div class="sm" style="margin-top:8px">${E(o.feng)}</div>`:''}`);
+  h+=blk('อาชีพที่ถูกดวง',`${o.career.top.map(x=>`<div class="it"><i class="p"></i><div>${E(x)}</div></div>`).join('')}<div class="it"><i class="n"></i><div>ไม่ควรแตะ: ${E(o.career.avoid)}</div></div>`);
+  h+='</div>';
+  return h+foot('ดวงจีนรายหัวข้อ = ชั้นทดลอง จนกว่าจะผ่านดวงคนอื่น 5 ดวง');
+}
+/* ---------- แท็บไทย ---------- */
+function tTH(){
+  const o=D.th_other,y=o.year;
+  let h=`<p class="intro">โหราศาสตร์ไทย · กราฟชีวิต 12 ฐาน · เลข ๗ ฐาน · ดาวจร · คำของเราเอง</p>`+thChart(o);
+  h+=TOP.map(t=>{const x=t.th;const more=x.more.map(item).join('')+x.levels.map(l=>`<div class="lvh">${E(l.title)}</div><div class="sm" style="font-size:20px;color:#444">${E(l.text)}</div>`).join('');
+    return rowHtml(t.name,x.score,x.head,'',x.do,x.avoid,more)}).join('');
+  h+=`<h2 class="ot">อื่นๆ ที่น่าสนใจ</h2><p class="blur">กดเปิดดูทีละเรื่อง</p><div class="ots">`;
+  h+=blk('ตัวตนจากวันเกิด',`<div>เกิดวัน${E(o.thday)} · ปี${E(M.zodiac)} · ${E(o.animal)}</div>${o.traits.map(x=>`<div class="it"><i class="z"></i><div>${E(x.src.replace('ไทย · ',''))}<small>${E(x.txt)}</small></div></div>`).join('')}`);
+  h+=blk('ใบสรุปชีวิต',`<div>${E(o.theme)}</div>`);
+  h+=blk(`ดาวจรไทย ปี ${TN(y.be)}`,`${o.lagna&&!hideT?`<div class="sm">ลัคนา${E(o.lagna)}</div>`:''}<div style="margin-top:6px">${E(y.th_line||'')}</div>`);
+  h+=blk('เลข ๗ ฐาน',`<div class="rw">${o.cols.map(c=>`<span class="ch ${c.bad?'r':(c.level=='แรง'||c.level=='ดี')?'g':''}">ฐาน ${TN(c.i+1)} · ${c.sum}${c.name?' '+E(c.name):''}</span>`).join('')}</div><div class="sm">${E(y.ph_line||'')}</div>`);
+  h+=blk('กราฟชีวิต 12 ฐาน',`<div class="rw">${o.houses.map(x=>`<span class="ch ${x.tone=='+'?'g':x.tone=='-'?'r':''}">${E(x.house)} · ${E(x.card)}</span>`).join('')}</div>`);
+  h+='</div>';
+  return h+foot('ชั้นพรหมญาณรายหัวข้อ = ชั้นทดลอง · ดาวจรไทยและตัวตนจากวันเกิด = ชั้นแม่นแล้ว');
+}
+/* ---------- แท็บไพ่ ---------- */
+/* ---------- ภาพรวมไพ่ 3 ใบ (ไม่ใช้ API: ตรวจหมวดจากคำสำคัญ + แม่แบบประโยคตามตำแหน่ง + ความหมายไพ่ 67×4) ---------- */
+let qText='', qHide=false;
+const QCAT=[['health',/ป่วย|หาย|โรค|หมอ|แพทย์|ผ่าตัด|สุขภาพ|มะเร็ง|ไข้|ปวด|รักษา|โรงพยาบาล|อาการ|ตาย|เสียชีวิต|จากไป|อายุยืน|รอดไหม|ไอซียู|icu|เจ็บ/i],
+  ['love',/รัก|แฟน|แต่งงาน|เลิก|จีบ|คนคุย|สามี|ภรรยา|เมีย|หวานใจ|ความสัมพันธ์|คู่ครอง|เนื้อคู่/],
+  ['money',/เงิน|ลงทุน|หุ้น|คริปโต|หนี้|รายได้|กำไร|ขาดทุน|รวย|โชค|ทอง|กู้|ยอดขาย|ค่าใช้จ่าย/],
+  ['work',/งาน|ลาออก|สัมภาษณ์|เลื่อนตำแหน่ง|ธุรกิจ|ร้าน|บริษัท|หัวหน้า|เจ้านาย|โปรเจกต์|อาชีพ|ลูกค้า|ออดิชั่น/],
+  ['family',/พ่อ|แม่|ลูก|พี่|น้อง|ครอบครัว|ญาติ|ปู่|ย่า|ยาย|หลาน/]];
+const CATN={work:'การงาน',money:'การเงิน',love:'ความรัก',health:'สุขภาพ',family:'ครอบครัว'};
+function qCat(q){const c=QCAT.find(([k,re])=>re.test(q));
+  return {cat:c?c[0]:'other',death:/ตาย|เสียชีวิต|จากไป|อายุยืน|รอดไหม|ไอซียู|icu/i.test(q)}}
+function ov3(){
+  const q=(qText||'').trim(),d=q?qCat(q):null,tk=d&&TOP.some(t=>t.id==d.cat)?d.cat:null,sens=d&&d.cat=='health';
+  const cs=picks.map(p=>cardAt(p)),R=D.read||{},W=[.5,.2,.3],tl=x=>x>=.35?'+':x<=-.35?'-':'~';
+  const sv=c=>tk?c.s[tk]:TOP.reduce((a,t)=>a+c.s[t.id],0)/TOP.length;
+  const tot=cs.reduce((a,c,k)=>a+sv(c)*W[k],0),[c1,c2,c3]=cs,t1=tl(sv(c1)),t2=tl(sv(c2)),t3=tl(sv(c3));
+  const soft=s=>sens?s.replace(/ฟื้น\S*/g,'มีแรงสู้'):s;
+  const m=c=>soft(tk&&R[c.id]&&R[c.id][tk]?R[c.id][tk]:c.key);
+  let A,B,C,Dd='';
+  if(sens){
+    const cf=tot>=.35?'มีพลังบวกและแรงหนุนรอบตัว':tot<=-.35?'ควรดูแลใจ วางแผนรับมือ และไม่ต้องแบกไว้คนเดียว':'ต้องค่อยเป็นค่อยไป ใจเย็นและดูแลกันต่อเนื่อง';
+    A=`ไพ่ไม่ฟันธงเรื่องนี้${d.death?' และไม่บอกเรื่องอายุขัย':''} แต่ให้แนวโน้มด้านกำลังใจว่า${cf} จากใบหลัก “${c1.name}” — ${m(c1)}`;
+    B=`สิ่งที่ซ่อนอยู่ในใจ (ใบ “${c2.name}”): ${m(c2)}${t2=='-'?' ใจยังกังวลอยู่ลึกๆ':t2=='+'?' ใจเปิดรับและมีแรงหนุน':''}`;
+    C=`คำแนะนำจากใบสรุป “${c3.name}”: ${m(c3)}${t3=='+'?' → ส่งกำลังใจและดูแลอย่างต่อเนื่อง':t3=='-'?' → ใส่ใจพักผ่อนและหาคนช่วยแบ่งเบา':' → ดูแลทีละวันและสื่อสารกันให้ชัด'}`;
+    Dd='เรื่องการรักษาให้ยึดคำแนะนำแพทย์เป็นหลัก';
+  }else{
+    const tr=tot>=.35?'แนวโน้มดีขึ้น':tot<=-.35?(t3=='+'?'ต้องใช้เวลา ตอนนี้ยังติดขัดแต่ปลายทางมีทางออก':'ยังไม่ใช่ตอนนี้ ควรชะลอและตั้งรับก่อน'):'ต้องใช้เวลา และขึ้นอยู่กับสิ่งที่ลงมือทำจากนี้';
+    A=`${q?'ตอบตรงๆ':'แนวโน้มโดยรวม'}: ${tr} เหตุผลจากใบหลัก “${c1.name}” — ${m(c1)}`;
+    B=`สิ่งที่ซ่อนอยู่ในใจ (ใบ “${c2.name}”): ${m(c2)}${t2=='-'?' ใจยังกังวลอยู่ลึกๆ':t2=='+'?' ใจเปิดรับและมีแรงหนุน':''}`;
+    C=`ควรทำ (ใบสรุป “${c3.name}”): ${m(c3)}${t3=='+'?' → ลงมือได้ตามจังหวะนี้':t3=='-'?' → ชะลอ ตั้งรับ อย่าฝืน':' → ไปทีละขั้นและเช็กเงื่อนไขก่อน'}`;
+    if(tk=='money')Dd='ไพ่บอกแนวโน้ม ไม่ใช่คำแนะนำการลงทุน';
+    else if(t1=='+'&&t3=='-')Dd='เริ่มดีแต่ใบสรุปเตือน อย่าประมาท';
+    else if(t1=='-'&&t3=='+')Dd='ตอนนี้ติดขัดแต่ปลายทางคลี่คลาย อดทนอีกนิด';
+  }
+  const head=q?(qHide?'คำถาม: <i>คำถามส่วนตัว (ซ่อนไว้บนจอ)</i>':`คำถาม: “${E(q)}”<small>${tk?'ตรวจพบหมวด'+CATN[tk]:d.cat=='family'?'เรื่องครอบครัว (ยังไม่มีคำแปลหมวดนี้ ตอบเป็นภาพรวม)':'ตรวจหมวดไม่ได้ ตอบเป็นภาพรวม'}</small>`):'ภาพรวมทั่วไป ใช้ได้ทุกเรื่อง';
+  return `<div class="ov3"><h3>ภาพรวมไพ่ ๓ ใบ <i class="dr">ทดลอง · ประกอบจากความหมายไพ่</i></h3><div class="q">${head}</div><p>${[A,B,C].map(E).join(' · ')}</p>${Dd?`<div class="dd">${E(Dd)}</div>`:''}</div>`;
+}
+
+function tCard(){
+  let h=`<p class="intro">ตั้งจิตถึงคำถาม แล้วหยิบไพ่ ๓ ใบ · หรือพิมพ์เลข 1–67 ได้เลย</p>
+<div class="qbox"><label for="qin">คำถามของผู้ดู (ไม่ใส่ก็ได้)</label><div class="row2"><input id="qin" class="${qHide?'qh':''}" placeholder="พิมพ์ หรือกดไมค์บนคีย์บอร์ดมือถือเพื่อพูด" value="${E(qText)}" autocomplete="off"><button class="chip" id="qh">${qHide?'แสดงคำถามบนจอ':'ซ่อนคำถามบนจอ'}</button></div></div>
+<div class="card-in"><input id="num" inputmode="numeric" placeholder="พิมพ์เลข 3 ใบ เช่น 12 45 7" value="${picks.length==3?picks.map(p=>p+1).join(' '):''}" autocomplete="off"><button class="btn" id="go">เปิดไพ่เลย</button><button class="btn g" id="clr">${shuffling?'🃏 กำลังสับไพ่…':'🃏 สับไพ่ จับใหม่'}</button><span class="err" id="err">${E(cerr)}</span></div><div class="sm" style="margin:-6px 0 14px">ไพ่สับใหม่ทุกรอบ เลขเป็นแค่ตำแหน่ง ตั้งจิตอธิษฐานแล้วเลือก 3 เลข</div>`;
+  const gridHtml=`<div class="grid ${shuffling?'shuf':''}">${Array.from({length:67},(_,i)=>`<div class="bk ${picks.includes(i)?'p':''}" data-i="${i}"><i>${i+1}</i>${picks.includes(i)?`<b>${'①②③'[picks.indexOf(i)]}</b>`:''}</div>`).join('')}</div>`;
+  if(picks.length<3){h+=`<div class="empty">ยังไม่ได้เปิดไพ่${picks.length?` (เลือกแล้ว ${TN(picks.length)}/๓ ใบ)`:''}<br><span style="font-size:22px">เปิดครบ ๓ ใบแล้ว คำตอบ งาน เงิน รัก สุขภาพ จะขึ้นด้านล่างช่องเลข</span></div>`;return h+gridHtml}
+  const r0=tri('work');
+  h+=`<div class="three" style="margin-top:34px">${r0.cs.map((c,k)=>`<div class="cd"><div class="ps">${W3[k][0]}</div><div class="no">เลขที่เลือก ${TN(picks[k]+1)} · ${E(c.set)}</div><div class="nm">${E(c.name)}</div><div class="kw">${E(c.key)}</div></div>`).join('')}</div>`;
+  h+=ov3();
+  h+=TOP.map(t=>{const r=tri(t.id);
+    const more=r.story.map((s,i)=>`<div class="it"><i class="${i<3?(r.cs[i].tl=='+'?'p':r.cs[i].tl=='-'?'n':'z'):'p'}"></i><div>${E(s)}</div></div>`).join('')+`<div class="lvh">คะแนนรายใบ (หมวด${E(t.name)})</div>`+r.cs.map(c=>`<div class="it"><i class="${c.tl=='+'?'p':c.tl=='-'?'n':'z'}"></i><div>${E(c.name)}<small>${c.s5}/5 · ${c.tl=='+'?'ดี':c.tl=='-'?'ระวัง':'กลาง'}</small></div></div>`).join('');
+    const R=D.read||{},ids=r.cs.map(c=>c.id),has=c=>R[c.id]&&R[c.id][t.id];
+    const pos=r.cs.map((c,k)=>`<div class="pt pos"><em>${['ใบ ๑','ใบ ๒','ใบ ๓'][k]}</em><span><b>${E(c.name)}</b> · ${has(c)?E(R[c.id][t.id])+' <i class="dr">ร่าง รอตรวจ</i>':E(c.key)+' <i style="color:#9A958F;font-size:.8em">(ใบนี้ยังไม่มีคำแปลรายหมวด)</i>'}</span></div>`).join('');
+    const c3=r.cs[2],c2=r.cs[1],R3=R[c3.id]||{};
+    const doTx=(R3.do&&R3.do[t.id])||'ยังไม่มีคำแนะนำรายหมวดสำหรับไพ่ชุดนี้ ให้ดูความหมายใบ ๓: '+c3.key;
+    const av=(R3.av&&R3.av[t.id])||(r.low.tl=='-'?`${r.low.name}: ${r.low.key}`:'ไม่มีใบเตือนในหัวข้อนี้');
+    return rowHtml(t.name,r.score,word(r.score),'',doTx,av,more,pos)}).join('');
+  h+=`<h2 class="ot">เปลี่ยนไพ่</h2><p class="blur">กดเลขใหม่ หรือกด “จับใหม่” ด้านบน</p>`+gridHtml;
+  h+=`<div class="ft" style="margin-top:0">คำแปลรายหมวดของไพ่ทั้ง 67 ใบ (268 บรรทัด) เสี่ยวเอ้อร่างจากความหมายไพ่ + คะแนนรายหมวดของระบบ ผ่านตัวเช็กโทนกับคะแนนแล้ว · ติดป้าย “ร่าง รอตรวจ” ทุกบรรทัด รอท่านพี่ตรวจ</div>`;
+  return h+foot('ไพ่พรหมญาณ 67 ใบ · ไพ่สับใหม่ทุกรอบด้วยตัวสุ่มของเบราว์เซอร์');
+}
+/* ---------- ไทม์ไลน์ทั้งชีวิต (ชั้นเต็มจอ) ---------- */
+const clc=c=>c=='ชัดมาก'?'a':c=='ชัด'?'b':'c';
+function ageTx(p){return p.age0==p.age1?`อายุ ${p.age0}`:`อายุ ${p.age0}–${p.age1}`}
+function beTx(p){return p.be0==p.be1?`พ.ศ. ${p.be0}`:`พ.ศ. ${p.be0}–${p.be1}`}
+function lifeLayer(){
+  let el=document.getElementById('life');
+  if(!lifeOpen){if(el)el.remove();return}
+  if(!el){el=document.createElement('div');el.id='life';document.body.appendChild(el)}
+  const L=D.life,all=L.points,hid=all.filter(p=>p.sens).length;
+  let ps=all.filter(p=>lifeSens||!p.sens);
+  if(lifeMode=='past')ps=ps.filter(p=>!p.future);if(lifeMode=='fut')ps=ps.filter(p=>p.future||p.now);
+  const md=(k,n)=>`<button class="chip ${lifeMode==k?'on':''}" data-m="${k}">${n}</button>`;
+  let h=`<div class="in"><div class="bar"><h2>ไทม์ไลน์ทั้งชีวิต</h2><span style="flex:1"></span><button class="chip" id="lfx">✕ ปิด</button></div>
+<div style="font-size:20px;color:var(--mute);font-weight:300">เฉพาะจุดที่ดวงชี้เด่นชัด จากเครื่องคำนวณจริง (จีน: ปีจร/วัยจร · ไทย: ดาวจร) · พ.ศ. ${L.be0} → ${L.be0+64} · ตอนนี้ พ.ศ. ${L.now_be} (อายุ ${L.now_be-L.be0})</div>
+<div class="bar">${md('all','ทั้งชีวิต')}${md('past','อดีต–ปัจจุบัน')}${md('fut','ปัจจุบัน–อนาคต')}<span style="flex:1"></span><button class="chip sens ${lifeSens?'on':''}" id="lfs">${lifeSens?'ซ่อนเรื่องอ่อนไหว':'แสดงเรื่องอ่อนไหว'} (${hid})</button></div>
+${lifeSens?'':`<div class="sm" style="margin-bottom:6px">ซ่อนเรื่องอ่อนไหว ${hid} จุด (ผ่าตัด/สูญเสีย/มือที่สาม) เพราะเปิดบนไลฟ์ต่อหน้าคนดู · กดปุ่มสีส้มเพื่อแสดง</div>`}`;
+  let nowDone=false;
+  ps.forEach(p=>{
+    if(!nowDone&&(p.future||p.now)&&!p.now){h+=`<div class="nowm">▼ ตอนนี้ พ.ศ. ${L.now_be} (อายุ ${L.now_be-L.be0}) · ต่อจากนี้คืออนาคต</div>`;nowDone=true}
+    if(p.now&&!nowDone){h+=`<div class="nowm">▼ ตอนนี้ พ.ศ. ${L.now_be} (อายุ ${L.now_be-L.be0}) อยู่ในช่วงนี้</div>`;nowDone=true}
+    h+=`<div class="lp ${p.now?'n':p.future?'f':''}"><div class="ag"><b>${ageTx(p)}</b><span>${beTx(p)}</span></div><div class="bd">
+<h4><span class="lab2 ${labc(p.label)}">${E(p.label)}</span><span>${E(p.name)}</span><span class="cl ${clc(p.clarity)}">ความชัด: ${E(p.clarity)}</span>${p.sens?'<span class="dr">อ่อนไหว</span>':''}</h4>
+<div class="tk">“${E(ageTx(p).replace('อายุ','ช่วงอายุ'))} ดวงชี้เรื่อง${E(p.name)} — ${E(p.tak)}”</div>
+<div class="bs">${p.cn?`<b>จีน</b> ${E(p.cn)}<br>`:''}${p.th?`<b>ไทย</b> ${E(p.th)}`:''}</div></div></div>`});
+  if(!ps.length)h+='<div class="empty">ไม่มีจุดเด่นในช่วงนี้</div>';
+  h+=`<h3 style="margin:30px 0 6px;font-size:26px">สิ่งที่ระบบคำนวณไม่ได้ (ไม่แต่งใส่)</h3><ul style="font-size:19px;line-height:1.6;color:var(--mute);font-weight:300">${L.not_computable.map(n=>`<li><b style="color:var(--ink)">${E(n.item)}</b> — ${E(n.why)}</li>`).join('')}</ul>
+<div class="ft">ทุกจุดมาจากผลคำนวณจริง (รวมปีติดกันเป็นช่วง) · เหตุการณ์ในอดีตตรวจกับชีวิตจริงของเจ้าตัวได้ · ทุกกฎเป็นชั้นทดลอง<br>${E(M.disclaimer)}<br>${E(M.credit)}</div></div>`;
+  el.innerHTML=h;
+  el.querySelector('#lfx').onclick=()=>{lifeOpen=false;draw()};
+  el.querySelector('#lfs').onclick=()=>{lifeSens=!lifeSens;lifeLayer()};
+  el.querySelectorAll('.chip[data-m]').forEach(b=>b.onclick=()=>{lifeMode=b.dataset.m;lifeLayer()});
+  if(P.get('lscroll')){const t=el.querySelector('.nowm');if(t)el.scrollTop=t.offsetTop-120}
+}
+/* ---------- แท็บแผนที่นำทาง (แทนสรุปรวมเดิม) ---------- */
+function tSum(){
+  const R=D.road,on=k=>rl[k]?'on':'';
+  let h=`<p class="intro">แผนที่นำทางต่อจากนี้ · รวมคำแนะนำทุกเรื่องจากผลคำนวณจริง ไทย 50% จีน 50% · กดเปิดทีละระดับ หรือเปิดทั้งหมด</p>
+<div class="rdt"><button class="chip ${on(1)}" data-l="1">① สรุปสั้น</button><button class="chip ${on(2)}" data-l="2">② แนวทาง ทำอะไร ช่วงไหน ระวังอะไร</button><button class="chip ${on(3)}" data-l="3">③ ลงลึก เหตุผลแต่ละศาสตร์</button><button class="chip ${rl[1]&&rl[2]&&rl[3]?'on':''}" data-l="all">เปิดทั้งหมด</button></div>
+<div class="sm" style="margin-bottom:14px"><b>${E(R.luck_now)}</b>${R.luck_next?` · ${E(R.luck_next)}`:''}</div>`;
+  const lab=l=>`<span class="lab2 ${labc(l)}">${E(l)}</span>`;
+  h+=R.areas.map(a=>{
+    let b=`<h3>${E(a.name)}</h3>`;
+    if(rl[1])b+=`<div class="l1">${E(a.l1.replace(/^([^:]+):\s*·\s*/,'$1: '))}</div>`;
+    if(rl[2]){b+=`<div class="lv"><small>② แนวทาง</small>`;
+      if(a.windows.length)b+=`<b>ทำอะไร ช่วงไหน</b>`+a.windows.map(w=>`<div class="w">${lab(w.label)} <b>${E(w.when)}</b> <span class="cl ${clc(w.clarity)}">${E(w.clarity)}</span><br>${E(w.text)}</div>`).join('');
+      else b+=`<div class="sm">ยังไม่มีช่วงเวลาข้างหน้าที่เครื่องชี้ชัดในเรื่องนี้</div>`;
+      if(a.do.length)b+=`<b>ทำ</b><ul>${a.do.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`;
+      if(a.avoid.length)b+=`<b>ระวัง</b><ul>${a.avoid.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`;
+      if(a.remedy.length)b+=`<b>ทางแก้/เสริม</b><ul>${a.remedy.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`;
+      if(!a.do.length&&!a.avoid.length)b+=`<div class="sm">เรื่องนี้เครื่องไม่มีข้อทำ/ข้อระวังรายหัวข้อ ดูจากช่วงเวลาเป็นหลัก</div>`;
+      b+=`</div>`}
+    if(rl[3]){b+=`<div class="lv"><small>③ ลงลึก · เหตุผลแต่ละศาสตร์ (จีน 50% · ไทย 50%)</small>`;
+      if(a.score)b+=`<div>คะแนน จีน <b>${a.score.cn}</b>/5 · ไทย <b>${a.score.th}</b>/5 → รวมถ่วง ${(Math.round((a.score.cn+a.score.th)/2*10)/10)}/5</div>`;
+      const wl=a.windows.map(w=>`<div class="sm">• ${E(w.when)}: ${w.basis.cn?`<b>จีน</b> ${E(w.basis.cn)} `:''}${w.basis.th?`<b>ไทย</b> ${E(w.basis.th)}`:''}</div>`).join('');
+      b+=wl;
+      b+=a.why.cn.length?`<b>จีน</b>`+a.why.cn.map(m=>`<div class="it"><i class="${m.tone=='+'?'p':'n'}"></i><div>${E(m.t)}<small>${E(m.so)}</small></div></div>`).join(''):'';
+      b+=a.why.th.length?`<b>ไทย</b>`+a.why.th.map(m=>`<div class="it"><i class="${m.tone=='+'?'p':m.tone=='-'?'n':'z'}"></i><div>${E(m.t)}<small>${E(m.so)}</small></div></div>`).join(''):'';
+      b+=`</div>`}
+    return `<div class="rd">${b}</div>`}).join('');
+  return h+shareRow()+foot('ชั้นทดลอง · ช่วงเวลามาจากปีจร/วัยจรจีน และดาวจรไทย (เสาร์ ราหู พฤหัส) · ข้อทำ/ข้อระวังมาจากเครื่องคำนวณเดิม ไม่ใช่คำทำนายตายตัว');
+}
+function roadBind(){document.querySelectorAll('.rdt .chip').forEach(b=>b.onclick=()=>{const k=b.dataset.l;
+  if(k=='all'){const all=rl[1]&&rl[2]&&rl[3];rl=all?{1:1}:{1:1,2:1,3:1}}else{rl[k]?delete rl[k]:rl[k]=1}draw()})}
+
+function foot(extra){return `<div class="ft">${E(extra)}<br>${M.know_time?'':'⚠ ไม่ทราบเวลาเกิด: เสายามและลัคนาไทยใช้ค่าสมมติ 12:00 ผลที่ผูกกับเวลาเกิดไม่แม่น<br>'}${E(M.disclaimer)}<br>${E(M.credit)}</div>`}
+
+/* ---------- เวที: ย่อตามความกว้าง ---------- */
+function stageWrap(inner,H){H=H||1080;return `<div class="sw" id="sw"><div class="stg" id="stg" data-h="${H}" style="height:${H}px">${inner}</div></div>`}
+function fitStage(){const sw=document.getElementById('sw');if(!sw)return;const s=sw.clientWidth/1920;const st=document.getElementById('stg');st.style.transform=`scale(${s})`;sw.style.height=(+st.dataset.h*s)+'px'}
+const isPortPhone=()=>matchMedia('(orientation: portrait) and (max-width: 760px)').matches;
+let small=false,rotMsg='';
+function rotate(){return `<div class="rot"><div style="font-size:64px">📱↻</div><b>หมุนจอเป็นแนวนอน</b>หน้านี้จัดมาสำหรับจอแนวนอน<br>หมุนมือถือ หรือกดปุ่มด้านล่าง (Android)<br><button class="btn" id="fsb">⛶ เต็มจอ + ล็อกแนวนอน</button><button class="btn g" id="sm">ดูแบบย่อแนวตั้ง</button><div class="err" id="rm">${E(rotMsg)}</div></div>`}
+async function goLand(){rotMsg='';try{await document.documentElement.requestFullscreen()}catch(e){rotMsg='เปิดเต็มจอไม่ได้ในหน้านี้ ให้หมุนจอเอง'}
+  try{await screen.orientation.lock('landscape')}catch(e){rotMsg=rotMsg||'เครื่องนี้ล็อกแนวนอนให้ไม่ได้ (iPhone/บางเบราว์เซอร์) ให้หมุนจอเอง'}
+  const r=document.getElementById('rm');if(r)r.textContent=rotMsg}
+/* ---------- แท็บ 1 : Winning Zone ช่องว่างไว้กรอกตอนไลฟ์ (หน้าตาตามกระดานไลฟ์เดิม) ---------- */
+let rp=0,ticks=Array(10).fill(0);
+function tWZ(){
+  let h=`<div class="hd2"><b>WINNING ZONE</b><span>เก่งและเฮงได้ · คิดไปด้วยกัน</span><div style="margin-left:auto;font-size:30px">คุณ ........................</div></div>
+<svg class="ab" style="left:0;top:0" width="1000" height="1080"><circle cx="370" cy="640" r="285" fill="#5D789120" stroke="#5D7891" stroke-width="6"/><circle cx="670" cy="640" r="285" fill="#961C2418" stroke="#961C24" stroke-width="6"/>
+<text x="40" y="170" font-size="34" font-weight="700" fill="#5D7891" font-family="Mitr">ลูกค้าต้องการ / ปัญหา</text><text x="610" y="170" font-size="34" font-weight="700" fill="#961C24" font-family="Mitr">เราเก่ง / แก้ได้</text>
+<text x="378" y="245" font-size="30" font-weight="700" fill="#1D1D1F" font-family="Mitr">★ WINNING ZONE</text><text x="392" y="277" font-size="19" fill="#6E6E73" font-family="Mitr">ปัญหาลูกค้าที่พี่แก้ได้</text>
+<path d="M520 290 L520 372" stroke="#1D1D1F" stroke-width="3" stroke-dasharray="8 6"/>
+${Array.from({length:rp?10:5},(_,i)=>{const M=rp?10:5,st=M>5?40:64,y=(M>5?436:488)+i*st;return `<text x="124" y="${y+(M>5?26:40)}" font-size="${M>5?16:22}" fill="#5D789199" font-family="Mitr">${i+1}</text>`}).join('')}</svg>
+<div class="box" style="left:1000px;top:112px;width:880px;height:120px"><div class="ab" style="left:20px;top:10px;font-size:26px;font-weight:600">ธุรกิจของพี่ <span style="font-weight:300;font-size:22px;color:#6E6E73">(กรอกตอนไลฟ์)</span></div></div>
+<div class="box" style="left:1000px;top:250px;width:880px;height:580px;border-color:#961C24;overflow:hidden">
+<div class="ab" style="left:0;top:0;width:470px;height:56px;background:#5D7891;color:#fff;font-size:24px;font-weight:600;padding:10px 14px;box-sizing:border-box">ลูกค้าต้องการ / ปัญหาลูกค้า</div>
+<div class="ab" style="left:470px;top:0;width:320px;height:56px;background:#961C24;color:#fff;font-size:24px;font-weight:600;padding:10px 14px;box-sizing:border-box">เราแก้ได้ด้วย (จุดแข็ง)</div>
+<div class="ab" style="left:790px;top:0;width:90px;height:56px;background:#1D1D1F;color:#fff;font-size:30px;text-align:center;line-height:56px">✓</div></div>`;
+  for(let k=0;k<5;k++){const i=rp*5+k,y=306+k*104;
+    h+=`<div class="cell" style="left:1002px;top:${y}px;width:44px;height:104px;font-size:22px;color:#6E6E73;padding:36px 0 0 ${i>8?4:14}px">${i+1}</div><div class="cell" style="left:1046px;top:${y}px;width:424px;height:104px;border-left:2px solid #E6E3DF"></div><div class="cell" style="left:1470px;top:${y}px;width:320px;height:104px;border-left:2px solid #E6E3DF"></div><div class="tick ${ticks[i]?'on':''}" data-t="${i}" style="left:1790px;top:${y}px;width:90px;height:104px">${ticks[i]?'✓':''}</div>`}
+  const ok=ticks.filter(Boolean).length;
+  h+=`<div class="ab" style="left:1000px;top:842px;font-size:28px">Winning Zone ของพี่ = แก้ได้ <b style="color:#961C24;font-size:42px">${ok}</b> จาก <b style="color:#961C24;font-size:42px">…</b> ปัญหา</div>
+<button class="pgb" id="pgb" style="background:${rp?'#1D1D1F':'#961C24'}">${rp?'◀ ข้อ 1–5':'ข้อ 6–10 ▶'}</button>
+<div class="ab" style="left:1000px;top:925px;width:880px;height:130px;display:flex;align-items:center;gap:18px;border:2px dashed #E6E3DF;border-radius:16px;padding:0 16px;background:#fff">
+<svg width="150" height="118" viewBox="0 0 150 118"><circle cx="52" cy="42" r="36" fill="#5D789125" stroke="#5D7891" stroke-width="3"/><circle cx="98" cy="42" r="36" fill="#961C2420" stroke="#961C24" stroke-width="3"/><circle cx="75" cy="78" r="36" fill="#97754715" stroke="#977547" stroke-width="3" stroke-dasharray="5 4"/><text x="64" y="44" font-size="16" fill="#1D1D1F">★</text></svg>
+<div style="font-size:21px;line-height:1.45"><b>Winning Zone ฉบับเต็ม 3 วง</b><br>ลูกค้าต้องการ · เราเก่ง · <span style="color:#977547">คู่แข่งทำได้</span><br><span style="color:#6E6E73;font-size:18px">วันนี้เน้น 2 วง: แก้ปัญหาลูกค้าได้ ไม่ต้องมองคู่แข่ง</span></div></div>
+<div class="ab" style="left:30px;bottom:12px;font-size:18px;color:#6E6E73">In Your Head · เก่งและเฮงได้ · ช่องว่างไว้กรอกตอนไลฟ์ · แตะ ✓ = ย้ายเข้า Winning Zone</div>`;
+  return stageWrap(h)}
+/* ---------- แท็บ 2 : ภาพรวม ---------- */
+let hideT=true, lifeOpen=P.get('life')=='1', lifeSens=P.get('sens')=='1', lifeMode=P.get('lm')||'all', rl=(P.get('lv')||'1').split(',').reduce((o,k)=>(o[k]=1,o),{});
+const WXC={'ไม้':'#2E7D4F','ไฟ':'#C62828','ดิน':'#8B5A2B','ทอง':'#6B7783','น้ำ':'#1565C0'};
+const LC=['#B45309','#8E8A84','#1B6E35'];
+const labc=l=>l=='ทั้งคู่ตรงกัน'?'b':l=='จีน'?'c':'t';
+function tlBox(no,title,x,body){return `<div class="tl" style="left:${x}px"><h5>${no} ${title}</h5>${body}</div>`}
+function evHtml(e,sm){if(!e)return `<div class="nm" style="color:#6E6E73">ข้อมูลจากเครื่องคำนวณยังไม่พอบอกช่วงนี้</div>`;
+  return `<div class="${sm?'sb':'big'}"><span class="lab2 ${labc(e.label)}">${E(e.label)}</span> พ.ศ. ${e.be} · อายุ ${e.age}</div>
+${e.cn?`<div class="${sm?'sb':'nm'}"><b>จีน</b> ${E(e.cn)}</div>`:''}${e.th?`<div class="${sm?'sb':'nm'}"><b>ไทย</b> ${E(e.th)}${e.th_when?` <span style="color:#6E6E73">(${E(e.th_when)})</span>`:''}</div>`:''}`}
+function tOV(){
+  const o=D.ov,t1=o.t1;
+  const pil=o.pillars.map(p=>{const hid=hideT&&p.k=='ยาม';return `<div><span>เสา${E(p.k)}</span>${hid?`<b style="color:#B9B4AE">?</b><b style="color:#B9B4AE">?</b><i>ซ่อนเวลา</i>`:`<b style="color:${WXC[p.gwx]}">${E(p.gan)}</b>${p.gp?`<small class="yy">${E(p.gwx)}${p.gp=='+'?'หยาง (+)':'หยิน (−)'}<br>${E(p.gg)}</small>`:''}<b style="color:${WXC[p.zwx]}">${E(p.zhi)}</b>${p.zp?`<small class="yy">${E(p.zwx)}${p.zp=='+'?'หยาง (+)':'หยิน (−)'}<br>${E(p.zg||'')}</small>`:''}<i>${E(p.zh)}</i>`}</div>`}).join('');
+  const bars=o.lucks.map(l=>`<div><i style="height:${[40,90,140][l.lvl]}px;background:${LC[l.lvl]};${l.now?'outline:4px solid #961C24;outline-offset:3px':''}"></i><span style="font-family:'Noto Serif SC',serif;font-size:26px;color:#1D1D1F">${E(l.gz)}</span>${E(l.age)}${l.now?'<br><b style="color:#961C24">ตอนนี้</b>':''}</div>`).join('');
+  const hs=o.houses.map(h=>`<div style="border-color:${h.tone=='+'?'#9ACBA8':h.tone=='-'?'#F0C28C':'#E6E3DF'}"><span>${E(h.house)}</span><b style="color:${h.tone=='+'?'#1B6E35':h.tone=='-'?'#B45309':'#5F5B55'}">${h.score}</b></div>`).join('');
+  const c7=o.c7.map(c=>`<div style="${c.bad?'border-color:#F0C28C;background:#FFF3E3':''}">ฐาน${TN(c.i+1)}<b>${c.sum}</b>${E(c.name||'')}</div>`).join('');
+  const dtxt=`วัน${o.thai_day}ที่ ${M.born} ${hideT?'เวลา ••.••':(M.know_time?'เวลา '+M.tob.replace(':','.')+' น.':'ไม่ทราบเวลาเกิด')}`;
+  const themes=t1.match.map(m=>m.theme).join(' · ');
+  const b1=`<div class="big"><span class="lab2 ${labc(t1.label)}" style="font-size:21px">${E(t1.label)}</span><br>${E(themes)}</div>
+${t1.th_only.length?`<div class="nm"><span class="lab2 t">ไทยเสริม</span> ${E(t1.th_only.map(x=>x.theme).join(' · '))}</div>`:''}${t1.cn_only.length?`<div class="nm"><span class="lab2 c">จีนเสริม</span> ${E(t1.cn_only.map(x=>x.theme).join(' · '))}</div>`:''}
+<div class="sb">คำเด่นที่ตรงกัน: ${E(t1.match.map(m=>[...new Set([...m.cn,...m.th])].slice(0,3).join('/')).join(' · '))}</div>`;
+  const b2=evHtml(o.t2.main)+(o.t2.earlier?`<hr>${evHtml(o.t2.earlier,1)}`:'');
+  const b3=evHtml(o.t3.main)+(o.t3.later?`<hr>${evHtml(o.t3.later,1)}`:'');
+  return stageWrap(`
+<div class="ovt"><b>${E(dtxt)}</b><small>นับวันตามโหราไทย (ก่อน 06:00 ถือเป็นวันก่อนหน้า · ปฏิทินสากลวันนี้คือวัน${E(o.cal_day)})</small><button class="tg" id="tg">${hideT?'👁 แสดงเวลา':'🙈 ซ่อนเวลา'}</button></div>
+<div class="pn" style="left:30px;top:178px;width:900px;height:1170px"><h4>ภาพรวมจีน · 4 เสา + วัยจร ๘ ช่วง</h4><div class="pc4">${pil}</div>${lucksRow(o)}<div style="font-size:23px;color:#333;margin-top:14px">กราฟชีวิตตามวัยจร 10 ปี <span style="color:#1B6E35">■ ธาตุช่วยทั้งคู่</span> <span style="color:#6E6E73">■ ช่วยครึ่งเดียว</span> <span style="color:#B45309">■ ไม่ช่วย</span></div>${lucksBars(o)}</div>
+<div class="pn" style="left:990px;top:178px;width:900px;height:1170px"><h4>ภาพรวมไทย · ๑๒ ฐาน + เลขฐาน</h4><div class="h12">${hs}</div><div style="font-size:21px;color:var(--mute);margin-top:10px">เลข ๗ ฐาน (ผลรวมแต่ละฐาน)</div><div class="c7">${c7}</div></div>
+${traitPane(t1)}${tlBox('①','นิสัยโดยรวม ↓ รายละเอียดอยู่ด้านล่าง',30,b1)}${tlBox('②','อดีต–ปัจจุบัน <button class="lfb" data-m="past">ดูไทม์ไลน์ทั้งชีวิต ›</button>',660,b2)}${tlBox('③','อนาคตต่อจากนี้ <button class="lfb" data-m="fut">ดูไทม์ไลน์ทั้งชีวิต ›</button>',1290,b3)}`,2640)+`<div class="ft" style="padding:10px 18px">คำนวณจากเครื่องคำนวณเดิม (ปาจื้อ · ปีจร/วัยจร · ดาวจรไทย · ๑๒ ฐาน) · อายุ = พ.ศ. นั้น ลบ ${BE0}</div>`}
+const BE0=D.life.be0;
+/* ===== (v2 พรีวิว · ไม่ทับของจริง) ใบดวงเลเวล 1–10 + ทิศทาง + ฤกษ์ยาม (17 ธ.ค. 69 · กล่อง docs/handoff/2026-12-17-horoscope-levels-build-box.md) =====
+   ข้อมูลทั้งหมดมาจาก D (build_person): D.goal D.core D.days + ของเดิม (topics cn_other th_other) · ไม่คิดสูตรในหน้า */
+const G=D.goal||null,C=D.core||{},DY=D.days||null;
+const LOCK=false;                       // ธงล็อกตามแพ็ก · false = เปิดเต็มทุกคนไปก่อน (ยังไม่ล็อกจริง)
+const PACK=n=>n==1?'ฟรี':n<=4?'รายเดือน':'แพ็กสูง';    // ธงแพ็ก (ทำแค่ธง)
+let goalSel=P.get('goal')||(G&&G.default)||'money'; if(G&&goalSel!='study'&&!G.goals[goalSel])goalSel='money';
+let lvOpen=P.has('lv')?+P.get('lv'):1,printAll=P.get('all')=='1', dayAct=P.get('act')||'any', dayPick=P.get('day')||null, askBox=null, sexView='m';
+const LBC={'ชัดมาก':'#1B6E35','ตรง 3 ศาสตร์':'#1B6E35','ชัด':'#2E7D4F','ค่อนข้างชัด':'#5F7F5F','ขัด · เปิดไพ่':'#B45309','เลี่ยง':'#B3261E','เลี่ยงงานมงคล':'#B3261E','กลาง':'#8E8A84','ระวัง':'#B45309'};
+const CHEX={'แดง':'#E53935','เหลือง':'#FDD835','ขาว':'#FFFFFF','เขียว':'#43A047','ม่วง':'#8E24AA','ดำ':'#212121','ฟ้า':'#42A5F5','น้ำเงิน':'#1A3FA0','ชมพู':'#F06292','ส้ม':'#FB8C00','เทา':'#9E9E9E','ครีม':'#F3E5AB','ทอง':'#C9A227','เงิน':'#C0C0C0','น้ำตาล':'#8B5A2B'};
+const lb=l=>`<span class="lb" style="--c:${LBC[l]||LBC[String(l).split(' ช่วง')[0]]||'#6E6E73'}">${E(l)}</span>`;
+const cw=c=>`<span><i class="sw" style="background:${CHEX[c]||'#ccc'}"></i>${E(c)}</span>`;
+const seg0=s=>String(s||'').split(' · ')[0].replace(/^#\d\s*/,'');
+const GN={money:'เงิน',work:'งาน',love:'รัก',health:'สุขภาพ',study:'เรียน'};
+const GACT={money:'sign',work:'open',love:'any',health:'any',study:'any'};
+function goalChips(attr){const ids=['money','work','love','health'].concat(attr=='dir'?['study']:[]);return `<div class="chips">${ids.map(g=>`<button class="cp ${g==goalSel?'on':''}" data-goal="${g}">${GN[g]}</button>`).join('')}</div>`}
+function birthLine(){const pl=M.place||{};const t=hideT?'เวลา ••.••':(M.know_time?'เวลา '+M.tob.replace(':','.')+' น.':'ไม่ทราบเวลาเกิด');
+  return `<div class="top"><b>${E(M.born)}</b><span>${t}</span><span>${M.sex_known===false?'ยังไม่ทราบเพศ':E(M.sex)}</span><span>เกิดที่ ${E(pl.label||'กรุงเทพฯ')}${pl.known===false?' <em style="color:#B45309">(แทน · ยังไม่ได้ระบุที่เกิด)</em>':''}</span></div>${C.before_dawn?`<div class="mid">เกิดก่อนรุ่งสาง ไทยนับเป็นวันก่อน (วัน${E(M.thday)})</div>`:''}${M.sex_known===false?`<div class="mid" style="color:#B45309">ใส่เพศเพื่อดูทิศจีนของคุณ · ตอนนี้โชว์กัวทั้งชายและหญิง</div>`:''}`}
+function askBtn(txt,kind){return `<button class="gold" data-ask="${kind}">✦ ${E(txt)} · เสริมแพ็กเกจ <span style="margin-left:auto">›</span></button>`}
+function bestDir(){if(!G)return null;let rows=G.compass.rows.filter(r=>r.label=='ชัดมาก').sort((a,b)=>a.cn_rank-b.cn_rank);return rows[0]||G.compass.rows.slice().sort((a,b)=>b.pt-a.pt)[0]}
+/* ===== v2 (18 ธ.ค. 69) · ใบดวง 5 เลเวล · เปิดทีละปุ่ม · ไทม์ไลน์/อนาคตมาจากจุดเหตุการณ์ที่เครื่องคิดไว้แล้ว (D.life.points · สูตรปีจร/วัยจร/ดาวจรไทย) ไม่แต่งเอง ===== */
+const NOW=(D.life&&D.life.now_be)||2569, PTS=(D.life&&D.life.points)||[];
+const ygz=ce=>'甲乙丙丁戊己庚辛壬癸'[(ce-4)%10]+'子丑寅卯辰巳午未申酉戌亥'[(ce-4)%12];
+LBC['พอสมควร']='#8E8A84';LBC['ทั้งคู่ตรงกัน']='#1B6E35';
+const dr=(h,t)=>`<div class="kdr"><b class="drt">สำหรับหมอดู · ไม่ใส่ในไฟล์ลูกค้า</b>${t?`<div class="drs">${E(t)}</div>`:''}${h}</div>`;
+const yrTxt=p=>p.be0==p.be1?`พ.ศ. ${p.be0}`:`พ.ศ. ${p.be0}–${p.be1}`;
+const basisTag=p=>p.label=='ทั้งคู่ตรงกัน'?'จีน+ไทย':p.label;
+const tagOf=s=>/^จีน/.test(s)?'จีน':/^ไทย/.test(s)?'ไทย':'จีน+ไทย';
+const ptsIn=(ids,be)=>PTS.filter(p=>(!ids||ids.includes(p.topic))&&p.be0<=be&&be<=p.be1);
+function evCard(p){
+  return `<details class="ev"><summary><span class="yr">${E(yrTxt(p))}<small>อายุ ${p.age0}${p.age1>p.age0?'–'+p.age1:''}</small></span><span class="tt"><b>${E(p.name)}</b><span class="mt">${lb(p.clarity)}<span class="ktg">${E(basisTag(p))}</span></span></span></summary>
+  <div class="evb">${p.tak?`<p class="tak">“${E(p.tak)}”</p>`:''}<p class="src">${p.cn?`<span class="ktg">จีน</span> ${E(p.cn)}<br>`:''}${p.th?`<span class="ktg">ไทย</span> ${E(p.th)}`:''}</p></div></details>`}
+function sensList(arr,why){const a=arr.filter(p=>p.sens);if(!a.length)return '';
+  return dr(a.map(evCard).join(''),why||'เรื่องอ่อนไหว · ท่านพี่เลือกคำพูดเองก่อนทักลูกค้า (คำทักในกรอบเป็นร่างเท่านั้น)')}
+const card=(title,gist,body,open)=>`<details class="kcd"${open?' open':''}><summary><span class="cs"><b>${title}</b><span>${gist}</span></span><i class="chv"></i></summary><div class="cb">${body}</div></details>`;
+function gist1(s){s=String(s||'').split(' · ')[0].replace(/^#\d\s*/,'');return E(s.length>46?s.slice(0,44)+'…':s)}
+
+/* ---- 1 ตัวตน ---- */
+function lv1(){const t1=D.ov.t1||{},cn=t1.cn_items||[],th=t1.th_items||[],cf=t1.conflicts||[];
+  const all=[].concat((t1.match||[]).map(m=>[m.theme,'จีน+ไทย']),(t1.th_only||[]).map(m=>[m.theme,'ไทย']),(t1.cn_only||[]).map(m=>[m.theme,'จีน']));
+  const lead=`<p class="lead">คุณ${E(M.nick)}เป็นคน ${all.map(([t,s])=>`<b>${E(t)}</b> <span class="ktg">${s}</span>`).join(' &nbsp;·&nbsp; ')}</p>`;
+  const items=a=>a.map(i=>`<div class="kit"><span class="ktg">${tagOf(i.src)}</span><div>${E(i.txt)}${i.plain?`<small>${E(i.plain)}</small>`:''}</div></div>`).join('')||'<p class="mid">—</p>';
+  const outer=th.filter(i=>!/เกิดวันที่/.test(i.src)).concat(cn.filter(i=>!/ดีถี/.test(i.src)));
+  const mid=th.filter(i=>/เกิดวันที่/.test(i.src));
+  const deep=cn.filter(i=>/ดีถี/.test(i.src));
+  const hid=cf.map(c=>`<div class="kit"><span class="ktg">2 ใจ</span><div><b>${E(c.nm)}</b>${E(c.a)}: ${E((c.aw||[]).join(' · '))}<br>${E(c.b)}: ${E((c.bw||[]).join(' · '))}<small>ใจหนึ่งไปทางนี้ อีกใจไปอีกทาง · ศาสตร์ 2 ฝั่งอ่านไม่ตรงกัน</small></div></div>`).join('');
+  const frame=`<div class="chipline"><span>${C.dm_ch?E(C.dm_ch)+' ':''}${E(C.dm_name||'')} <span class="ktg">จีน</span></span><span>ดวง${C.strong?'แข็ง':'อ่อน'} <span class="ktg">จีน</span></span><span>ธาตุ${E(C.heavy||'')}หนัก <span class="ktg">จีน</span></span><span>${hideT||!C.lagna?'ลัคนา ••':'ลัคนา'+E(C.lagna)} <span class="ktg">ไทย</span></span><span>ราศี${E(M.zodiac)} <span class="ktg">ไทย</span></span></div>`;
+  const rows=TOP.map(t=>{const a=t.dir_th,b=t.dir_cn;const w=a>0&&b>0?'ชัดมาก':a<0&&b<0?'เลี่ยง':a*b<0?'ขัด · เปิดไพ่':'ชัด';return `<tr><td>${E(t.name)}</td><td>${a>0?'ดี':a<0?'ระวัง':'กลาง'}</td><td>${b>0?'ดี':b<0?'ระวัง':'กลาง'}</td><td>${lb(w)}</td></tr>`}).join('');
+  return lead+frame+
+   card('ชั้นนอก · ที่คนอื่นเห็นชัด',gist1((outer[0]||{}).txt),items(outer))+
+   card('ชั้นกลาง · นิสัยที่ตามตัวมา',gist1((mid[0]||{}).txt),items(mid))+
+   card('ชั้นลึกสุด · ที่ซ่อนอยู่ในใจ',gist1((deep[0]||{}).txt),items(deep)+hid)+
+   card('จุดที่ 2 ศาสตร์เห็นไม่ตรงกัน','เทียบไทย–จีนทีละเรื่อง',`<table><tr><th>เรื่อง</th><th>ไทย</th><th>จีน</th><th>ระบบตัดสิน</th></tr>${rows}</table><p class="mid">戊癸合 (รวมเป็นไฟในเดือนไฟ) เป็นหมายเหตุ "บางสำนัก" ยังไม่ได้นำไปคิดคะแนน</p>`)+
+   askBtn('ถามดวงพิเศษ','ov')}
+
+/* ---- 2 ปีนี้ (+ย้อนเช็กปีที่แล้ว) ---- */
+const ARE=[['work','งาน',['work','move','big']],['money','เงิน',['money','home']],['love','รัก',['love','child']],['health','สุขภาพ',['surg']]];
+function lv2(){const sc=(C.score||{});
+  const evl=p=>`<div class="kit"><span class="ktg">${E(basisTag(p))}</span><div><b>${E(p.name)}</b> ${lb(p.clarity)}<small>${p.cn?'จีน: '+E(p.cn)+'<br>':''}${p.th?'ไทย: '+E(p.th):''}</small></div></div>`;
+  const cards=ARE.map(([id,nm,ids])=>{const s=sc[id]||0,ps=ptsIn(ids,NOW),pub=ps.filter(p=>!p.sens),sn=ps.filter(p=>p.sens);
+    const verdict=pub.some(p=>p.label=='ทั้งคู่ตรงกัน')?'จีน+ไทยตรงกัน':pub.length?'ศาสตร์เดียวชี้':'ปีนี้ไม่มีจุดชี้เด่น';
+    const bar=`<div class="sc4"><div class="tr">${[1,2,3,4,5].map(i=>`<i class="${s>=i?'f':''}"></i>`).join('')}</div><span>${s}/5 ทั้งชีวิต</span></div>`;
+    const body=bar+`<p><b>ภาพรวมดวง</b> ${E(seg0(C.plus&&C.plus[id]))}</p>${C.minus&&C.minus[id]?`<p class="warn"><b>ระวัง</b> ${E(seg0(C.minus[id]))}</p>`:''}`+
+      `<h4>ปีนี้ (${NOW}) · ${verdict}</h4>`+(pub.length?pub.map(evl).join(''):'<p class="mid">เครื่องไม่พบจุดเหตุการณ์ของด้านนี้ในปีนี้ → ใช้ภาพรวมของดวงข้างบนเป็นหลัก</p>')+sensList(sn);
+    return card(`${nm} <span class="mt">${verdict}</span>`,gist1(pub.length?pub[0].name:(C.plus&&C.plus[id])),body)}).join('');
+  const lastY=NOW-1,lp=ptsIn(null,lastY),t2=D.ov.t2&&D.ov.t2.main&&D.ov.t2.main.be==lastY?D.ov.t2.main:null;
+  const lastBody=(t2?`<div class="kit"><span class="ktg">จีน+ไทย</span><div><b>ปี ${t2.be} · อายุ ${t2.age}</b> ${lb(t2.label)}<small>จีน: ${E(t2.cn)}<br>ไทย: ${E(t2.th)}</small></div></div>`:'')+lp.filter(p=>!p.sens).map(evl).join('')+sensList(lp)||'<p class="mid">ปีที่แล้วเครื่องไม่พบจุดเหตุการณ์เด่น</p>';
+  return `<p class="lead">ปีนี้ <b>พ.ศ. ${NOW}</b> · ปี <b>${ygz(NOW-543)}</b><br><span class="mid">ศาสตร์ไหนชี้ตรงกันถึงเรียกว่า "ตรงกัน" · ศาสตร์เดียวชี้ = ใช้เป็นข้อสังเกต</span></p>${cards}`+
+    card(`ย้อนเช็กปีที่แล้ว (${lastY})`,'ถ้าปีที่แล้วเกิดตามนี้จริง ปีนี้ก็เชื่อได้มากขึ้น',lastBody);}
+
+/* ---- 3 อดีตถึงปัจจุบัน ---- */
+function lv3(){const past=PTS.filter(p=>p.be0<=NOW);
+  const ST=[['วัยเด็ก (0–12)',p=>p.age0<=12],['วัยรุ่น (13–20)',p=>p.age0>12&&p.age0<=20],['วัยทำงาน (21 ขึ้นไป)',p=>p.age0>20&&p.be1<NOW-5],['ตอนนี้ ±5 ปี',p=>p.age0>20&&p.be1>=NOW-5]];
+  const wow=past.filter(p=>!p.sens&&p.label=='ทั้งคู่ตรงกัน'&&p.clarity=='ชัดมาก').slice(0,3);
+  const hero=wow.length?`<div class="hero"><b>ทักแล้วคนอึ้ง</b>${wow.map(p=>`<div class="kit"><span class="ktg">${E(p.be0)}</span><div>${E(p.tak||p.name)}<small>${E(p.name)} · จีน+ไทยชี้ตรงกัน</small></div></div>`).join('')}</div>`:'';
+  const groups=ST.map(([nm,f])=>{const a=past.filter(f);return a.length?`<div class="kstg"><h3>${nm}</h3><div class="ktl">${a.filter(p=>!p.sens).map(evCard).join('')}</div>${sensList(a)}</div>`:''}).join('');
+  const fc=PTS.filter(p=>p.topic=='child').sort((a,b)=>a.be0-b.be0)[0],fl=PTS.filter(p=>p.topic=='love').sort((a,b)=>a.be0-b.be0)[0];
+  const note=fc&&fl&&fc.be0<fl.be0?dr(`<p>เรื่องลูก/ลูกศิษย์ขยับ (${E(yrTxt(fc))}) ก่อนเรื่องคู่ขยับ (${E(yrTxt(fl))}) · เป็นตัวชี้อ่อน ไม่ใช่การยืนยัน</p>`,'ลำดับเรื่องคู่-ลูก · ท่านพี่เลือกคำพูดเองก่อนทัก'):'';
+  const nc=(D.life.not_computable||[]).length?card('เรื่องที่เครื่องบอกไม่ได้','เพื่อไม่ให้ทักผิด',(D.life.not_computable||[]).map(x=>`<div class="kit"><span class="ktg">ไม่ได้</span><div><b>${E(x.item)}</b><small>${E(x.why)}</small></div></div>`).join('')):'';
+  return `<p class="lead">เหตุการณ์ตั้งแต่เกิดถึง <b>พ.ศ. ${NOW}</b> ที่สูตรปีจร · วัยจร · ดาวจรไทย ชี้ ใช้ทักให้เจ้าตัวตรวจกับชีวิตจริง</p>${hero}${groups}${note}${nc}`}
+
+/* ---- 4 อนาคต ---- */
+function lv4(){const nx=NOW+1,cn=D.cn_other.year||{},t3=D.ov.t3||{},m3=t3.main,fut=PTS.filter(p=>p.be0>NOW);
+  const nextY=`<div class="cd2"><h3>ปีหน้า พ.ศ. ${nx} · ปี ${E(cn.gz||ygz(nx-543))}</h3><p>${E(cn.head||'')}</p><div class="kit"><span class="ktg">จีน</span><div>${E(cn.cn_line||'')}</div></div><div class="kit"><span class="ktg">ไทย</span><div>${E((D.th_other.year||{}).th_line||'')}</div></div>${m3&&m3.be==nx?`<div class="kit"><span class="ktg">จีน+ไทย</span><div><b>จุดเปลี่ยนปีหน้า</b> ${lb(m3.label)}<small>จีน: ${E(m3.cn)}<br>ไทย: ${E(m3.th)}${m3.th_when?' ('+E(m3.th_when)+')':''}</small></div></div>`:''}${cn.warn?`<p class="mid">${E(cn.warn)}</p>`:''}</div>`;
+  const big=`<div class="kstg"><h3>เหตุการณ์ใหญ่ข้างหน้า</h3><div class="ktl">${fut.filter(p=>!p.sens).map(evCard).join('')||'<p class="mid">ไม่พบจุดข้างหน้า</p>'}</div>${sensList(fut)}</div>`;
+  return `<p class="lead">ปีหน้าและเหตุการณ์ใหญ่ที่สูตรชี้ · คำนวณจากวัยจร 10 ปี + ปีจร + ดาวจรไทย</p>${nextY}${(D.road&&D.road.luck_next)?`<p class="mid">${E(D.road.luck_now||'')} · ${E(D.road.luck_next)}</p>`:''}${big}`}
+
+/* ---- 5 ปรับชีวิตให้ดีขึ้น (เรียงจากใหญ่ไปเกร็ดเล็ก) ---- */
+function lv5(){if(!G)return '';const g=G.goals[goalSel]||G.goals.money,act=GACT[goalSel]||'any',today=todayISO();
+  const best=((DY&&DY.by_act[act])||[]).filter(r=>r.d>=today&&/^(ตรง 3 ศาสตร์|ชัดมาก|ชัด$)/.test(r.label)).slice(0,3);
+  const dirs=(g.dirs||[]).map(d=>`<div class="kit"><span class="ktg">${E(d.th)}</span><div>${lb(d.label)}<small>${E(d.star)} · ช่อง${E(d.slot)}${d.no_reno?` · <span class="bad">ปีนี้ ${E((d.year_bad||[]).join(', '))} ห้ามซ่อม/ตอกเจาะ</span>`:''}</small></div></div>`).join('');
+  const col=`<div class="kit"><span class="ktg">สีหลัก</span><div>${g.main.length?g.main.map(cw).join(' · ')+' '+lb(g.main_label):'ไม่มีสีที่ตรงทั้ง 2 ศาสตร์สำหรับเรื่องนี้'}</div></div>${g.small.length?`<div class="kit"><span class="ktg">จุดเล็ก</span><div>${g.small.map(s=>`${cw(s.c)} ${lb(s.label)}`).join(' · ')}<small>${E(g.small[0].why)}</small></div></div>`:''}<div class="kit"><span class="ktg">เลี่ยง</span><div>${g.avoid.map(cw).join(' · ')}${g.sub?`<small>${E(g.sub)}</small>`:''}</div></div>`;
+  const rem=TOP.map(t=>t.th&&t.th.remedy?`<div class="kit"><span class="ktg">${E(t.name)}</span><div>${E(t.th.remedy)}</div></div>`:'').join('');
+  return `<p class="lead">เรื่องที่รู้แล้วชีวิตดีขึ้น · เรียงจากเรื่องใหญ่ไปเกร็ดเล็ก ตามเป้า <b>${E(GN[goalSel]||'')}</b></p>${goalChips('lv')}`+
+   card('1 · ทิศ บ้านและที่ทำงาน',gist1(((g.dirs||[])[0]||{}).th?'ทิศดีสุด '+g.dirs[0].th:''),dirs+`<button class="cp" data-go="dir">ดูเข็มทิศ 8 ทิศ ›</button>`,true)+
+   card('2 · วันดีที่ใกล้ที่สุด',best.length?E(fmtD(best[0].d))+' และอีก '+(best.length-1)+' วัน':'ไม่พบวันที่ชัดใน 60 วัน',(best.map(r=>`<div class="kit"><span class="ktg">${E(fmtD(r.d))}</span><div>${lb(r.label)}</div></div>`).join('')||'<p class="mid">ไม่พบวันที่ชัดใน 60 วัน</p>')+`<button class="cp" data-go="day">เปิดปฏิทินฤกษ์ ›</button>`)+
+   card('3 · สี',(g.main.length?g.main.join(' · '):'ใช้จุดเล็ก')+' · เลี่ยง '+g.avoid.join(' ')  ,col)+
+   card('4 · เลขมงคล',g.nums.length?g.nums.join(' · '):'—',`<div class="kit"><span class="ktg">เลข</span><div>${g.nums.length?g.nums.join(' · ')+' '+lb('ชัดมาก'):'—'}<small>เลขที่ตรงทั้งสองศาสตร์ในระบบ</small></div></div>`)+
+   card('5 · เกร็ดเล็ก ทางเสริมดวง','ทำบุญ ไหว้ ตรวจสุขภาพ',rem||'<p class="mid">—</p>')+
+   `<p class="why">ทำไม: ${E(g.why)}</p>`}
+
+const LV=[[1,'ตัวตน','ตัวตนของคุณ','จากเปลือกนอกถึงใจลึกสุด',lv1],[2,'ปีนี้','ปีนี้ · ปีที่แล้ว','ทุกศาสตร์ชี้ตรงกันตรงไหน',lv2],[3,'อดีต','ชีวิตตั้งแต่เด็กถึงตอนนี้','เหตุการณ์ที่ทักแล้วเจ้าตัวตรวจได้',lv3],[4,'อนาคต','ปีหน้าและเหตุการณ์ใหญ่','จากวัยจรและปีจร',lv4],[5,'ปรับชีวิต','ปรับชีวิตให้ดีขึ้น','จากเรื่องใหญ่ไปเกร็ดเล็ก',lv5]];
+function printBtns(){return `<div class="btns"><button class="red" data-print="1">พิมพ์ใบดวง A4</button><button class="out" data-print="2">ส่งไฟล์ให้ลูกค้า</button></div><p class="mid" style="text-align:center">ไฟล์ที่ส่งลูกค้าไม่มีกรอบ "สำหรับหมอดู"</p>`}
+function tLV(){if(!G)return `<div class="v2 v3"><div class="bx">ข้อมูลรุ่นนี้ยังไม่มีชั้นเป้าหมาย · รอระบบคำนวณใหม่</div></div>`;
+  const nav=`<div class="nv">${LV.map(([n,nm])=>`<button data-lv="${n}" class="${lvOpen==n?'on':''}"><i>${n}</i><span>${nm}</span></button>`).join('')}</div>`;
+  const sel=printAll?LV:LV.filter(([n])=>n==lvOpen);
+  const body=sel.map(([n,nm,ti,sub,fn])=>`<section class="pn3"><h2><span>${n}</span>${E(ti)}</h2><p class="sub">${E(sub)}</p>${fn()}</section>`).join('')||`<p class="mid" style="text-align:center">แตะเลขด้านบนเพื่อเปิดทีละเรื่อง</p>`;
+  const deep=`<details class="kcd" style="margin-top:22px"><summary><span class="cs"><b>เนื้อลึกจีน / ไทย (ของเดิม)</b><span>ตำราเต็มก่อนสรุปเป็นเลเวล</span></span><i class="chv"></i></summary><div class="cb">${tCN()}${tTH()}</div></details>`;
+  return `<div class="v2 v3"><div class="hd3"><h1>คุณ${E(M.nick)}</h1><span class="adm">แอดมิน</span></div>${birthLine()}${nav}${body}${deep}${printBtns()}${typeof foot=='function'?foot('ใบดวง 5 เลเวล · พรีวิว'):''}${askBox?askForm():''}</div>`}
+
+/* ---- แท็บทิศทาง ---- */
+function tDir(){if(!G)return '';const rows0=G.compass.rows,by={};rows0.forEach(r=>by[r.d]=r);
+  const g=goalSel=='study'?{dirs:rows0.filter(r=>r.star==4).map(r=>({d:r.d}))}:(G.goals[goalSel]||G.goals.money);const hl=new Set((g.dirs||[]).map(x=>x.d));
+  const cell=d=>{const r=by[d];return `<div class="${hl.has(d)?'hl':''}"><b class="kn">${E(r.th)}</b>${lb(r.label)}<div>ไทย: ช่อง${E(r.slot)}<br>จีน: ${E(r.cn.split(' ')[0])} (อันดับ ${r.cn_rank})${r.fav_el?'<br>ทิศธาตุช่วย':''}</div>${(r.year_bad||[]).map(w=>`<span class="yb">${E(w)}</span>`).join('')}${r.star&&G.compass.yd?`<div class="mid">ดาวปีนี้ ${r.star}${r.star_note?' · '+E(r.star_note):''}</div>`:''}</div>`};
+  const sexSel=G.compass_both?`<div class="chips"><button class="cp ${sexView=='m'?'on':''}" data-sex="m">กัวชาย</button><button class="cp ${sexView=='f'?'on':''}" data-sex="f">กัวหญิง</button></div><div class="mid" style="color:#B45309">ใส่เพศเพื่อดูทิศจีนของคุณ</div>`:'';
+  let cg=G.compass;if(G.compass_both){cg=G.compass_both[sexView];cg.rows.forEach(r=>by[r.d]=r)}
+  const yd=cg.yd||G.compass.yd;
+  const body=`<div class="cg">${['NW','N','NE','W'].map(cell).join('')}<div class="ct"><b class="kn">กัว ${cg.kua}</b><small>${E(cg.group)}</small><small>${goalSel=='study'?'เรียน':E(GN[goalSel])}</small></div>${['E','SW','S','SE'].map(cell).join('')}</div>`;
+  const yb=Object.entries(yd.bad).map(([d,w])=>`<div class="ln"><b>${E((by[d]||{}).th||d)}</b><div>${w.map(E).join(' · ')}<em>${yd.no_reno.includes(d)?'ห้ามซ่อม/ตอกเจาะ ปีนี้':'ระวัง'}</em></div></div>`).join('');
+  return `<div class="v2 v3"><div class="top"><b class="kn" style="font-size:20px">ทิศทาง · ${E(M.nick)}</b></div>${birthLine()}${askBtn('ถามทิศพิเศษ','dir')}${goalChips('dir')}${sexSel}${body}
+  <div class="bx"><small>ทิศเลี่ยงปีนี้ ปีจีน ${E(yd.gz)} (${yd.year}) · ${E(yd.starts)}</small>${yb}</div>
+  <div class="why">ตรง 2 ศาสตร์ = ชัดมาก · ฝั่งเดียว = ชัด / ค่อนข้างชัด · ขัดกัน = เปิดไพ่ · ${E(G.compass.how)}</div>${askBtn('ถามทิศพิเศษ','dir')}${typeof foot=='function'?foot('ทิศทาง · ชั้นทดลอง'):''}${askBox?askForm():''}</div>`}
+/* ===== ปฏิทินฤกษ์ยาม ทรง iPhone · คำนวณในเครื่องเฉพาะเดือนที่เปิด (พอร์ตจาก days_calc.py · ตัวตรวจ test_cal_parity เทียบผลกับ Python ทุกวัน) ===== */
+function fmtD(iso){const d=new Date(iso+'T00:00:00');return ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'][d.getDay()]+' '+d.getDate()+' '+['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][d.getMonth()]}
+const todayISO=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+const CAL={
+  HE6:['子丑','寅亥','卯戌','辰酉','巳申','午未'],CHONG:['子午','丑未','寅申','卯酉','辰戌','巳亥'],
+  TRI:{申:'申子辰',子:'申子辰',辰:'申子辰',寅:'寅午戌',午:'寅午戌',戌:'寅午戌',巳:'巳酉丑',酉:'巳酉丑',丑:'巳酉丑',亥:'亥卯未',卯:'亥卯未',未:'亥卯未'},
+  BAD:['破','危','闭'],OK:['成','开','定','满','建','除'],SIGN:['成','定','平'],
+  SHI:[['子','23:00–01:00'],['丑','01:00–03:00'],['寅','03:00–05:00'],['卯','05:00–07:00'],['辰','07:00–09:00'],['巳','09:00–11:00'],['午','11:00–13:00'],['未','13:00–15:00'],['申','15:00–17:00'],['酉','17:00–19:00'],['戌','19:00–21:00'],['亥','21:00–23:00']],
+  ACTS:{any:[],sign:['立券','交易','签约'],open:['开市','开业','开张'],wedding:['嫁娶'],house:['入宅','移徙'],travel:['出行']},
+  ACTN:{any:'ทั่วไป (ไม่เจาะกิจ)',sign:'เซ็นสัญญา',open:'เปิดร้าน/เริ่มงาน',wedding:'แต่งงาน',house:'ขึ้นบ้านใหม่/ย้าย',travel:'เดินทาง'},
+  WDTH:['จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์','อาทิตย์'],WDK:['mon','tue','wed','thu','fri','sat','sun'],
+  GOOD:['ศรี','เดช','มนตรี','บริวาร','อายุ','มูละ','อุตสาหะ'],KALN:['ธงชัย','อธิบดี','อุบาทว์','โลกาวินาศ'],
+  YD:[1,6,4,2,7,5,3,1],YN:[1,5,2,6,3,7,4,1],PLK:{1:'sun',2:'mon',3:'tue',4:'wed',5:'thu',6:'fri',7:'sat'}};
+const pairIn=(L,a,b)=>L.includes(a+b)||L.includes(b+a);
+function calKal(js){const b={ธงชัย:js*10+3,อธิบดี:js%498,อุบาทว์:js*10+2,โลกาวินาศ:js+1120};const o={};for(const k in b)o[k]=[b[k]%7||7,b[k]%8||8];return o}
+function calYam(n,kal,tax){const out=[];for(const part of ['d','n']){const cyc=(part=='d'?CAL.YD:CAL.YN).slice(0,7),s0=cyc.indexOf(n);for(let k=0;k<8;k++){const pl=cyc[(s0+k)%7];const tag=CAL.KALN.find(nm=>kal[nm][1]==k+1)||'';out.push([part+(k+1),pl,tax[CAL.PLK[pl]],tag])}}return out}
+function cnDay(dt,by,dd,act){const lu=Solar.fromYmd(dt.getFullYear(),dt.getMonth()+1,dt.getDate()).getLunar();
+  const off=lu.getZhiXing(),dz=lu.getDayZhi(),dgz=lu.getDayInGanZhi(),bad=[],ok=[];
+  if(CAL.BAD.includes(off))bad.push(`เจ้าวัน ${off} (ห้ามเรื่องมงคล)`);else if(CAL.OK.includes(off))ok.push(`เจ้าวัน ${off}`);
+  if(act=='sign'){(CAL.SIGN.includes(off)?ok:bad).push(`เจ้าวัน ${off} ${CAL.SIGN.includes(off)?'เหมาะ':'ไม่ใช่ 成/定/平 สำหรับเซ็นสัญญา'}`)}
+  if(pairIn(CAL.CHONG,dz,by))bad.push(`วัน${dz} ชนปีเกิด (${by})`);
+  if(pairIn(CAL.CHONG,dz,dd))bad.push(`วัน${dz} ชนวันเกิด (${dd})`);
+  if(pairIn(CAL.HE6,dz,by)||pairIn(CAL.HE6,dz,dd))ok.push(`วัน${dz} 六合 กับดวง`);
+  else if(CAL.TRI[dz]&&(CAL.TRI[dz]==CAL.TRI[by]||CAL.TRI[dz]==CAL.TRI[dd]))ok.push(`วัน${dz} 三合 กับดวง`);
+  const yi=lu.getDayYi()||[];if(CAL.ACTS[act].length&&CAL.ACTS[act].some(k=>yi.includes(k)))ok.push(`ตำราปฏิทินว่า 宜 ${CAL.ACTN[act]}`);
+  const tier=bad.length&&(CAL.BAD.includes(off)||bad.some(w=>w.includes('ชน')))?'ห้าม':(bad.length?'ระวัง':'ดี');
+  const hours=act=='any'?CAL.SHI.map(([z,t])=>{const b=pairIn(CAL.CHONG,z,by)||pairIn(CAL.CHONG,z,dd)||pairIn(CAL.CHONG,z,dz);const g=!b&&(pairIn(CAL.HE6,z,by)||pairIn(CAL.HE6,z,dd)||(CAL.TRI[z]&&(CAL.TRI[z]==CAL.TRI[by]||CAL.TRI[z]==CAL.TRI[dd])));return {z,t,s:b?'ชน':(g?'ดี':'ปกติ')}}):[];
+  return {tier,off,gz:dgz,ok,bad,hours}}
+/* วันเดียว · birth={by_zhi,dd_zhi,tax} · wy=ปฏิทินวัดของปีนั้น (หรือ null) */
+function calcDay(dt,birth,act,wy){const wd=(dt.getDay()+6)%7,m=dt.getMonth()+1,dn=dt.getDate();
+  let wat=null;if(wy){const mm=(wy.months||{})[String(m)]||{};wat=(mm.ok||[]).includes(dn)?'ok':((mm.no||[]).includes(dn)?'no':null)}
+  const slot=birth.tax[CAL.WDK[wd]];let ok=true,why='';
+  if(wd==5){ok=false;why='เสาร์ ไม่ทำงานมงคล (ยกเว้นพุทธาภิเษก)'}else if(wd==3&&act=='wedding'){ok=false;why='พฤหัส ไม่แต่งงาน'}else if(wd==6&&act=='house'){ok=false;why='อาทิตย์ ไม่ขึ้นบ้านใหม่'}
+  const slotBad=slot=='กาลกิณี';let th=(!ok||slotBad)?'ห้าม':(CAL.GOOD.includes(slot)?'ดี':'ระวัง');
+  const tn=(why?[why]:[]).concat(slot?[`วัน${CAL.WDTH[wd]} = ช่อง${slot} ของวันเกิดคุณ`]:[]);
+  const js=dt.getFullYear()+543-((m>4||(m==4&&dn>=16))?1181:1182),kal=calKal(js),n=dt.getDay()+1;
+  const dayk=CAL.KALN.filter(nm=>kal[nm][0]==n),kg=dayk.filter(x=>x=='ธงชัย'||x=='อธิบดี'),kb=dayk.filter(x=>!kg.includes(x));
+  if(kg.length)tn.push('วัน'+CAL.WDTH[wd]+' = วัน'+kg.join('/')+' (จ.ศ. '+js+')');if(kb.length)tn.push('วัน'+CAL.WDTH[wd]+' = วัน'+kb.join('/')+' (จ.ศ. '+js+')');
+  const ys=calYam(n,kal,birth.tax);if(kb.length&&th=='ดี')th='ระวัง';
+  let am=null;if(kb.length&&kg.length&&!slotBad)am=ys.find(y=>y[0][0]=='d'&&kg.includes(y[3])&&y[2]!='กาลกิณี')||null;
+  if(kg.length&&!kb.length&&th=='ระวัง'&&slot&&slot!='กาลกิณี')th='ดี';
+  const cn=cnDay(dt,birth.by_zhi,birth.dd_zhi,act),amOk=!!am&&CAL.GOOD.includes(slot)&&cn.tier=='ดี';
+  let label;
+  if(wat=='ok'&&th=='ดี'&&cn.tier=='ดี')label='ตรง 3 ศาสตร์';
+  else if(wat=='ok'&&amOk)label='ตรง 3 ศาสตร์ '+(+am[0].slice(1)<=4?'ช่วงเช้า':'ช่วงบ่าย');
+  else if(wat=='ok'&&(th!='ดี'||cn.tier!='ดี'))label='ขัด · เปิดไพ่';
+  else if(wat=='no'&&th=='ดี'&&cn.tier=='ดี')label='เลี่ยงงานมงคล';
+  else if(wat=='no')label='เลี่ยง';
+  else if(th=='ดี'&&cn.tier=='ดี')label='ชัดมาก';
+  else if(th=='ห้าม'||cn.tier=='ห้าม')label='เลี่ยง';
+  else if(th=='ดี'||cn.tier=='ดี')label='ค่อนข้างชัด';
+  else label='ระวัง';
+  const iso=dt.getFullYear()+'-'+String(m).padStart(2,'0')+'-'+String(dn).padStart(2,'0');
+  return {d:iso,wat,th,ct:cn.tier,off:cn.off,label,gz:cn.gz,ok:cn.ok,bad:cn.bad,tn,hours:cn.hours,yam:ys,kal:dayk,wat_open:!!wy,js}}
+
+/* ---- สถานะปฏิทิน ---- */
+const WAT={},CALC={};let calReady=typeof Solar!='undefined',calMode=P.get('calv')=='y'?'y':'m',calLoadErr='';
+{const cp=(P.get('cal')||todayISO()).split('-');var calY=+cp[0],calM=(+cp[1]||1)-1}
+function loadCal(){if(calReady||window.__calLoading)return;window.__calLoading=1;
+  const s=document.createElement('script');s.src='js/lunar.js?v=179';
+  s.onload=()=>{calReady=true;draw()};s.onerror=()=>{calLoadErr='โหลดตัวคำนวณปฏิทินไม่ได้ (js/lunar.js)';draw()};document.head.appendChild(s)}
+function ensureWat(be){if(WAT[be]!==undefined)return;if(window.__WAT0&&window.__WAT0[be]){WAT[be]=window.__WAT0[be];return}WAT[be]=null;fetch('data/wat-'+be+'.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){WAT[be]=j;Object.keys(CALC).forEach(k=>{if(k.indexOf('|'+(be-543)+'|')>0)delete CALC[k]});draw()}}).catch(()=>{})}
+function monthRows(y,m,act){const key=act+'|'+y+'|'+m;if(CALC[key])return CALC[key];ensureWat(y+543);
+  const b=DY&&DY.birth;if(!b)return [];const n=new Date(y,m+1,0).getDate(),out=[];
+  for(let d=1;d<=n;d++)out.push(calcDay(new Date(y,m,d),b,act,WAT[y+543]||null));return CALC[key]=out}
+const isGood=r=>/^(ตรง 3 ศาสตร์|ชัดมาก|ชัด$)/.test(r.label);
+const MTH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],MTF=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const dcls=r=>r.label.startsWith('ตรง 3 ศาสตร์')?'g1':({'ชัดมาก':'g1','ชัด':'g1','ค่อนข้างชัด':'g2','ขัด · เปิดไพ่':'a1','ระวัง':'a1','เลี่ยง':'r1','เลี่ยงงานมงคล':'r1'}[r.label]||'n0');
+
+function dayDetail(pr){if(!pr)return `<p class="mid" style="text-align:center">แตะวันที่เพื่อดูเหตุผล</p>`;
+  const wat=pr.wat=='ok'?'ฤกษ์พรหมประสิทธิ์ (วัดท่าซุง)':pr.wat=='no'?'วันห้ามของวัด':(pr.wat_open?'ไม่ใช่วันฤกษ์/ห้ามของวัด':'ยังไม่มีปฏิทินวัดของปีนี้');
+  const pk=pr;return `<div class="cd2"><h3>${E(fmtD(pr.d))} ${lb(pr.label)}</h3>
+  <div class="kit"><span class="ktg">วัด</span><div>${E(wat)}</div></div>
+  <div class="kit"><span class="ktg">ไทย</span><div>${E(pr.th)}<small>${E((pr.tn||[]).join(' · '))}</small></div></div>
+  <div class="kit"><span class="ktg">จีน</span><div>${E(pr.ct)} · เจ้าวัน ${E(pr.off)} (${E(pr.gz)})<small>${E((pr.ok||[]).concat((pr.bad||[]).map(x=>'⚠ '+x)).join(' · '))}</small></div></div>
+  ${dayAct=='any'&&pk.yam?yamBox(pk):''}${dayAct=='any'&&pr.hours&&pr.hours.length?`<h4>ชั่วยามจีนของวันนี้</h4><div class="hrs">${pr.hours.map(h=>`<div class="${h.s=='ดี'?'ok':h.s=='ชน'?'bd':''}">${h.z}<br><small>${h.t}</small><br>${h.s}</div>`).join('')}</div>`:''}</div>`}
+
+function tDay(){if(!DY||!DY.birth)return `<div class="v2 v3"><div class="bx">ยังไม่มีข้อมูลฤกษ์ · รอระบบคำนวณใหม่ (ต้องมีค่าเกิดของดวงนี้)</div></div>`;
+  if(!calReady){loadCal()}
+  const acts=Object.entries(DY.acts).map(([k,v])=>`<button class="cp ${k==dayAct?'on':''}" data-act="${k}">${E(v)}</button>`).join('');
+  const head0=`<div class="hd3"><h1>ฤกษ์ยาม</h1><span class="adm">แอดมิน</span></div>${birthLine()}${askBtn('ถามฤกษ์พิเศษ · 3 ศาสตร์ตรงกัน','day')}<div class="chips hs">${acts}</div>`;
+  const foot0=`<div class="why">${E(DY.closed_note)} · ไทย: กาลโยคตาม จ.ศ. + ยามอัฏฐกาล · จีน: 建除 + ชนปีเกิด/วันเกิด + 六合/三合 · วัดท่าซุง: ตามภาพปฏิทินวัด ไม่คิดเอง<br>กฎวัน: เสาร์ไม่ทำงานมงคล (ยกเว้นพุทธาภิเษก) · พฤหัสไม่แต่งงาน · อาทิตย์ไม่ขึ้นบ้านใหม่ · วัด+ไทย+จีนผ่าน = ตรง 3 ศาสตร์ · วัดให้แต่ขัด = เปิดไพ่ · วัดห้ามแต่ไทยจีนผ่าน = เลี่ยงงานมงคล</div>${typeof foot=='function'?foot('ฤกษ์ยาม · พรีวิว'):''}${askBox?askForm():''}`;
+  if(!calReady)return `<div class="v2 v3">${head0}<div class="bx" style="text-align:center">${E(calLoadErr||'กำลังโหลดตัวคำนวณปฏิทิน…')}</div>${foot0}</div>`;
+  const tdy=todayISO(),be=calY+543;
+  if(calMode=='y'){
+    const tiles=MTF.map((nm,m)=>{const rows=monthRows(calY,m,dayAct),g=rows.filter(isGood).length,bad=rows.filter(r=>r.label=='เลี่ยง'||r.label=='เลี่ยงงานมงคล').length;
+      return `<button class="mt3 ${calY==+tdy.slice(0,4)&&m==+tdy.slice(5,7)-1?'cur':''}" data-pm="${m}"><b>${MTH[m]}</b><span class="gd">${g}</span><small>วันดี</small><i class="bar"><u style="width:${Math.round(g/rows.length*100)}%"></u></i></button>`}).join('');
+    return `<div class="v2 v3">${head0}<div class="cn"><button class="ar" data-cy="-1" aria-label="ปีก่อน">‹</button><b class="ti">พ.ศ. ${be}</b><button class="ar" data-cy="1" aria-label="ปีถัดไป">›</button><button class="td" data-today="1">วันนี้</button></div><div class="yg">${tiles}</div><p class="mid" style="text-align:center">แตะเดือนเพื่อซูมเข้า · ตัวเลข = จำนวนวันที่ "ชัดมาก" ขึ้นไป ของกิจที่เลือก</p>${foot0}</div>`}
+  const rows=monthRows(calY,calM,dayAct),pad=new Date(calY,calM,1).getDay();
+  const cells=Array(pad).fill('<span class="em"></span>').concat(rows.map(r=>`<button class="${dcls(r)} ${r.wat=='ok'?'wok':r.wat=='no'?'wno':''} ${dayPick==r.d?'sel':''} ${r.d==tdy?'tdy':''}" data-day="${r.d}"><b>${+r.d.slice(8)}</b><i></i></button>`)).join('');
+  const pr=rows.find(r=>r.d==dayPick);const nGood=rows.filter(isGood).length;
+  return `<div class="v2 v3">${head0}<div class="cn"><button class="ar" data-cm="-1" aria-label="เดือนก่อน">‹</button><button class="ti" data-zoom="1" aria-label="ดูทั้งปี">${MTF[calM]} ${be} <small>▾</small></button><button class="ar" data-cm="1" aria-label="เดือนถัดไป">›</button><button class="td" data-today="1">วันนี้</button></div>
+  <div class="cal3">${['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'].map(h=>`<div class="h">${h}</div>`).join('')}${cells}</div>
+  <div class="leg"><span><i style="background:#6FBF8B"></i>ดี</span><span><i style="background:#B9DCC4"></i>ค่อนข้างชัด</span><span><i style="background:#F2B873"></i>ระวัง/ขัด</span><span><i style="background:#E58E86"></i>เลี่ยง</span><span><i class="ring"></i>ฤกษ์วัด</span><span><i class="ring ds"></i>วัดห้าม</span></div>
+  <p class="mid" style="text-align:center">เดือนนี้วันดี ${nGood} วัน (คำนวณในเครื่อง ณ ตอนเปิดเดือน)</p>${dayDetail(pr)}${foot0}</div>`}
+
+/* ---- ฟอร์มถามพิเศษ (ทำปุ่ม+ธง ยังไม่คิดเงิน) ---- */
+const PLN={1:'อาทิตย์',2:'จันทร์',3:'อังคาร',4:'พุธ',5:'พฤหัส',6:'ศุกร์',7:'เสาร์'};
+const YT=['06:00','07:30','09:00','10:30','12:00','13:30','15:00','16:30'],YN=['18:00','19:30','21:00','22:30','00:00','01:30','03:00','04:30'];
+function yamBox(p){const row=y=>{const nt=y[0][0]=='n',i=+y[0].slice(1)-1,t0=(nt?YN:YT)[i],t1=i<7?(nt?YN:YT)[i+1]:(nt?'06:00':'18:00');const g=y[3]=='ธงชัย'||y[3]=='อธิบดี',b=y[3]=='อุบาทว์'||y[3]=='โลกาวินาศ',bad=y[2]=='กาลกิณี';return `<div class="${g&&!bad?'ok':(b||bad)?'bd':''}">${t0}–${t1}<br><small>ดาว${PLN[y[1]]}${y[2]?' · '+E(y[2]):''}</small><br>${y[3]?E(y[3]):bad?'กาลกิณี':''}</div>`};
+  return `<div class="kn" style="font-weight:600;margin:6px 0 2px">ยามอัฏฐกาลของวันนี้ (ไทย)</div><div class="hrs">${yamOf(p,'d').map(row).join('')}</div><div class="hrs" style="margin-top:4px">${yamOf(p,'n').map(row).join('')}</div><em style="font-size:12px;opacity:.75">เขียว = ยามธงชัย/อธิบดี · แดง = ยามอุบาทว์/โลกาวินาศ หรือดาวกาลกิณีของคุณ · ช่อง = ทักษาตามวันเกิด</em>`}
+function yamOf(p,k){return (p.yam||[]).filter(y=>y[0][0]==k)}
+function askForm(){return `<div class="tgl"><div class="bx"><h3 class="kn" style="margin:0 0 6px">${askBox=='dir'?'ถามทิศพิเศษ':askBox=='day'?'ถามฤกษ์พิเศษ':'ถามดวงพิเศษ'}</h3><label>เรื่องที่อยากถาม</label><textarea id="aq" rows="3"></textarea><label>วันที่อยากทำ (ถ้ามี)</label><input id="ad" type="date"><div class="btns"><button class="out" data-askx="1">ยกเลิก</button><button class="red" data-asks="1">ส่งให้ท่านพี่</button></div><div class="mid" id="am"></div></div></div>`}
+/* ---- ส่งไฟล์ให้ลูกค้า: ทำเป็นรูป PNG (ตัดกรอบ "สำหรับหมอดู" ออกก่อนถ่าย) ---- */
+async function exportImg(btn){const old=btn.textContent;btn.textContent='กำลังทำไฟล์…';document.body.classList.add('exporting');printAll=true;tab='ov';draw();
+  try{if(!window.html2canvas)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+    await new Promise(r=>setTimeout(r,300));
+    const c=await html2canvas(document.querySelector('.v3'),{scale:2,backgroundColor:'#FBFAF8',ignoreElements:el=>el.classList&&(el.classList.contains('kdr')||el.classList.contains('btns'))});
+    c.toBlob(async b=>{const f=new File([b],'ใบดวง-'+M.nick+'.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'ใบดวง '+M.nick})}catch(e){}}
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}})
+  }catch(e){alert('ทำไฟล์ไม่ได้ในหน้านี้: '+String(e.message||e).slice(0,80))}
+  document.body.classList.remove('exporting');printAll=false;btn.textContent=old;draw()}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-lv],[data-goal],[data-go],[data-act],[data-day],[data-ask],[data-askx],[data-asks],[data-print],[data-sex],[data-cm],[data-cy],[data-zoom],[data-pm],[data-today]');if(!t)return;const a=t.dataset;
+  if(a.lv){const n=+a.lv;lvOpen=lvOpen==n?0:n}
+  else if(a.goal){goalSel=a.goal}else if(a.go){tab=a.go;scrollTo(0,0)}else if(a.act){dayAct=a.act}else if(a.day){dayPick=a.day}else if(a.sex){sexView=a.sex}
+  else if(a.cm){calM+=+a.cm;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}dayPick=null}
+  else if(a.cy){calY+=+a.cy}
+  else if(a.zoom){calMode='y'}else if(a.pm!==undefined){calM=+a.pm;calMode='m';dayPick=null}
+  else if(a.today){const n=new Date();calY=n.getFullYear();calM=n.getMonth();dayPick=todayISO();calMode='m'}
+  else if(a.ask){askBox=a.ask}else if(a.askx){askBox=null}
+  else if(a.asks){const q=document.getElementById('aq').value.trim(),m=document.getElementById('am');if(!q){m.textContent='พิมพ์เรื่องที่อยากถามก่อน';return}
+    try{await sb.ins('special_request',{person_id:(window.__PERSON||{}).id||null,kind:askBox,topic:q,want_date:document.getElementById('ad').value||null});askBox=null;alert_=null}catch(er){m.textContent='ส่งไม่ได้ในหน้านี้ (ต้นแบบ/ยังไม่ได้สร้างตาราง) · '+String(er.message||er).slice(0,60);return}}
+  else if(a.print=='1'){const old=document.title;document.title='ใบดวง-'+M.nick;printAll=true;tab='ov';draw();setTimeout(()=>{print();printAll=false;document.title=old;draw()},300);return}
+  else if(a.print=='2'){exportImg(t);return}
+  draw()});
+var alert_=null;
+
+/* ---------- วาด ---------- */
+function draw(){draw0();askUI();bindShare();penUI();themeFix()}
+function draw0(){
+  document.body.classList.toggle('ph',innerHeight<520||P.get('ph')=='1');
+  document.getElementById('who').innerHTML=`<b>คุณ${E(M.nick)}</b><span>${E(M.born)} · ${hideT?'เวลา ••.••':(M.know_time?E(M.tob)+' น.':'ไม่ทราบเวลาเกิด')} · ${E(M.sex)}${ageTxt()} · ปี${E(M.zodiac)}${yearPil()} · ${E(M.dm)}</span><button class="chip tgt" style="font-size:16px;padding:2px 14px;margin-top:6px">${hideT?'👁 แสดงเวลา':'🙈 ซ่อนเวลา'}</button>`;
+  document.getElementById('tabs').innerHTML=TABS.map(([k,n])=>`<button data-t="${k}" class="${k==tab?'on':''}">${n}</button>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw();scrollTo(0,0)});
+  const stage=tab=='wz';
+  document.getElementById('main').innerHTML={wz:tWZ,ov:tLV,dir:tDir,day:tDay,cn:tCN,th:tTH,card:tCard,sum:tSum}[tab]();
+  if(stage){fitStage();const g=id=>document.getElementById(id);
+    if(g('tg'))g('tg').onclick=()=>{hideT=!hideT;draw()};
+    if(g('pgb'))g('pgb').onclick=()=>{rp=rp?0:1;draw()};
+    document.querySelectorAll('.tick').forEach(x=>x.onclick=()=>{const i=+x.dataset.t;ticks[i]=ticks[i]?0:1;draw()});
+    if(g('fsb'))g('fsb').onclick=goLand;if(g('sm'))g('sm').onclick=()=>{small=true;draw()}}
+  if(tab=='card'){
+    const go=()=>{const ns=(document.getElementById('num').value.match(/\d+/g)||[]).map(Number);
+      if(ns.length!=3)return err('ต้อง 3 เลข');if(ns.some(n=>n<1||n>67))return err('เลข 1–67');if(new Set(ns).size<3)return err('เลขซ้ำ');
+      cerr='';picks=ns.map(n=>n-1);draw()};
+    const err=t=>{document.getElementById('err').textContent=t};
+    document.getElementById('go').onclick=go;document.getElementById('num').onkeydown=e=>{if(e.key=='Enter')go()};
+    const qi=document.getElementById('qin');qi.oninput=()=>{qText=qi.value};qi.onchange=()=>{qText=qi.value;if(picks.length==3)draw()};
+    document.getElementById('qh').onclick=()=>{qText=qi.value;qHide=!qHide;draw()};
+    document.getElementById('clr').onclick=()=>{if(shuffling)return;picks=[];cerr='';shuffling=true;draw();setTimeout(()=>{ord=shuffleDeck();shuffling=false;draw()},1000)};
+    document.querySelectorAll('.bk').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(picks.includes(i)||picks.length>=3)return;picks.push(i);draw()});
+  }
+  document.querySelectorAll('details').forEach(d=>{if(P.get('open')=='1')d.open=true});
+  document.querySelectorAll('.lfb').forEach(b=>b.onclick=()=>{lifeOpen=true;lifeMode=b.dataset.m;draw()});
+  lifeLayer();
+  if(tab=='sum')roadBind();
+}
+
+/* ---------- ถามเสี่ยว (ปุ่มลอย · เฉพาะแท็บเปิดไพ่ 3 ใบ + แผนที่นำทาง) ----------
+   คำถามเก็บที่ consult_person.biz.asks · เครื่องตอบ (ask_engine ตัวเดิมบนคอมงาน) เขียนคำตอบที่ data.answers[รหัสคำถาม]
+   คำตอบ 3 ส่วน: จีน · ไทย · สรุปรวม (ถ้าเปิดไพ่แล้วไพ่ตัดสินตอนจีนไทยไม่ตรงกัน) · ไม่แต่งผลเอง · ถามได้ไม่จำกัดฝั่งแอดมิน */
+let askOpen=false,askList=[],askAns={},askPoll=null;
+const LVN={'+':['ไปทางดี','g'],'~':['ได้ แต่มีเงื่อนไข','m'],'-':['ต้องระวัง','o']};
+function askSec(t,x){if(!x)return '';const l=LVN[x.level]||['','m'];
+  return `<div class="as ${l[1]}"><h5>${t} · ${E(x.level_name||l[0])}</h5>${E(x.angle||x.text||'')}${(x.items||[]).slice(0,3).map(i=>`<div class="sm2">• ${E(i.t)}${i.so?' — '+E(i.so):''}</div>`).join('')}</div>`}
+function askCard(a){const r=askAns[a.id];
+  let b=`<div class="qq">${a.hide?'<i>คำถามส่วนตัว</i>':E(a.q)}<small>${new Date(a.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}${a.cards?' · ใช้ไพ่ '+a.cards.length+' ใบที่เปิดไว้':''}</small></div>`;
+  if(!r)b+=`<div class="as m"><h5>รอเครื่องตอบ…</h5>บันทึกคำถามแล้ว · ถ้ารอนานแปลว่าเครื่องตอบยังไม่เปิด (ต่อหลังไลฟ์)</div>`;
+  else if(r.err)b+=`<div class="as o"><h5>ตอบไม่ได้</h5>${E(r.err)}</div>`;
+  else{b+=(r.sensitive?`<div class="wt">⚠ เรื่องสุขภาพ/ชีวิต: ไม่ฟันธง ไม่บอกอายุขัย ให้ยึดคำแนะนำแพทย์เป็นหลัก</div>`:'')+askSec('ดวงจีน',r.cn)+askSec('ดวงไทย',r.th)+askSec('สรุปรวม',r.sum)+((r.warnings||[]).map(w=>`<div class="wt">⚠ ${E(w.name||'')} ${E(w.so||w.text||'')}</div>`).join(''))}
+  return `<div class="qa">${b}</div>`}
+async function askLoad(){try{const r=(await sb.q('consult_person','id=eq.'+window.__PERSON.id+'&select=biz,ans:data->answers'))[0]||{};
+    askList=((r.biz||{}).asks||[]);askAns=r.ans||{};window.__PERSON.biz=r.biz||{}}catch(e){}}
+async function askSend(){const ta=document.getElementById('askq');const q=(ta.value||'').trim();if(!q)return;
+  const ids=picks.length==3?picks.map(p=>cardAt(p).id):null;
+  const item={id:'q'+Date.now(),q,at:new Date().toISOString(),tab,hide:qHide&&qText==q,...(ids?{cards:ids}:{})};
+  await askLoad();const biz=Object.assign({},window.__PERSON.biz||{});biz.asks=[...(biz.asks||[]),item];
+  try{await sb.upd('consult_person','id=eq.'+window.__PERSON.id,{biz});window.__PERSON.biz=biz;askList=biz.asks;ta.value='';askUI();askStart()}catch(e){alert('บันทึกคำถามไม่สำเร็จ: '+e.message)}}
+function askStart(){clearInterval(askPoll);askPoll=setInterval(async()=>{if(!askOpen||askList.every(a=>askAns[a.id])){clearInterval(askPoll);return}
+  await askLoad();const b=document.getElementById('askbody');if(b)b.innerHTML=askList.slice().reverse().map(askCard).join('')||'<div class="sm">ยังไม่มีคำถาม</div>'},5000)}
+async function askUI(){document.querySelectorAll('.askfab,.askpan').forEach(e=>e.remove());
+  if(!(tab=='card'||tab=='sum'))return;
+  if(!askOpen){const f=document.createElement('button');f.className='askfab';f.textContent='💬 ถามเสี่ยว';f.onclick=async()=>{askOpen=true;await askLoad();askUI();askStart()};document.body.appendChild(f);return}
+  const p=document.createElement('div');p.className='askpan';
+  p.innerHTML=`<div class="ah"><b>💬 ถามเสี่ยว <small style="font-size:16px;color:var(--mute);font-weight:300">แอดมินถามได้ไม่จำกัด</small></b><button class="chip" id="askx">✕ ปิด</button></div>
+<div class="ab2" id="askbody">${askList.slice().reverse().map(askCard).join('')||'<div class="sm" style="font-size:18px">พิมพ์คำถามด้านล่าง หรือกดไมค์บนคีย์บอร์ดมือถือเพื่อพูด · คำตอบแบ่ง 3 ส่วน: ดวงจีน · ดวงไทย · สรุปรวม'+(picks.length==3?'<br>เปิดไพ่ 3 ใบไว้แล้ว → ไพ่จะช่วยตัดสินตอนจีนกับไทยไม่ตรงกัน':'<br>ยังไม่ได้เปิดไพ่ 3 ใบ → ถ้าจีนกับไทยไม่ตรงกัน จะบอกว่าสองศาสตร์เห็นต่าง')+'</div>'}</div>
+<div class="af"><textarea id="askq" placeholder="พิมพ์คำถาม เช่น ปีหน้าควรเปลี่ยนงานไหม" ${''}></textarea><div class="r2"><button class="btn" id="asks">ถามเลย</button><span class="sm" style="font-size:16px">ใช้ผลคำนวณจริงของคุณ${E(M.nick)} เท่านั้น ไม่แต่งเพิ่ม</span></div></div>`;
+  document.body.appendChild(p);document.getElementById('askx').onclick=()=>{askOpen=false;askUI()};document.getElementById('asks').onclick=askSend}
+
+/* ---------- ส่งผลกลับลูกค้า แบบแมนนวล (เฟส 3): PDF A4 + รูป → เมนูแชร์มือถือ → LINE ---------- */
+function shareRow(){return `<div class="shr"><button class="chip" id="pdfb">🖨 บันทึก PDF / พิมพ์ A4</button><button class="chip" id="imgb">🖼 บันทึก/แชร์เป็นรูป</button></div><div class="sm">PDF: กดแล้วเลือก "บันทึกเป็น PDF" แล้วแชร์เข้า LINE · รูป: เปิดเมนูแชร์มือถือเลือก LINE ได้เลย (คอมจะดาวน์โหลดไฟล์) · ระดับที่เปิดอยู่บนจอคือระดับที่ถูกส่ง</div>`}
+function bindShare(){document.querySelectorAll('.tgt').forEach(b=>b.onclick=()=>{hideT=!hideT;draw()});const p=document.getElementById('pdfb'),i=document.getElementById('imgb');if(!p)return;
+  p.onclick=()=>{rl={1:1,2:1,3:1};draw();setTimeout(()=>print(),400)};
+  i.onclick=async()=>{i.textContent='กำลังทำรูป…';try{
+    if(!window.html2canvas)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+    const c=await html2canvas(document.getElementById('main'),{scale:2,backgroundColor:'#FFFDF8'});
+    c.toBlob(async b=>{const f=new File([b],'ผลดวง-'+M.nick+'.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'ผลดวง '+M.nick})}catch(e){}}
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}
+      i.textContent='🖼 บันทึก/แชร์เป็นรูป'})}catch(e){i.textContent='ทำรูปไม่สำเร็จ · ใช้ PDF แทน'}}}
+
+/* ---------- ปากกา S Pen ทับแท็บ WZ (ใช้ตอนไลฟ์ · ไม่บันทึกขึ้นเซิร์ฟเวอร์) ----------
+   pointerType=='pen' → วาด/ลบ · นิ้ว/เมาส์ → เลื่อนหน้า (แตะ = ส่งคลิปต่อให้ช่อง ✓ ใต้ชั้นวาด) · เส้น {c:สี,w:ขนาด,p:[[x,y,แรงกด]...]} พิกัดสัดส่วน 0–1 · เก็บ localStorage ต่อคน */
+const PENK='iyh_pen_'+(window.__PERSON&&window.__PERSON.id);
+const PENCOL=[['#1565C0','น้ำเงิน'],['#111111','ดำ'],['#1B6E35','เขียว'],['#C62828','แดง']],PENSZ=[['เล็ก',1],['กลาง',1.8],['ใหญ่',3.4]];
+let penOn=true,penStrokes=[],penCol=0,penSz=1,penEr=false;try{penStrokes=JSON.parse(localStorage.getItem(PENK)||'[]')}catch(_){}
+const penSave=()=>{try{penStrokes.length?localStorage.setItem(PENK,JSON.stringify(penStrokes)):localStorage.removeItem(PENK)}catch(_){}};
+const penNorm=s=>Array.isArray(s)?{c:'#1565C0',w:1.5,p:s}:s;
+function penUI(){document.querySelectorAll('.pencv,.penbar').forEach(e=>e.remove());
+  if(tab!='wz')return;const sw=document.getElementById('sw');if(!sw)return;
+  const cw=sw.clientWidth,ch=sw.clientHeight,dpr=window.devicePixelRatio||1;
+  const cv=document.createElement('canvas');cv.className='pencv';cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);
+  cv.style.cssText='position:absolute;left:0;top:0;width:'+cw+'px;height:'+ch+'px;z-index:30;touch-action:none;pointer-events:'+(penOn?'auto':'none');
+  if(getComputedStyle(sw).position=='static')sw.style.position='relative';sw.appendChild(cv);
+  const g=cv.getContext('2d');g.scale(dpr,dpr);
+  const paint=()=>{g.clearRect(0,0,cw,ch);g.lineCap='round';g.lineJoin='round';
+    for(const s0 of penStrokes){const s=penNorm(s0),P=s.p;g.strokeStyle=s.c;
+      if(P.length==1){g.lineWidth=s.w;g.beginPath();g.moveTo(P[0][0]*cw,P[0][1]*ch);g.lineTo(P[0][0]*cw+.1,P[0][1]*ch);g.stroke();continue}
+      for(let i=1;i<P.length;i++){const pr=P[i][2]==null?.5:P[i][2];g.lineWidth=s.w*(.6+.8*pr);g.beginPath();g.moveTo(P[i-1][0]*cw,P[i-1][1]*ch);g.lineTo(P[i][0]*cw,P[i][1]*ch);g.stroke()}}};
+  paint();let cur=null,fin=null,erasing=false;
+  const pt=(e,r)=>[(e.clientX-r.left)/cw,(e.clientY-r.top)/ch,e.pressure||.5];
+  const hit=(P,x,y,R)=>{for(let i=0;i<P.length;i++){const ax=P[i][0]*cw,ay=P[i][1]*ch;if(Math.hypot(ax-x,ay-y)<R)return 1;
+      if(i){const bx=P[i-1][0]*cw,by=P[i-1][1]*ch,dx=ax-bx,dy=ay-by,l=dx*dx+dy*dy;if(l){const t=Math.max(0,Math.min(1,((x-bx)*dx+(y-by)*dy)/l));if(Math.hypot(bx+t*dx-x,by+t*dy-y)<R)return 1}}}return 0};
+  const erase=(e,r)=>{const x=e.clientX-r.left,y=e.clientY-r.top,n=penStrokes.length;penStrokes=penStrokes.filter(s=>!hit(penNorm(s).p,x,y,14));if(penStrokes.length!=n)paint()};
+  const isEr=e=>penEr||(e.buttons&32)||(e.buttons&2)||e.button==5;
+  cv.onpointerdown=e=>{if(e.pointerType=='pen'){const r=cv.getBoundingClientRect();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+      if(isEr(e)){erasing=true;erase(e,r)}else{cur={c:PENCOL[penCol][0],w:PENSZ[penSz][1],p:[pt(e,r)]};penStrokes.push(cur);paint()}e.preventDefault()}
+    else{fin={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,id:e.pointerId,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}}};
+  cv.onpointermove=e=>{if(e.pointerType=='pen'&&(cur||erasing)){const r=cv.getBoundingClientRect();
+      if(erasing){(e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(p=>erase(p,r))}
+      else{const L=e.getCoalescedEvents?e.getCoalescedEvents():[];(L.length?L:[e]).forEach(p=>cur.p.push(pt(p,r)));paint()}e.preventDefault()}
+    else if(fin&&e.pointerId==fin.id){if(Math.abs(e.clientX-fin.sx)+Math.abs(e.clientY-fin.sy)>8)fin.moved=true;scrollBy(fin.x-e.clientX,fin.y-e.clientY);fin.x=e.clientX;fin.y=e.clientY}};
+  cv.onpointerup=e=>{if(cur||erasing){cur=null;erasing=false;penSave()}else if(fin&&e.pointerId==fin.id){if(!fin.moved){cv.style.pointerEvents='none';const el=document.elementFromPoint(e.clientX,e.clientY);if(el)el.click();cv.style.pointerEvents=penOn?'auto':'none'}fin=null}};
+  cv.onpointercancel=()=>{cur=null;erasing=false;fin=null};
+  const bar=document.createElement('div');bar.className='penbar';bar.style.cssText='position:fixed;left:8px;bottom:8px;z-index:75;display:flex;gap:5px;align-items:center;background:#fffd;border:1px solid #ccc;border-radius:99px;padding:3px 8px;font-size:13px';
+  const b=(id,t,on)=>`<button class="chip" id="${id}" style="padding:2px 9px;font-size:13px;${on?'outline:2px solid #961C24':''}">${t}</button>`;
+  bar.innerHTML=b('penT','✏'+(penOn?'':' ปิด'),penOn)+PENCOL.map((c,i)=>`<button id="penc${i}" title="${c[1]}" style="width:22px;height:22px;border-radius:50%;border:2px solid ${!penEr&&i==penCol?'#961C24':'#fff'};background:${c[0]};padding:0;cursor:pointer"></button>`).join('')
+    +PENSZ.map((z,i)=>b('pens'+i,z[0],i==penSz)).join('')+b('penE','🩹 ลบ',penEr)+b('penC','🧽 ล้างทั้งหมด',0);
+  document.body.appendChild(bar);
+  document.getElementById('penT').onclick=()=>{penOn=!penOn;penUI()};
+  PENCOL.forEach((_,i)=>document.getElementById('penc'+i).onclick=()=>{penCol=i;penEr=false;penUI()});
+  PENSZ.forEach((_,i)=>document.getElementById('pens'+i).onclick=()=>{penSz=i;penUI()});
+  document.getElementById('penE').onclick=()=>{penEr=!penEr;penUI()};
+  document.getElementById('penC').onclick=()=>{penStrokes=[];penSave();penUI()}}
+
+const SIGNS=['มีน','เมษ','พฤษภ','เมถุน','กรกฎ','สิงห์','กันย์','ตุล','พิจิก','ธนู','มังกร','กุมภ์'];
+const SIGN_POS={'มีน':[1,1],'เมษ':[1,2],'พฤษภ':[1,3],'เมถุน':[1,4],'กรกฎ':[2,4],'สิงห์':[3,4],'กันย์':[4,4],'ตุล':[4,3],'พิจิก':[4,2],'ธนู':[4,1],'มังกร':[3,1],'กุมภ์':[2,1]};
+function thChart(o){
+  const c=o.chart; if(!c) return '';
+  const lag=(!hideT&&c.lagna)||'';
+  const cells=SIGNS.map(sg=>{const ps=c.planets.filter(p=>p.sign==sg);const [r,cl]=SIGN_POS[sg];
+    return `<div class="${lag&&sg==lag?'lg':''}" style="grid-row:${r};grid-column:${cl}"><span class="sg">ราศี${E(sg)}</span>${ps.map(p=>`<span class="pl">${TN(+p.n)}<small> ${E(p.name)} ${p.deg}°</small></span>`).join('')}</div>`}).join('');
+  return `<div class="blk" style="margin:12px 0"><h3 style="margin:0 0 4px">ผังดวงไทย (ดวงกำเนิด)</h3><div class="thc">${cells}<div class="ctr"><b>${E(M.nick)}</b>เกิดวัน${E(o.thday)}<br>${E(M.born)}<br>${lag?'ลัคนาราศี'+E(lag):(hideT?'ซ่อนเวลา · ไม่แสดงลัคนา':'ไม่ทราบเวลาเกิด · ไม่มีลัคนา')}</div></div><div class="sm" style="font-size:14px;color:#6E6E73">เลขในช่อง = เลขดาว ๑อาทิตย์ ๒จันทร์ ๓อังคาร ๔พุธ ๕พฤหัส ๖ศุกร์ ๗เสาร์ ๘ราหู ๙เกตุ · ตำแหน่งดาวจากเครื่องคำนวณจริง${c.known?'':' · ไม่ทราบเวลา จันทร์อาจคลาดราศี'}</div></div>`}
+
+function traitPane(t){
+  const col=(ttl,clr,items)=>`<div style="flex:1;min-width:0"><div style="font-size:30px;font-weight:700;color:${clr};margin-bottom:8px">${ttl}</div>${items}</div>`;
+  const it=a=>(a||[]).map(x=>`<div style="font-size:23px;line-height:1.45;margin-bottom:10px"><b style="color:#5F5B55">${E(x.src.replace(/^(จีน|ไทย) · /,''))}</b><br>${E(x.txt)}</div>`).join('')||'<div style="font-size:22px;color:#6E6E73">ยังไม่มีข้อมูลจากเครื่องคำนวณ</div>';
+  const cf=(t.conflicts||[]).map(c=>`<div style="font-size:23px;line-height:1.45;margin-bottom:12px;border-left:6px solid #B45309;padding-left:12px"><b>${E(c.nm)}</b><br>${E(c.a)}บอก “${E(c.aw.join('/'))}” แต่${E(c.b)}บอก “${E(c.bw.join('/'))}”<br><span style="color:#6E6E73;font-size:20px">เป็นคนมีสองด้าน อ่านจากทั้งคู่ ดูว่าสถานการณ์ไหนด้านไหนออกมา</span></div>`).join('')||'<div style="font-size:23px;color:#1B6E35">จีนกับไทยไม่ขัดกันชัดเจน นิสัยไปทางเดียวกัน</div>';
+  const mt=(t.match||[]).map(m=>E(m.theme)).join(' · ');
+  return `<div class="pn" style="left:30px;top:1880px;width:1860px;height:720px"><h4>นิสัยโดยรวม · แยกจีน / ไทย / จุดที่ขัดกัน</h4><div style="display:flex;gap:30px">${col('จีน (ปาจื้อ)','#961C24',it(t.cn_items))}${col('ไทย (โหราศาสตร์)','#1D4E89',it(t.th_items))}${col('จุดที่ขัดกัน','#B45309',cf+(mt?`<div style="font-size:22px;margin-top:6px"><b style="color:#1B6E35">ตรงกัน</b> ${mt}</div>`:''))}</div></div>`}
+
+const GANWX={甲:'ไม้',乙:'ไม้',丙:'ไฟ',丁:'ไฟ',戊:'ดิน',己:'ดิน',庚:'ทอง',辛:'ทอง',壬:'น้ำ',癸:'น้ำ'},ZHIWX={子:'น้ำ',亥:'น้ำ',寅:'ไม้',卯:'ไม้',巳:'ไฟ',午:'ไฟ',申:'ทอง',酉:'ทอง',丑:'ดิน',辰:'ดิน',未:'ดิน',戌:'ดิน'};
+const LKB=['#B45309','#8E8A84','#1B6E35'];
+const ZMAIN={子:'癸',丑:'己',寅:'甲',卯:'乙',辰:'戊',巳:'丙',午:'丁',未:'己',申:'庚',酉:'辛',戌:'戊',亥:'壬'},ZTH={子:'ชวด',丑:'ฉลู',寅:'ขาล',卯:'เถาะ',辰:'มะโรง',巳:'มะเส็ง',午:'มะเมีย',未:'มะแม',申:'วอก',酉:'ระกา',戌:'จอ',亥:'กุน'},YANGG='甲丙戊庚壬';
+function lucksRow(o){return `<div class="lk">${o.lucks.map(l=>{const g=l.gz[0],z=l.gz[1],gw=GANWX[g],zw=ZHIWX[z];return `<div style="border-color:${LKB[l.lvl]};${l.now?'background:#FDECEC;outline:5px solid #961C24;outline-offset:2px':''}"><span>อายุ ${E(l.age)}</span><b style="color:${WXC[gw]||'#111'}">${E(g)}</b><em style="color:${WXC[gw]||'#111'}">${gw}${YANGG.includes(g)?'หยาง':'หยิน'}</em><b style="color:${WXC[zw]||'#111'}">${E(z)}</b><em style="color:${WXC[zw]||'#111'}">${zw}${YANGG.includes(ZMAIN[z])?'หยาง':'หยิน'}<br>${ZTH[z]}</em><span>พ.ศ. ${l.year}</span>${l.now?'<span style="color:#961C24;font-weight:700">ตอนนี้</span>':''}</div>`}).join('')}</div>`}
+function lucksBars(o){return `<div class="lg2" style="gap:12px">${o.lucks.map(l=>`<div><i style="height:${[70,140,220][l.lvl]}px;background:${LC[l.lvl]};${l.now?'outline:5px solid #961C24;outline-offset:3px':''}"></i><span>${E(l.age)}</span></div>`).join('')}</div>`}
+
+function ageTxt(){if(!M.dob)return '';const [y,m,d]=M.dob.split('-').map(Number),n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1==m&&n.getDate()<d))a--;return ` · อายุ ${a} (จีน ${a+1})`}
+function yearPil(){const p=(D.ov.pillars||[]).find(x=>x.k=='ปี');return p&&p.gan&&p.gan!='?'?` ${p.gan}${p.zhi} ${p.gwx}${p.gp=='+'?'หยาง':p.gp=='-'?'หยิน':''}`:''}
+
+/* ปุ่มธีม "เดิม/พาสเทล" เอาออก (ท่านพี่สั่ง 18 ธ.ค. 69) · ค่าธีมที่เคยจำไว้ไม่มีผลอีก */
+const PST=false;function themeFix(){}
+
+addEventListener('resize',()=>{small=false;draw()});if(P.get('hide')=='1')hideT=true;
+draw();
+if(P.get('h'))setTimeout(()=>document.body.setAttribute('data-h',document.documentElement.scrollHeight),600);
+</script>
+<script>
+(async function(){
+  const boot=document.getElementById('boot'),say=(t)=>{boot.innerHTML=t};
+  if(!sb.ready)return say('ยังไม่ได้ตั้งค่าฐานข้อมูล');
+  if(!sb.loggedIn()){boot.innerHTML='';sb.loginForm(boot,'เข้าสู่ระบบแอดมิน');return}
+  const me=await sb.me();if(!me||!me.is_admin)return say('บัญชีนี้ไม่มีสิทธิ์แอดมิน');
+  const id=new URLSearchParams(location.search).get('id');
+  if(!id)return say('ไม่มี id · เปิดจากหน้าคอนซัลต์ → แตะชื่อคน → "เปิดหน้าผลดวงใหม่" <br><a href="consult.html">ไปหน้าคอนซัลต์</a>');
+  let row;try{row=(await sb.q('consult_person','id=eq.'+encodeURIComponent(id)+'&select=id,name,status,is_test,biz,r:data->r,err:data->err'))[0]}catch(e){return say('โหลดไม่ได้: '+e.message)}
+  if(!row)return say('ไม่พบคนนี้ (อาจถูกลบแล้ว) <br><a href="consult.html">กลับหน้าคอนซัลต์</a>');
+  if(!row.r||row.r.err||!row.r.meta)return say((row.r&&row.r.err?'คำนวณไม่ได้: '+row.r.err:(row.err?'คำนวณไม่ได้: '+row.err:'ระบบกำลังคำนวณหน้าผลดวงของ '+row.name+' (ราว 2 นาที)'))+'<br><button class="btn" onclick="location.reload()">รีเฟรช</button> <a href="consult.html">กลับ</a>');
+  let sh;try{sh=await (await fetch('data/r_shared.json?v='+Date.now())).json()}catch(e){return say('โหลดไพ่ไม่ได้ (data/r_shared.json)')}
+  window.__PERSON={id:row.id,name:row.name,biz:row.biz||{}};
+  window.__D=Object.assign({},row.r,sh);window.__D.life.not_computable=sh.not_computable;
+  document.title='ผลดวง · '+row.name;
+  document.getElementById('app').style.display='';boot.remove();
+  const s=document.createElement('script');s.textContent=document.getElementById('mainjs').textContent;document.body.appendChild(s);
+})();
+</script>
+</body></html>
