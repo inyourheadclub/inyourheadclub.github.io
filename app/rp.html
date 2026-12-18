@@ -263,7 +263,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 .v3 .kit{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #F3F0EB;font-size:16.5px;align-items:flex-start}.v3 .kit:last-child{border-bottom:0}
 .v3 .kit>.ktg{flex:0 0 auto;margin-top:3px;min-width:46px;text-align:center}.v3 .kit>div{flex:1;min-width:0}.v3 .kit small{display:block;color:var(--mute);font-size:15px;margin-top:3px;line-height:1.65}.v3 .kit b{font-weight:500}
 .v3 .sc4{display:flex;align-items:center;gap:12px;margin:2px 0 10px}.v3 .sc4 .tr{display:flex;gap:4px;flex:0 0 130px}.v3 .sc4 .tr i{flex:1;height:8px;border-radius:99px;background:#EEEBE6}.v3 .sc4 .tr i.f{background:var(--r)}.v3 .sc4 span{color:var(--mute);font-size:15px}
-.v3 .lb{font:500 13px Kanit,sans-serif;border:0;color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);padding:1px 11px;border-radius:99px}
+.v3 .lb{font:500 13px Kanit,sans-serif;border:0;color:var(--c);background:var(--bg,#F1EFEB);padding:1px 11px;border-radius:99px}
 /* ไทม์ไลน์ */
 .v3 .kstg{margin:30px 0 8px}.v3 .kstg h3{font:600 20px Kanit,sans-serif;margin:0 0 12px;color:var(--r)}
 .v3 .ktl{position:relative;padding-left:22px;border-left:2px solid #EADFE0;margin-left:6px}
@@ -360,7 +360,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797628767";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797628953";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
 <script type="text/plain" id="mainjs">
 const D=window.__D;
@@ -632,7 +632,8 @@ let goalSel=P.get('goal')||(G&&G.default)||'money'; if(G&&goalSel!='study'&&!G.g
 let lvOpen=P.has('lv')?+P.get('lv'):1,printAll=P.get('all')=='1', dayAct=P.get('act')||'any', dayPick=P.get('day')||null, askBox=null, sexView='m';
 const LBC={'ชัดมาก':'#1B6E35','ตรง 3 ศาสตร์':'#1B6E35','ชัด':'#2E7D4F','ค่อนข้างชัด':'#5F7F5F','ขัด · เปิดไพ่':'#B45309','เลี่ยง':'#B3261E','เลี่ยงงานมงคล':'#B3261E','กลาง':'#8E8A84','ระวัง':'#B45309'};
 const CHEX={'แดง':'#E53935','เหลือง':'#FDD835','ขาว':'#FFFFFF','เขียว':'#43A047','ม่วง':'#8E24AA','ดำ':'#212121','ฟ้า':'#42A5F5','น้ำเงิน':'#1A3FA0','ชมพู':'#F06292','ส้ม':'#FB8C00','เทา':'#9E9E9E','ครีม':'#F3E5AB','ทอง':'#C9A227','เงิน':'#C0C0C0','น้ำตาล':'#8B5A2B'};
-const lb=l=>`<span class="lb" style="--c:${LBC[l]||LBC[String(l).split(' ช่วง')[0]]||'#6E6E73'}">${E(l)}</span>`;
+const tint=h=>'#'+[1,3,5].map(i=>Math.round(255-(255-parseInt(h.substr(i,2),16))*.11).toString(16).padStart(2,'0')).join('');   // แทน color-mix() ที่ตัวทำไฟล์ภาพอ่านไม่ได้
+const lb=l=>{const c=LBC[l]||LBC[String(l).split(' ช่วง')[0]]||'#6E6E73';return `<span class="lb" style="--c:${c};--bg:${tint(c)}">${E(l)}</span>`};
 const cw=c=>`<span><i class="sw" style="background:${CHEX[c]||'#ccc'}"></i>${E(c)}</span>`;
 const seg0=s=>String(s||'').split(' · ')[0].replace(/^#\d\s*/,'');
 const GN={money:'เงิน',work:'งาน',love:'รัก',health:'สุขภาพ',study:'เรียน'};
