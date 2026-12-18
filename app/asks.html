@@ -1,0 +1,18 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ถามพิเศษ · In Your Head</title><meta name="robots" content="noindex"><link rel="stylesheet" href="css/app.css"><style>main{max-width:640px}</style></head><body>
+<header class="top"><h1>ถามพิเศษ</h1><p>คำถามจากหน้าผลดวง · เฉพาะแอดมิน</p></header>
+<main id="app"><div class="card">กำลังโหลด…</div></main>
+<script src="js/config.js"></script><script src="js/sb.js"></script>
+<script>
+var app=document.getElementById('app'),E=sb.esc,K={ov:'ดวง',dir:'ทิศ',day:'ฤกษ์'};
+async function load(){
+  if(!sb.loggedIn()){app.innerHTML='';sb.loginForm(app,'เข้าสู่ระบบแอดมิน');return}
+  var me=await sb.me();if(!me||!me.is_admin){app.innerHTML='<div class="card">บัญชีนี้ไม่มีสิทธิ์แอดมิน</div>';return}
+  var rows=await sb.q('special_request','order=created_at.desc&limit=100');
+  var ids=rows.map(function(r){return r.person_id}).filter(Boolean),N={};
+  if(ids.length)(await sb.q('consult_person','select=id,name&id=in.('+ids.join(',')+')')).forEach(function(p){N[p.id]=p.name});
+  app.innerHTML=rows.length?rows.map(function(r){var done=r.status!=='new';return '<div class="card"'+(done?' style="opacity:.55"':'')+'><b>'+E(N[r.person_id]||'ไม่ระบุชื่อ')+'</b> · '+(K[r.kind]||'ทั่วไป')+' · <small>'+new Date(r.created_at).toLocaleString('th-TH')+'</small><p>'+E(r.topic)+'</p>'+(r.want_date?'<small>วันที่อยากทำ '+E(r.want_date)+'</small><br>':'')+(r.person_id?'<a href="rp.html?id='+r.person_id+'">เปิดผลดวง</a> ':'')+(done?'✅ ตอบแล้ว':'<button class="sm" data-done="'+r.id+'">ตอบแล้ว</button>')+'</div>'}).join(''):'<div class="card">ยังไม่มีคำถาม</div>';
+  app.querySelectorAll('[data-done]').forEach(function(b){b.onclick=async function(){await sb.upd('special_request','id=eq.'+b.dataset.done,{status:'done'});load()}})
+}
+load().catch(function(e){app.innerHTML='<div class="card">โหลดไม่ได้: '+E(e.message)+'</div>'});
+</script></body></html>
