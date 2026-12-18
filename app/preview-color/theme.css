@@ -1,10 +1,37 @@
-/* ชุดสีตามดวง · พรีวิว 19 ธ.ค. 69 · สร้างจาก color_preview.py (อย่าแก้มือ) */
-:root{--t-bg:#F6F7F9;--t-surface:#FFFFFF;--t-line:#E2E6ED;--t-primary:#961C24;--t-secondary:#14213D;--t-gold:#C2A354;--t-goldink:#765A12;--t-goldbg:#FBF7EA;--t-ink1:#14213D;--t-ink2:#3D4A66;--t-ink3:#58647A;--t-good:#1D6B37;--t-goodbg:#E6F3EA;--t-warn:#7E4E00;--t-warnbg:#FCF0D6;--t-bad:#A1180F;--t-badbg:#FCE7E4;--t-offbg:#E4E7ED;--t-offink:#48536A;--t-soft:#EEF1F6}
-:root{--red:var(--t-primary);--cream:var(--t-surface);--bg:var(--t-bg);--line:var(--t-line);--ink:var(--t-ink1);--mute:var(--t-ink3);--ok:var(--t-good);--warn:var(--t-warn);--bad:var(--t-bad);--gray:var(--t-ink3)}
+/* สำเนาจาก iyh_colors.css · อย่าแก้มือ */
+/* ไฟล์สีกลางระบบดวง · ชุดที่ท่านพี่ล็อก 19 ธ.ค. 69 (แถบหัวกรมท่า) · แก้สีที่ไฟล์นี้ที่เดียว
+   ตอนนี้ใช้กับพรีวิว app/preview-color/ เท่านั้น (color_preview.py ก๊อปไปเป็น theme.css) · หน้าจริงยังไม่โหลด */
+:root{
+  --t-bg:#F8F4EA;
+  --t-surface:#FCFAF5;
+  --t-line:#E2E6ED;
+  --t-primary:#961C24;
+  --t-secondary:#14213D;
+  --t-cream:#F2DDA8;
+  --t-gold:#C2A354;
+  --t-goldink:#765A12;
+  --t-goldbg:#FBF7EA;
+  --t-ink1:#14213D;
+  --t-ink2:#3D4A66;
+  --t-ink3:#58647A;
+  --t-good:#1D6B37;
+  --t-goodbg:#E6F3EA;
+  --t-warn:#7E4E00;
+  --t-warnbg:#FCF0D6;
+  --t-bad:#A1180F;
+  --t-badbg:#FCE7E4;
+  --t-offbg:#E4E7ED;
+  --t-offink:#48536A;
+  --t-soft:#EEF1F6;
+}
+:root{--red:var(--t-secondary);--cream:var(--t-surface);--bg:var(--t-bg);--line:var(--t-line);--ink:var(--t-ink1);--mute:var(--t-ink3);--ok:var(--t-good);--warn:var(--t-warn);--bad:var(--t-bad);--gray:var(--t-ink3)}
+html,body,#app,.v2,.v3{background-color:var(--t-bg)}
 html body{background:var(--t-bg);color:var(--t-ink1);font-family:Kanit,sans-serif}
 body *{font-family:Kanit,sans-serif}
 body .pil b,body .lk b,body .pc4 b,body .h12 b{font-family:'Noto Serif SC',serif}
-header.top{background:var(--t-primary);border-bottom:3px solid var(--t-gold)}
+header.top,.hd{background:var(--t-secondary)!important;border-bottom:3px solid var(--t-primary)!important}
+header.top h1,.hd .t b,.hd .who b{color:var(--t-cream)!important;opacity:1!important}
+.hd .tgt,.hd button.chip,#tg{background:var(--t-primary)!important;color:#fff!important;border:1.5px solid #fff!important}
 .card{background:var(--t-surface);border-color:var(--t-line)}
 .card h2,.card h3{color:var(--t-secondary)}
 .card a.lk{background:var(--t-surface);border-color:var(--t-line)}
@@ -24,16 +51,16 @@ button:disabled,button[disabled]{background:var(--t-offbg)!important;color:var(-
 .lights button{color:var(--t-ink1)}.lights button.g.on{background:var(--t-good);border-color:var(--t-good);color:#fff}.lights button.y.on{background:var(--t-warn);border-color:var(--t-warn);color:#fff}.lights button.r.on{background:var(--t-bad);border-color:var(--t-bad);color:#fff}
 .kpi b{color:var(--t-secondary)}
 /* ห้องบัญชาการ */
+.qr{background:#fff}
 .cr{--ivory:var(--t-surface);--navy:var(--t-secondary);--gold:var(--t-gold);--red:var(--t-bad);--yel:var(--t-warn);--grn:var(--t-good);--gry:var(--t-ink3);--ink:var(--t-ink1);border-color:var(--t-line)}
 .cr-n,.cr-sec h3,.cr-row,.cr-book td{border-color:var(--t-line)}.cr-n{border-top-color:var(--t-gold)}.cr-n.red{border-top-color:var(--t-bad)}.cr-n.yellow{border-top-color:var(--t-warn)}.cr-n.green{border-top-color:var(--t-good)}
 .cr-pill.red{background:var(--t-badbg);color:var(--t-bad)}.cr-pill.yellow{background:var(--t-warnbg);color:var(--t-warn)}.cr-pill.green{background:var(--t-goodbg);color:var(--t-good)}.cr-pill.gray{background:var(--t-soft);color:var(--t-ink2)}
 .cr-bar{color:#fff}.cr-foot a{color:#fff}
 .cr .cr-gbig span,.cr .cr-bli small,.cr .cr-blc small{color:var(--t-ink3)}
 /* หน้าผลดวง */
-.v3{--r:var(--t-primary);--ink:var(--t-ink1);--mute:var(--t-ink3);--bd:var(--t-line);--bg:var(--t-bg)}
-.hd{background:var(--t-primary);border-bottom:3px solid var(--t-gold)}
+.v3{--r:var(--t-secondary);--ink:var(--t-ink1);--mute:var(--t-ink3);--bd:var(--t-line);--bg:var(--t-bg)}
 .v3 .adm{background:var(--t-goldbg);color:var(--t-goldink)}
-.v3 .nv button.on i{background:var(--t-secondary);border-color:var(--t-secondary);box-shadow:0 6px 18px #14213D33}.v3 .nv button.on span{color:var(--t-secondary)}
+.v3 .nv button.on i,.v3 .pn3 h2 span{background:var(--t-primary);border-color:var(--t-primary);color:#fff}.v3 .nv button.on i{box-shadow:0 6px 18px #961C2433}.v3 .nv button.on span{color:var(--t-secondary)}
 .v3 .cp.on{background:var(--t-secondary);border-color:var(--t-secondary);color:#fff}.v3 button.cp{background-color:var(--t-surface);color:var(--t-ink1)}.v3 button.cp.on{background:var(--t-secondary);color:#fff}
 .v3 .ktg{background:var(--t-soft);color:var(--t-secondary)}
 .v3 .cs .mt{background:var(--t-goldbg);color:var(--t-goldink)}
