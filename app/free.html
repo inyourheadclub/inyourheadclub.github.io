@@ -29,14 +29,17 @@ function form() {
     '<label>ชื่อเล่น</label><input id="nk" maxlength="30" value="' + E(q.nick || "") + '" autocomplete="off">' +
     '<label>วันเกิด</label><input type="date" id="bd">' +
     '<label>เวลาเกิด (ไม่ทราบเว้นว่างได้)</label><input type="time" id="bt">' +
-    '<label class="chk"><input type="checkbox" id="pd"><span>ยินยอมให้เก็บวัน-เวลาเกิดของฉันเพื่อทำใบดวงนี้ · เก็บไม่เกิน 30 วัน · กดลบได้ทุกเมื่อ</span></label>' +
+    '<label>เพศ (ใช้คำนวณดวง · ต้องเลือก)</label><div style="display:flex;gap:18px;margin:2px 0 8px"><label class="chk"><input type="radio" name="gd" value="m"><span>ชาย</span></label><label class="chk"><input type="radio" name="gd" value="f"><span>หญิง</span></label></div>' +
+    '<label class="chk"><input type="checkbox" id="pd"><span>ยินยอมให้เก็บวัน-เวลาเกิดและเพศของฉันเพื่อทำใบดวงนี้ · เก็บไม่เกิน 30 วัน · กดลบได้ทุกเมื่อ</span></label>' +
     (LIVE ? '<label class="chk"><input type="checkbox" id="lv"><span>ยินดีให้อ่านดวงในไลฟ์ โดยเรียกชื่อเล่นของฉัน (ถ้าถูกสุ่ม ไม่ต้องอยู่ดูสดก็ได้)</span></label>' : "") +
     '<button class="full" id="go">' + (LIVE ? "ส่งวันเกิด รับใบดวง + เลขคิว" : "ดูใบดวงฟรี") + '</button><div id="fm"></div></div>';
   $("go").onclick = async function () {
-    var bd = $("bd").value; if (!bd) return say("err", "ใส่วันเกิดก่อน"); if (!$("pd").checked) return say("err", "ต้องติ๊กยินยอมก่อน");
+    var bd = $("bd").value; if (!bd) return say("err", "ใส่วันเกิดก่อน"); var gd = document.querySelector('input[name="gd"]:checked'); if (!gd) return say("err", "เลือกเพศก่อน (ชาย/หญิง)"); if (!$("pd").checked) return say("err", "ต้องติ๊กยินยอมก่อน");
     this.disabled = true; say("info", "กำลังส่ง…");
     try {
-      var t = await sb.rpc("free_card_submit", { p_nick: $("nk").value.trim() || null, p_date: bd, p_time: $("bt").value || null, p_consent: true, p_src: SRC || null, p_live_ok: LIVE ? !!($("lv") && $("lv").checked) : false });
+      var a = { p_nick: $("nk").value.trim() || null, p_date: bd, p_time: $("bt").value || null, p_consent: true, p_src: SRC || null, p_live_ok: LIVE ? !!($("lv") && $("lv").checked) : false }, t;
+      try { t = await sb.rpc("free_card_submit", Object.assign({ p_gender: gd.value }, a)); }
+      catch (e) { if (!/could not find the function|schema cache/i.test(e.message)) throw e; t = await sb.rpc("free_card_submit", a); }   // ฐานยังไม่ได้รัน free_card_gender.sql → ส่งแบบเดิม ฟอร์มต้องไม่ล้ม
       localStorage.setItem(KEY, t); wait(t);
     } catch (e) { say("err", e.message); this.disabled = false; }
   };
