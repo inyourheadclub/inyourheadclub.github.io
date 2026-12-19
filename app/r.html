@@ -319,6 +319,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 .v3 details{margin-top:0}.v3 summary{font-size:inherit;color:inherit;font-weight:inherit;padding:0;text-align:left}
 .v3 summary:before,.v3 details[open]>summary:before{content:none!important}
 .v3 .kdr .ev::before{display:none}.v3 .kdr .ev{margin:8px 0}
+.v3 .ny-g{color:#1E7A4C;font-weight:600}.v3 .ny-w{color:#9A5A06;font-weight:600}
 
 
 .thc{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(92px,auto);gap:0;border:3px solid #961C24;border-radius:12px;background:var(--t-surface);margin:10px 0;overflow:hidden}
@@ -373,7 +374,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797659039";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797662576";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
 <script type="text/plain" id="mainjs">
 const D=window.__D;
@@ -695,12 +696,17 @@ function lv1(){const t1=D.ov.t1||{},cn=t1.cn_items||[],th=t1.th_items||[],cf=t1.
 const ARE=[['work','งาน',['work','move','big']],['money','เงิน',['money','home']],['love','รัก',['love','child']],['health','สุขภาพ',['surg']]];
 function lv2(){const sc=(C.score||{});
   const evl=p=>`<div class="kit"><span class="ktg">${E(basisTag(p))}</span><div><b>${E(p.name)}</b> ${lb(p.clarity)}<small>${p.cn?'จีน: '+E(p.cn)+'<br>':''}${p.th?'ไทย: '+E(p.th):''}</small></div></div>`;
+  const NYOK=!!(D.life&&D.life.now_year&&D.life.now_year.be==NOW),NY=NYOK?D.life.now_year.areas:{};   // ปีจรรายด้าน (19 ธ.ค. 69) · ไม่มี = ดวงรุ่นเก่า
+  const nyl=x=>`<div class="kit"><span class="ktg">${x.k}</span><div>${x.tone=='+'?'<b class="ny-g">ดี</b> ':x.tone=='-'?'<b class="ny-w">ระวัง</b> ':''}${E(x.t)}</div></div>`;
   const cards=ARE.map(([id,nm,ids])=>{const s=sc[id]||0,ps=ptsIn(ids,NOW),pub=ps.filter(p=>!p.sens),sn=ps.filter(p=>p.sens);
-    const verdict=pub.some(p=>p.label=='ทั้งคู่ตรงกัน')?'จีน+ไทยตรงกัน':pub.length?'ศาสตร์เดียวชี้':'ปีนี้ไม่มีจุดชี้เด่น';
+    const ny=NY[id]||{cn:[],th:[],quiet:[],verdict:''},nyi=ny.cn.map(x=>({...x,k:'จีน'})).concat(ny.th.map(x=>({...x,k:'ไทย'})));
+    const verdict=pub.some(p=>p.label=='ทั้งคู่ตรงกัน')||ny.verdict=='จีน+ไทยตรงกัน'?'จีน+ไทยตรงกัน':pub.length||nyi.length?'ศาสตร์เดียวชี้':ny.verdict||(NYOK?'ปีนี้นิ่ง':'ปีนี้รอคำนวณใหม่');
     const bar=`<div class="sc4"><div class="tr">${[1,2,3,4,5].map(i=>`<i class="${s>=i?'f':''}"></i>`).join('')}</div><span>${s}/5 ทั้งชีวิต</span></div>`;
     const body=bar+`<p><b>ภาพรวมดวง</b> ${E(seg0(C.plus&&C.plus[id]))}</p>${C.minus&&C.minus[id]?`<p class="warn"><b>ระวัง</b> ${E(seg0(C.minus[id]))}</p>`:''}`+
-      `<h4>ปีนี้ (${NOW}) · ${verdict}</h4>`+(pub.length?pub.map(evl).join(''):'<p class="mid">เครื่องไม่พบจุดเหตุการณ์ของด้านนี้ในปีนี้ → ใช้ภาพรวมของดวงข้างบนเป็นหลัก</p>')+sensList(sn);
-    return card(`${nm} <span class="mt">${verdict}</span>`,gist1(pub.length?pub[0].name:(C.plus&&C.plus[id])),body)}).join('');
+      `<h4>ปีนี้ (${NOW}) · ${verdict}</h4>`+pub.map(evl).join('')+
+      (nyi.length?`<p class="mid">ปีจร ${E(D.life.now_year.gz)} แตะด้านนี้</p>`+nyi.map(nyl).join(''):'')+
+      (!pub.length&&!nyi.length?`<p class="mid">ปีนี้ปีจรไม่ได้แตะด้านนี้ · ${E(NYOK?ny.quiet.join(' · '):'ดวงนี้คำนวณไว้ก่อนมีชั้นปีจรรายด้าน · คำนวณใหม่แล้วจะขึ้นคำอ่านปีนี้')}</p>`:'')+sensList(sn);
+    return card(`${nm} <span class="mt" data-v="${verdict}">${verdict}</span>`,gist1(pub.length?pub[0].name:nyi.length?nyi[0].t.replace(/^[\d/–]+ /,''):'ปีนี้เรื่องนี้นิ่ง · ใช้ภาพรวมของดวง'),body)}).join('');
   const lastY=NOW-1,lp=ptsIn(null,lastY),t2=D.ov.t2&&D.ov.t2.main&&D.ov.t2.main.be==lastY?D.ov.t2.main:null;
   const lastBody=(t2?`<div class="kit"><span class="ktg">จีน+ไทย</span><div><b>ปี ${t2.be} · อายุ ${t2.age}</b> ${lb(t2.label)}<small>จีน: ${E(t2.cn)}<br>ไทย: ${E(t2.th)}</small></div></div>`:'')+lp.filter(p=>!p.sens).map(evl).join('')+sensList(lp)||'<p class="mid">ปีที่แล้วเครื่องไม่พบจุดเหตุการณ์เด่น</p>';
   return `<p class="lead">ปีนี้ <b>พ.ศ. ${NOW}</b> · ปี <b>${ygz(NOW-543)}</b><br><span class="mid">ศาสตร์ไหนชี้ตรงกันถึงเรียกว่า "ตรงกัน" · ศาสตร์เดียวชี้ = ใช้เป็นข้อสังเกต</span></p>${cards}`+
