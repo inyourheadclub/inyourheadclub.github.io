@@ -353,6 +353,15 @@ main:has(.v2){padding:8px 6px 40px!important}
 /* พิมพ์/บันทึก PDF A4 (เฟส 3) */
 @media print{@page{size:A4;margin:10mm}.tabs,.askfab,.askpan,.shr,.rdt,.lfb,.tgt,.penbar,.pencv{display:none!important}.hd{padding:10px 18px!important}.hd .t b{font-size:26px!important}.hd .who b{font-size:20px!important}body{background:var(--t-surface)!important}details{display:block}details>summary{display:none}details>*{display:block!important}.rd,.row{break-inside:avoid}main{padding:0 8px!important}}
 .shr{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 6px}
+
+#mk{margin:-12px 0 22px;line-height:normal;letter-spacing:0}#mk h3{margin:8px 0 4px;font-size:16px;color:var(--t-secondary)}#mk .p4,#mk .lk8{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#mk .p4>div,#mk .lk8>div{background:var(--t-surface);border:1.5px solid var(--t-line);border-radius:12px;text-align:center;padding:5px 2px;min-width:0}
+#mk span{display:block;font-size:12px;color:var(--t-ink3)}#mk .ag{font-size:13px;font-weight:600;color:var(--t-secondary)}#mk b{display:block;font:700 30px 'Noto Serif SC',serif;line-height:1.2}#mk .lk8 b{font-size:25px}
+#mk em{display:block;font-style:normal;font-size:12px;font-weight:600;white-space:nowrap}#mk em i{font-style:normal;font-size:14px;font-weight:700}
+#mk small{display:block;font-size:11px;color:var(--t-ink3);line-height:1.35}#mk small.an{font-size:13px;color:var(--t-secondary);font-weight:600}#mk small.god{font-size:13px;color:var(--t-goldink);font-weight:600}
+#mk hr{border:0;border-top:1px solid var(--t-line);margin:4px 8px}#mk .p4>.me{border-color:var(--t-secondary);border-width:2px}#mk .lk8>.now{border:2.5px solid var(--t-primary);background:var(--t-badbg)}
+#mk .thc{margin:4px 0;grid-auto-rows:minmax(68px,auto)}#mk .thc>div{padding:2px 3px;font-size:11px}#mk .thc .sg{font-size:10px}#mk .thc .ctr{font-size:12px}#mk .thc .ctr b{font:600 15px Kanit,sans-serif}#mk .blk{margin:0!important}#mk .blk h3~div.sm{display:none}
+@media print{#mk{margin-top:0}#mk .p4,#mk .lk8>div,#mk .blk{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 
 </head><body><div id="app" style="display:none">
@@ -360,7 +369,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797652770";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797654977";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
 <script type="text/plain" id="mainjs">
 const D=window.__D;
@@ -746,7 +755,7 @@ function tLV(){if(!G)return `<div class="v2 v3"><div class="bx">ข้อมู�
   if(printAll)body=body.replace(/<details(?=[\s>])/g,'<details open');   // พิมพ์/ทำไฟล์/?all=1 = การ์ดพับต้องกางตั้งแต่ตอนวาด
   body=body||`<p class="mid" style="text-align:center">แตะเลขด้านบนเพื่อเปิดทีละเรื่อง</p>`;
   const deep=`<details class="kcd deep" style="margin-top:22px"><summary><span class="cs"><b>เนื้อลึกจีน / ไทย (ของเดิม)</b><span>ตำราเต็มก่อนสรุปเป็นเลเวล</span></span><i class="chv"></i></summary><div class="cb">${tCN()}${tTH()}</div></details>`;
-  return `<div class="v2 v3"><div class="hd3"><h1>คุณ${E(M.nick)}</h1><span class="adm">แอดมิน</span></div>${birthLine()}${nav}${body}${deep}${printBtns()}${typeof foot=='function'?foot('ใบดวง 5 เลเวล · พรีวิว'):''}${askBox?askForm():''}</div>`}
+  return `<div class="v2 v3">${duangChart()}<div class="hd3"><h1>คุณ${E(M.nick)}</h1><span class="adm">แอดมิน</span></div>${birthLine()}${nav}${body}${deep}${printBtns()}${typeof foot=='function'?foot('ใบดวง 5 เลเวล · พรีวิว'):''}${askBox?askForm():''}</div>`}
 
 /* ---- แท็บทิศทาง ---- */
 function tDir(){if(!G)return '';const rows0=G.compass.rows,by={};rows0.forEach(r=>by[r.d]=r);
@@ -1031,7 +1040,7 @@ function thChart(o){
   const c=o.chart; if(!c) return '';
   const lag=(!hideT&&c.lagna)||'';
   const cells=SIGNS.map(sg=>{const ps=c.planets.filter(p=>p.sign==sg);const [r,cl]=SIGN_POS[sg];
-    return `<div class="${lag&&sg==lag?'lg':''}" style="grid-row:${r};grid-column:${cl}"><span class="sg">ราศี${E(sg)}</span>${ps.map(p=>`<span class="pl">${TN(+p.n)}<small> ${E(p.name)} ${p.deg}°</small></span>`).join('')}</div>`}).join('');
+    return `<div class="${lag&&sg==lag?'lg':''}" style="grid-row:${r};grid-column:${cl}"><span class="sg">ราศี${E(sg)}</span>${ps.map(p=>`<span class="pl">${TN(+p.n)}<small> ${E(p.name)}${hideT&&+p.n==2?'':' '+p.deg+'°'}</small></span>`).join('')}</div>`}).join('');
   return `<div class="blk" style="margin:12px 0"><h3 style="margin:0 0 4px">ผังดวงไทย (ดวงกำเนิด)</h3><div class="thc">${cells}<div class="ctr"><b>${E(M.nick)}</b>เกิดวัน${E(o.thday)}<br>${E(M.born)}<br>${lag?'ลัคนาราศี'+E(lag):(hideT?'ซ่อนเวลา · ไม่แสดงลัคนา':'ไม่ทราบเวลาเกิด · ไม่มีลัคนา')}</div></div><div class="sm" style="font-size:14px;color:#6E6E73">เลขในช่อง = เลขดาว ๑อาทิตย์ ๒จันทร์ ๓อังคาร ๔พุธ ๕พฤหัส ๖ศุกร์ ๗เสาร์ ๘ราหู ๙เกตุ · ตำแหน่งดาวจากเครื่องคำนวณจริง${c.known?'':' · ไม่ทราบเวลา จันทร์อาจคลาดราศี'}</div></div>`}
 
 function traitPane(t){
@@ -1046,6 +1055,18 @@ const LKB=['#B45309','#8E8A84','#1B6E35'];
 const ZMAIN={子:'癸',丑:'己',寅:'甲',卯:'乙',辰:'戊',巳:'丙',午:'丁',未:'己',申:'庚',酉:'辛',戌:'戊',亥:'壬'},ZTH={子:'ชวด',丑:'ฉลู',寅:'ขาล',卯:'เถาะ',辰:'มะโรง',巳:'มะเส็ง',午:'มะเมีย',未:'มะแม',申:'วอก',酉:'ระกา',戌:'จอ',亥:'กุน'},YANGG='甲丙戊庚壬';
 function lucksRow(o){return `<div class="lk">${o.lucks.map(l=>{const g=l.gz[0],z=l.gz[1],gw=GANWX[g],zw=ZHIWX[z];return `<div style="border-color:${LKB[l.lvl]};${l.now?'background:#FDECEC;outline:5px solid #961C24;outline-offset:2px':''}"><span>อายุ ${E(l.age)}</span><b style="color:${WXC[gw]||'#111'}">${E(g)}</b><em style="color:${WXC[gw]||'#111'}">${gw}${YANGG.includes(g)?'หยาง':'หยิน'}</em><b style="color:${WXC[zw]||'#111'}">${E(z)}</b><em style="color:${WXC[zw]||'#111'}">${zw}${YANGG.includes(ZMAIN[z])?'หยาง':'หยิน'}<br>${ZTH[z]}</em><span>พ.ศ. ${l.year}</span>${l.now?'<span style="color:#961C24;font-weight:700">ตอนนี้</span>':''}</div>`}).join('')}</div>`}
 function lucksBars(o){return `<div class="lg2" style="gap:12px">${o.lucks.map(l=>`<div><i style="height:${[70,140,220][l.lvl]}px;background:${LC[l.lvl]};${l.now?'outline:5px solid #961C24;outline-offset:3px':''}"></i><span>${E(l.age)}</span></div>`).join('')}</div>`}
+
+const STEMS='甲乙丙丁戊己庚辛壬癸',TENTH=[['ปีเกย','เกียบไช้'],['เจี๊ยะซิ้ง','เซียกัว'],['เพียงไช้','เจียไช้'],['ฉิกสัวะ','เจียกัว'],['เพียงอิ่ง','เจียอิ่ง']];
+function tenGod(dm,ch){const a=STEMS.indexOf(dm),b=STEMS.indexOf(STEMS.includes(ch)?ch:ZMAIN[ch]);return a<0||b<0?'':TENTH[((b>>1)-(a>>1)+5)%5][(a&1)==(b&1)?0:1]}
+function duangChart(){
+  const o=D.ov;if(!o||!o.pillars)return '';
+  const dm=(o.pillars.find(p=>p.k=='วัน')||{}).gan;
+  const sp=(wx,p)=>`<em style="color:${WXC[wx]}">${wx} ${p=='+'?'หยาง':'หยิน'} <i>${p=='+'?'+':'−'}</i></em>`;
+  const cell=p=>{if(p.k=='ยาม'&&(hideT||!p.gp)){const t=hideT?'ซ่อน':'ไม่ทราบ';return `<div><span>เสายาม</span><b>?</b><em>${t}</em><hr><b>?</b><em>${t}</em></div>`}
+    return `<div class="${p.k=='วัน'?'me':''}"><span>เสา${E(p.k)}</span><b style="color:${WXC[p.gwx]}">${E(p.gan)}</b>${sp(p.gwx,p.gp)}<small>${E(p.gg)}</small><hr><b style="color:${WXC[p.zwx]}">${E(p.zhi)}</b>${sp(p.zwx,p.zp)}<small class="an">${E(p.zh)}</small><small>${E(p.zg||'')}</small></div>`};
+  const lk=(o.lucks||[]).map(l=>{const g=l.gz[0],z=l.gz[1];return `<div class="${l.now?'now':''}"><span class="ag">อายุ ${E(l.age)}</span><span>พ.ศ. ${l.year}</span><span>ค.ศ. ${l.year-543}</span><b style="color:${WXC[GANWX[g]]}">${g}</b>${sp(GANWX[g],YANGG.includes(g)?'+':'-')}<small class="god">${tenGod(dm,g)}</small><hr><b style="color:${WXC[ZHIWX[z]]}">${z}</b>${sp(ZHIWX[z],YANGG.includes(ZMAIN[z])?'+':'-')}<small class="an">${ZTH[z]}</small><small class="god">${tenGod(dm,z)}</small></div>`}).join('');
+  const th=D.th_other?thChart(D.th_other).replace('ผังดวงไทย (ดวงกำเนิด)','ดวงไทย · ดวงกำเนิด'):'';
+  return `<div id="mk"><h3>ดวงจีน · 8 ตัวอักษร (4 เสา)</h3><div class="p4">${o.pillars.map(cell).join('')}</div>${lk?`<h3>วัยจร 10 ปี · กรอบแดง = ตอนนี้</h3><div class="lk8">${lk}</div>`:''}${th}</div>`}
 
 function ageTxt(){if(!M.dob)return '';const [y,m,d]=M.dob.split('-').map(Number),n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1==m&&n.getDate()<d))a--;return ` · อายุ ${a} (จีน ${a+1})`}
 function yearPil(){const p=(D.ov.pillars||[]).find(x=>x.k=='ปี');return p&&p.gan&&p.gan!='?'?` ${p.gan}${p.zhi} ${p.gwx}${p.gp=='+'?'หยาง':p.gp=='-'?'หยิน':''}`:''}
