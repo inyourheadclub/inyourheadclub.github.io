@@ -245,21 +245,29 @@
     if (!row || !row.schedule) { D = null; el.innerHTML = '<div class="sc"><div class="sc-bar"><b>ตารางอาณาจักร</b></div><div class="sc-main"><div class="sc-card">ยังไม่มีข้อมูลตาราง · รอตัวเก็บบนคอมรอบถัดไป (ทุก 15 นาที)' + (row && row.errors && row.errors.length ? '<div class="sc-warn">' + row.errors.map(e).join("<br>") + "</div>" : "") + "</div></div></div>"; return; }
     prepare(row.schedule);
     var r = route(), v = r[0], a = r[1], views = { q: vQ, m: vM, w: vW, d: vD, c: vC, f: vF, s: vS, x: vX, t: vT };
+    var sw = '<div class="sc-view"><a class="' + (v === "k" ? "" : "sc-on") + '" href="' + link("w:") + '">ตาราง</a><a class="' + (v === "k" ? "sc-on" : "") + '" href="' + link("k:") + '">กระดาน</a></div>';
+    if (v === "k" && window.KB) {   // กระดานคัมบัง (js/board.js) · ข้อมูลชุดเดียวกัน
+      var sk = status(row), lane = a || KB.lane || "nat";
+      el.innerHTML = '<div class="sc"><div class="sc-bar"><b>กระดานงาน</b><span>' + sk.bar + '</span></div><div class="sc-tabs">' + sw + '</div><div class="sc-main">' + sk.warn + KB.html({ clips: row.schedule.clips, board: row.board, backlog: row.backlog, feed: row.feed }, Date.now(), lane) + "</div></div>";
+      if (!keepScroll && el.getBoundingClientRect().top < 0) el.scrollIntoView();
+      return;
+    }
     if (!views[v]) v = "w", a = "";
     var st = status(row), lv = { q: "ไตรมาส", m: "เดือน", w: "สัปดาห์", d: "วัน" }, on = v === "c" ? "d" : v;
     var wait = D.clips.filter(function (c) { return c.status === "wait"; }).length, empty = D.issues.some(function (i) { return /คิวโพสต์ว่าง/.test(i.title); });
     var head = (v === "w" || v === "d") && (!a || a === TODAY || a === mon(TODAY)) ? '<div class="sc-say">วันนี้: ' + (wait ? wait + " คลิปรอกดผ่าน" : "ไม่มีคลิปรอกดผ่าน") + (empty ? " · คิวลงว่าง" : "") + "</div>" + kpis() : "";
     var sub = function (k, t) { return '<a class="' + (v === k ? "sc-on" : "") + '" href="' + link(k + ":") + '">' + t + "</a>"; };
-    el.innerHTML = '<div class="sc"><div class="sc-bar"><b>ตารางอาณาจักร</b><span>' + st.bar + '</span></div><div class="sc-tabs"><div class="sc-seg">' +
+    el.innerHTML = '<div class="sc"><div class="sc-bar"><b>ตารางอาณาจักร</b><span>' + st.bar + '</span></div><div class="sc-tabs">' + sw + '<div class="sc-seg">' +
       Object.keys(lv).map(function (k) { return '<a class="' + (on === k ? "sc-on" : "") + '" href="' + link(k + ":") + '">' + lv[k] + "</a>"; }).join("") + '</div><div class="sc-sub">' + sub("s", "ซีรีส์") + sub("x", 'ติดตรงไหน <span class="sc-n">' + D.issues.length + "</span>") + sub("t", "เตือนทีม") +
       '</div></div><div class="sc-main">' + st.warn + head + views[v](a) + "</div></div>";
     if (!keepScroll && el.getBoundingClientRect().top < 0) el.scrollIntoView();
   };
   async function fetchRow() {
-    var r = await sb.q("ops_live", "id=eq.1&select=updated_at,schedule:data->schedule,errors:data->errors");
+    var got = await Promise.all([sb.q("ops_live", "id=eq.1&select=updated_at,schedule:data->schedule,errors:data->errors,board:data->board,backlog:data->backlog"), sb.q("ops_feed", "kind=eq.done&order=at.desc&limit=200").catch(function () { return []; })]), r = got[0];
     fetched = Date.now();
     var x = r[0] || null;
-    if (x && x.data) x = { updated_at: x.updated_at, schedule: x.data.schedule, errors: x.data.errors };   // ข้อมูลจำลองในหน้าพรีวิว
+    if (x && x.data) x = { updated_at: x.updated_at, schedule: x.data.schedule, errors: x.data.errors, board: x.data.board, backlog: x.data.backlog };   // ข้อมูลจำลองในหน้าพรีวิว
+    if (x) x.feed = got[1];
     return x;
   }
   SCH.load = async function (el) {

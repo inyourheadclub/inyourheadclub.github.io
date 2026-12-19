@@ -115,6 +115,7 @@
       (live ? (stale ? "ข้อมูลเก่า · " : "สด · ") + "อัปเดต " + hhmm(live.updated_at) + " (" + ago(age) + ")" : "ยังไม่มีข้อมูล") + "</span></div>";
     h += natBox(d.backlog);
     h += todayBox(d.today_box);
+    if (window.KB) h += KB.box({ clips: d.clips, board: d.board, backlog: d.backlog, feed: live.done || feed || [] }, Date.now());
     if (d.gpu && d.gpu.alerts && d.gpu.alerts.length) h += gpuBox(d.gpu);
     h += '<div class="cr-sum">' + (live ? e(d.summary || "") : "ตัวเก็บตัวเลขยังไม่เคยเขียนข้อมูล") + (d.errors && d.errors.length ? "<small>อ่านไม่ได้บางส่วน: " + e(d.errors.join(" · ")) + "</small>" : "") + "</div>";
     h += '<div class="cr-grid">';
@@ -138,9 +139,10 @@
   CR.load = async function (el) {
     /* ดึงเฉพาะคีย์ที่หน้านี้ใช้ · ก้อน data.schedule (ตาราง+ภาพปก) ใหญ่ ให้แท็บตารางงานดึงเอง · เพิ่มคีย์ใหม่ใน data ต้องเพิ่มชื่อที่นี่ */
     var K = ["level", "summary", "errors", "cards", "board", "gpu", "backlog", "football", "parity", "playbook", "today_box"];
-    var r = await Promise.all([sb.q("ops_live", "id=eq.1&select=updated_at," + K.map(function (k) { return k + ":data->" + k; }).join(",")), sb.q("ops_feed", "order=at.desc&limit=50")]);
+    var r = await Promise.all([sb.q("ops_live", "id=eq.1&select=updated_at,clips:data->schedule->clips," + K.map(function (k) { return k + ":data->" + k; }).join(",")), sb.q("ops_feed", "order=at.desc&limit=50"), sb.q("ops_feed", "kind=eq.done&order=at.desc&limit=200").catch(function () { return null; })]);
     var row = r[0][0] || null, live = row;
-    if (row && !row.data) { live = { updated_at: row.updated_at, data: {} }; K.forEach(function (k) { live.data[k] = row[k]; }); }
+    if (row && !row.data) { live = { updated_at: row.updated_at, data: { clips: row.clips } }; K.forEach(function (k) { live.data[k] = row[k]; }); }
+    if (live && r[2]) live.done = r[2];
     CR.render(el, live, r[1]);
   };
 })();
