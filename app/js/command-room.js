@@ -126,6 +126,32 @@
     if (r.fixed.length) h += '<details class="cr-more"><summary>แก้แล้ว / ผ่านเอง ใน 48 ชม. (' + r.fixed.length + ")</summary>" + r.fixed.map(function (x) { return radarRow(x, "fixed", ref); }).join("") + "</details>";
     return h + '<div class="cr-parn">เรดาร์เช็กทุก 15 นาที' + (r.beat ? " · ล่าสุด " + when(r.beat, ref) : "") + "</div></div>";
   }
+  /* กล่อง "เวลาไปไหน" · data.timebox (ops/collect/timebox.py · คำนวณใหม่ทุกจันทร์ · ตัวเลขรวมเท่านั้น) · เขียว = ดีขึ้น แดง = แย่ลง */
+  var TB = [["awake", "รอท่านพี่ (ช่วงตื่น)", -1], ["sleep", "ช่วงหลับ 00–08 น.", -1], ["comp", "คอมรันงาน", 1], ["ai", "AI คิด", 0]];
+  var MON = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+  function span(p) { var a = new Date(p.from), b = new Date(p.to); return a.getDate() + (a.getMonth() === b.getMonth() ? "" : " " + MON[a.getMonth()]) + "–" + b.getDate() + " " + MON[b.getMonth()]; }
+  function diff(now, was, good, unit) {
+    if (was == null || now == null) return '<span class="cr-td mute">ไม่มีค่าเทียบ</span>';
+    var d = Math.round((now - was) * 10) / 10;
+    if (!d) return '<span class="cr-td mute">เท่าเดิม</span>';
+    return '<span class="cr-td ' + (!good ? "mute" : d * good > 0 ? "up" : "dn") + '">' + (d > 0 ? "▲" : "▼") + " " + Math.abs(d) + (unit || "") + "</span>";
+  }
+  function timeBox(t) {
+    if (!t || !t.cur) return '<div class="cr-sec"><h3>เวลาไปไหน</h3><div class="cr-row"><span class="d gray"></span><div class="x">ยังอ่านไม่ได้<small>รอตัวเก็บรอบใหม่</small></div></div></div>';
+    var c = t.cur, p = t.prev, wait = c.pct.awake + c.pct.sleep, was = p ? p.pct.awake + p.pct.sleep : null;
+    var h = '<div class="cr-sec cr-time"><h3>เวลาไปไหน <small>' + e(span(c)) + (t.baseline ? " · ฐานสัปดาห์แรก" : "") + "</small></h3>";
+    h += '<div class="cr-thead">งานนั่งรอ <b>' + wait + "%</b> " + diff(wait, was, -1, " จุด") + (p ? "<small>เทียบ " + e(span(p)) + " ที่ " + was + "%</small>" : "") + "</div>";
+    h += '<div class="cr-tbar" role="img" aria-label="สัดส่วนเวลา 4 ส่วน">' + TB.map(function (k) { return '<i class="' + k[0] + '" style="width:' + c.pct[k[0]] + '%"></i>'; }).join("") + "</div>";
+    h += TB.map(function (k) { return '<div class="cr-trow"><i class="' + k[0] + '"></i><span class="n">' + k[1] + "</span><b>" + c.pct[k[0]] + "%</b>" + diff(c.pct[k[0]], p && p.pct[k[0]], k[2], " จุด") + "</div>"; }).join("");
+    h += '<div class="cr-trow"><i></i><span class="n">รอบแก้ต่องาน 1 ชิ้น</span><b>' + (c.rounds == null ? "-" : c.rounds) + "</b>" + diff(c.rounds, p && p.rounds, -1, "") + "</div>";
+    var cl = c.clips;
+    h += '<details class="cr-more"><summary>นับยังไง / ตัวเลขดิบ</summary><small>' +
+      "งานที่สั่ง " + num(c.sessions) + " เซสชัน รวม " + num(Math.round(c.hours)) + " ชม.-เซสชัน (งานขนานกันบวกกัน) · รอนานสุด " + c.longest_wait_h + " ชม." +
+      (cl ? " · การ์ดคลิปส่งให้กด " + cl.sent + " ใบ สั่งแก้ " + cl.fix + " ครั้ง" : "") + (c.fails ? " · งานล้มที่จดไว้ " + c.fails + " ครั้ง (เริ่มจดไม่ครบสัปดาห์)" : "") +
+      "<br>นับจากบันทึกเซสชันบนคอม ตั้งแต่ข้อความแรกถึงข้อความสุดท้าย · รองานเบื้องหลังนับเป็นคอมไม่เกิน 2 ชม." +
+      "<br>ไม่นับงานตั้งเวลาที่รันนอกเซสชัน · รอบแก้นับจากคำว่า แก้ ไม่ผ่าน ทำใหม่ จึงเป็นค่าประมาณ</small></details>";
+    return h + '<div class="cr-parn">เขียว = ดีขึ้น · แดง = แย่ลง · เทา = ไม่ตัดสิน · อัปเดตทุกจันทร์</div></div>';
+  }
   CR.render = function (el, live, feed) {
     var d = live && live.data || {}, c = d.cards || {}, t = c.tokens, r = c.revenue, k = c.tasks, age = live ? Date.now() - new Date(live.updated_at).getTime() : null;
     var stale = age == null || age > 40 * 60000, lv = !live ? "gray" : stale ? "yellow" : (d.level || "green");
@@ -143,6 +169,7 @@
     h += card("ออเดอร์เดือนนี้", r ? num(r.orders_month) : null, r ? "สมาชิกที่จ่ายแล้ว " + num(r.members_paid) + " · วันนี้ " + num(r.orders_today) : "", r ? "green" : "gray");
     h += card("งานตั้งเวลา", k ? k.ok + "/" + k.total : null, k ? (k.fail.length ? "ติด: " + e(k.fail.join(", ")) : "ปกติทั้งหมดที่เคยรัน") + (k.never ? " · ยังไม่เคยรัน " + k.never : "") : "", k ? (k.fail.length ? "red" : "green") : "gray");
     h += "</div>";
+    h += timeBox(d.timebox);
     feed = feed || [];
     var done = feed.filter(function (x) { return x.kind === "done"; }).slice(0, 8);
     h += '<div class="cr-cols"><div class="cr-sec"><h3>เพิ่งเสร็จ</h3>' + (done.length ? done.map(function (x) { return '<div class="cr-row"><span class="d green"></span><div class="x">' + e(x.title) + "<small>" + e(x.detail || "") + '</small></div><span class="w">' + hhmm(x.at) + "</span></div>"; }).join("") : '<div class="cr-row"><span class="d gray"></span><div class="x">ยังไม่มีงานเสร็จวันนี้</div></div>') + "</div>";
@@ -157,7 +184,7 @@
   };
   CR.load = async function (el) {
     /* ดึงเฉพาะคีย์ที่หน้านี้ใช้ · ก้อน data.schedule (ตาราง+ภาพปก) ใหญ่ ให้แท็บตารางงานดึงเอง · เพิ่มคีย์ใหม่ใน data ต้องเพิ่มชื่อที่นี่ */
-    var K = ["level", "summary", "errors", "cards", "board", "gpu", "backlog", "football", "parity", "playbook", "today_box", "radar"];
+    var K = ["level", "summary", "errors", "cards", "board", "gpu", "backlog", "football", "parity", "playbook", "today_box", "radar", "timebox"];
     var r = await Promise.all([sb.q("ops_live", "id=eq.1&select=updated_at,clips:data->schedule->clips," + K.map(function (k) { return k + ":data->" + k; }).join(",")), sb.q("ops_feed", "order=at.desc&limit=50"), sb.q("ops_feed", "kind=eq.done&order=at.desc&limit=200").catch(function () { return null; })]);
     var row = r[0][0] || null, live = row;
     if (row && !row.data) { live = { updated_at: row.updated_at, data: { clips: row.clips } }; K.forEach(function (k) { live.data[k] = row[k]; }); }

@@ -63,3 +63,18 @@ main:has(.cr){max-width:1040px}
 .cr-bli small{display:block;color:#777;font-size:15px;line-height:1.5}
 .cr-blc h4 .d{width:10px;height:10px;border-radius:50%;flex:none;background:var(--gry)}
 .cr-blc h4 .d.red{background:var(--red)}.cr-blc h4 .d.yellow{background:var(--yel)}.cr-blc h4 .d.green{background:var(--grn)}
+
+/* กล่องเวลาไปไหน */
+.cr-time h3 small{font-weight:400;color:var(--gry)}
+.cr-thead{font-size:18px;font-weight:500;color:var(--navy);margin:4px 0 8px}
+.cr-thead b{font-size:34px;font-weight:600;line-height:1}
+.cr-thead small{display:block;font-weight:400;color:var(--gry)}
+.cr-tbar{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--t-line);margin-bottom:6px}
+.cr-tbar i{display:block;height:100%}
+.cr-time i.awake{background:#14213D}.cr-time i.sleep{background:#6E7B95}.cr-time i.comp{background:#B89B5E}.cr-time i.ai{background:#D9CBA8}
+.cr-trow{display:grid;grid-template-columns:12px minmax(0,1fr) 52px 100px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--t-line)}
+.cr-trow i{width:12px;height:12px;border-radius:3px}
+.cr-trow b{font-weight:600;font-size:18px;text-align:right;color:var(--navy)}
+.cr-td{font-size:15px;text-align:right;font-weight:500}
+.cr-td.up{color:var(--grn)}.cr-td.dn{color:var(--red)}.cr-td.mute{color:var(--gry);font-weight:400}
+.cr-time .cr-more small{display:block;color:var(--gry)}
