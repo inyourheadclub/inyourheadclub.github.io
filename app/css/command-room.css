@@ -19,6 +19,10 @@ main:has(.cr){max-width:1040px}
 .cr-n .v{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;font-family:Kanit,sans-serif;font-weight:600;font-size:38px;line-height:1.1;color:var(--navy);margin:2px 0 4px;overflow-wrap:anywhere}
 .cr-n .v.na{font-family:Kanit,sans-serif;font-size:19px;font-weight:600;color:var(--gry);padding:9px 0}
 .cr-n .s{font-size:15px;color:var(--ink)}
+.cr-pill.blue{background:#DCE6F7;color:#14356b}
+.cr-b .cr-pill{margin:0 8px 2px 0}.cr-b .n{font-weight:500}.cr-b small b{font-weight:600;color:var(--ink)}
+.cr-more summary{min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--navy);font-size:15px;list-style:none}
+.cr-more summary::before{content:"▸"}.cr-more[open] summary::before{content:"▾"}.cr-more summary::-webkit-details-marker{display:none}
 .cr-pill{display:inline-block;font-size:15px;font-weight:600;padding:1px 10px;border-radius:99px;margin-top:6px}
 .cr-pill.red{background:#F8D9DD;color:#7d1220}.cr-pill.yellow{background:#FBEBC8;color:#7a4b06}.cr-pill.green{background:#D6EEDC;color:#1d5a37}.cr-pill.gray{background:#E3E5E9;color:#454b57}
 .cr-sec{padding:14px 16px 4px}

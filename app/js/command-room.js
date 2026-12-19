@@ -79,6 +79,35 @@
     h += (b.items || []).map(function (x) { return '<a class="cr-row" href="#sch/' + e(x.go) + '"><span class="d ' + e(x.level) + '"></span><div class="x">' + e(x.text) + '</div><span class="w">›</span></a>'; }).join("") || '<a class="cr-row" href="#sch/d:"><span class="d green"></span><div class="x">ไม่มีเรื่องรอท่านพี่</div></a>';
     return h + "</div>";
   }
+  /* กล่อง "กำลังทำ / รอท่านพี่" · data.board (ops/collect/board.py) · ทุกแถวมีป้ายสถานะ · งานที่เสร็จ/ปิดแล้วไม่ส่งมา · เวลานับถึงตอนตัวเก็บอ่าน */
+  var BST = { fail: ["red", "ล้ม"], wait: ["yellow", "รอท่านพี่"], doing: ["blue", "กำลังทำ"], unknown: ["gray", "ไม่ทราบ"] };
+  function when(s, ref) { var a = new Date(s), b = new Date(ref); return (a.toDateString() === b.toDateString() ? "" : a.getDate() + "/" + (a.getMonth() + 1) + " ") + hhmm(s); }
+  function dur(m) { m = Math.max(0, Math.round(m)); return m < 60 ? m + " นาที" : Math.floor(m / 60) + " ชม." + (m % 60 ? " " + (m % 60) + " นาที" : ""); }
+  function brow(x, ref) {
+    var a = BST[x.state] || BST.unknown, l = [];
+    if (x.state === "doing") {
+      l.push("<b>เริ่ม " + when(x.started, ref) + " · ทำมา " + dur((new Date(ref) - new Date(x.started)) / 60000) + "</b>");
+      if (x.sub || x.idle >= 10) l.push(e([x.sub, x.idle >= 10 ? "เงียบมา " + dur(x.idle) : ""].filter(Boolean).join(" · ")));
+      if (x.order && x.order !== x.title) l.push("สั่งล่าสุด: " + e(x.order));
+    } else if (x.state === "wait") {
+      if (x.sub) l.push("รอ: " + e(x.sub));
+      if (x.at) l.push("ถามเมื่อ " + when(x.at, ref));
+    } else if (x.state === "fail") {
+      l.push("<b>ล้มเมื่อ " + when(x.at, ref) + "</b> · " + e(x.sub));
+      if (x.kind === "task") {
+        l.push(x.fixing ? "มีคนดูแล้ว: " + e(x.fixing) : "ยังไม่มีใครแจ้งว่ากำลังแก้");
+        if (x.running) l.push("กำลังรันรอบใหม่ ยังไม่รู้ผล"); else if (x.next) l.push("รอบถัดไป " + when(x.next, ref) + " · ผ่านแล้วแถวนี้หายเอง");
+      }
+    }
+    var more = x.kind === "session" ? '<details class="cr-more"><summary>ยอดสะสมทั้งเซสชัน</summary><small>' + num(x.turns) + " รอบคุย · อายุ " + dur(x.minutes) + " · " + mil(x.tokens) + " โทเค็น</small></details>" : "";
+    return '<div class="cr-row cr-b ' + a[0] + '"><div class="x"><span class="cr-pill ' + a[0] + '">' + a[1] + '</span><span class="n">' + e(x.title) + "</span>" + l.map(function (s) { return "<small>" + s + "</small>"; }).join("") + more + "</div></div>";
+  }
+  function boardBox(rows, live) {
+    var h = '<div class="cr-sec"><h3>กำลังทำ / รอท่านพี่</h3>';
+    if (!rows) return h + '<div class="cr-row"><span class="d gray"></span><div class="x">อ่านสถานะงานไม่ได้<small>รอตัวเก็บรอบใหม่</small></div></div></div>';
+    h += rows.length ? rows.map(function (x) { return brow(x, live.updated_at); }).join("") : '<div class="cr-row"><span class="d green"></span><div class="x">ไม่มีงานค้างอยู่ตอนนี้</div></div>';
+    return h + '<div class="cr-parn">งานที่เสร็จหรือปิดแล้วซ่อนเอง</div></div>';
+  }
   CR.render = function (el, live, feed) {
     var d = live && live.data || {}, c = d.cards || {}, t = c.tokens, r = c.revenue, k = c.tasks, age = live ? Date.now() - new Date(live.updated_at).getTime() : null;
     var stale = age == null || age > 40 * 60000, lv = !live ? "gray" : stale ? "yellow" : (d.level || "green");
@@ -96,11 +125,8 @@
     h += "</div>";
     feed = feed || [];
     var done = feed.filter(function (x) { return x.kind === "done"; }).slice(0, 8);
-    var wait = feed.filter(function (x) { return x.kind === "wait" || x.kind === "task"; });
-    var doing = d.doing || [];
     h += '<div class="cr-cols"><div class="cr-sec"><h3>เพิ่งเสร็จ</h3>' + (done.length ? done.map(function (x) { return '<div class="cr-row"><span class="d green"></span><div class="x">' + e(x.title) + "<small>" + e(x.detail || "") + '</small></div><span class="w">' + hhmm(x.at) + "</span></div>"; }).join("") : '<div class="cr-row"><span class="d gray"></span><div class="x">ยังไม่มีงานเสร็จวันนี้</div></div>') + "</div>";
-    h += '<div class="cr-sec"><h3>กำลังทำ / รอท่านพี่</h3>' + wait.map(function (x) { return '<div class="cr-row"><span class="d ' + x.level + '"></span><div class="x">' + e(x.title) + "<small>" + e(x.detail || "") + "</small></div></div>"; }).join("") +
-      (doing.length ? doing.map(function (x) { return '<div class="cr-row"><span class="d yellow"></span><div class="x">' + e(x.label) + "<small>" + x.turns + " รอบคุย · " + x.minutes + " นาที · " + mil(x.tokens) + '</small></div></div>'; }).join("") : (wait.length ? "" : '<div class="cr-row"><span class="d gray"></span><div class="x">ตอนนี้ไม่มีเซสชันที่กำลังทำงาน</div></div>')) + "</div></div>";
+    h += boardBox(d.board, live) + "</div>";
     if (!(d.gpu && d.gpu.alerts && d.gpu.alerts.length)) h += gpuBox(d.gpu);
     h += backlogBox(d.backlog);
     h += footballBox(d.football);
@@ -111,7 +137,7 @@
   };
   CR.load = async function (el) {
     /* ดึงเฉพาะคีย์ที่หน้านี้ใช้ · ก้อน data.schedule (ตาราง+ภาพปก) ใหญ่ ให้แท็บตารางงานดึงเอง · เพิ่มคีย์ใหม่ใน data ต้องเพิ่มชื่อที่นี่ */
-    var K = ["level", "summary", "errors", "cards", "doing", "gpu", "backlog", "football", "parity", "playbook", "today_box"];
+    var K = ["level", "summary", "errors", "cards", "board", "gpu", "backlog", "football", "parity", "playbook", "today_box"];
     var r = await Promise.all([sb.q("ops_live", "id=eq.1&select=updated_at," + K.map(function (k) { return k + ":data->" + k; }).join(",")), sb.q("ops_feed", "order=at.desc&limit=50")]);
     var row = r[0][0] || null, live = row;
     if (row && !row.data) { live = { updated_at: row.updated_at, data: {} }; K.forEach(function (k) { live.data[k] = row[k]; }); }
