@@ -64,11 +64,20 @@
     }).join("");
     return h + "</div></div>";
   }
+  /* กล่อง "วันนี้" · data.today_box (ตัวเก็บสร้างจากข้อมูลชุดเดียวกับแท็บตารางงาน) · แตะไปแท็บตาราง */
+  function todayBox(b) {
+    if (!b) return "";
+    var today = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
+    var h = '<div class="sc-todaybox"><h3><span>วันนี้' + (b.date !== today ? " <small>(ข้อมูลของ " + e(b.date) + ")</small>" : "") + '</span><a href="#sch/w:">ตารางงาน ›</a></h3>';
+    h += (b.items || []).map(function (x) { return '<a class="cr-row" href="#sch/' + e(x.go) + '"><span class="d ' + e(x.level) + '"></span><div class="x">' + e(x.text) + '</div><span class="w">›</span></a>'; }).join("") || '<a class="cr-row" href="#sch/d:"><span class="d green"></span><div class="x">ไม่มีเรื่องรอท่านพี่</div></a>';
+    return h + "</div>";
+  }
   CR.render = function (el, live, feed) {
     var d = live && live.data || {}, c = d.cards || {}, t = c.tokens, r = c.revenue, k = c.tasks, age = live ? Date.now() - new Date(live.updated_at).getTime() : null;
     var stale = age == null || age > 40 * 60000, lv = !live ? "gray" : stale ? "yellow" : (d.level || "green");
     var h = '<div class="cr"><div class="cr-bar"><span class="cr-dot ' + (stale ? "yellow" : "green") + '"></span><b>ห้องบัญชาการ</b><span class="t">' +
       (live ? (stale ? "ข้อมูลเก่า · " : "สด · ") + "อัปเดต " + hhmm(live.updated_at) + " (" + ago(age) + ")" : "ยังไม่มีข้อมูล") + "</span></div>";
+    h += todayBox(d.today_box);
     if (d.gpu && d.gpu.alerts && d.gpu.alerts.length) h += gpuBox(d.gpu);
     h += '<div class="cr-sum">' + (live ? e(d.summary || "") : "ตัวเก็บตัวเลขยังไม่เคยเขียนข้อมูล") + (d.errors && d.errors.length ? "<small>อ่านไม่ได้บางส่วน: " + e(d.errors.join(" · ")) + "</small>" : "") + "</div>";
     h += '<div class="cr-grid">';
@@ -93,7 +102,11 @@
     el.innerHTML = h;
   };
   CR.load = async function (el) {
-    var r = await Promise.all([sb.q("ops_live", "id=eq.1"), sb.q("ops_feed", "order=at.desc&limit=50")]);
-    CR.render(el, r[0][0] || null, r[1]);
+    /* ดึงเฉพาะคีย์ที่หน้านี้ใช้ · ก้อน data.schedule (ตาราง+ภาพปก) ใหญ่ ให้แท็บตารางงานดึงเอง · เพิ่มคีย์ใหม่ใน data ต้องเพิ่มชื่อที่นี่ */
+    var K = ["level", "summary", "errors", "cards", "doing", "gpu", "backlog", "football", "parity", "playbook", "today_box"];
+    var r = await Promise.all([sb.q("ops_live", "id=eq.1&select=updated_at," + K.map(function (k) { return k + ":data->" + k; }).join(",")), sb.q("ops_feed", "order=at.desc&limit=50")]);
+    var row = r[0][0] || null, live = row;
+    if (row && !row.data) { live = { updated_at: row.updated_at, data: {} }; K.forEach(function (k) { live.data[k] = row[k]; }); }
+    CR.render(el, live, r[1]);
   };
 })();
