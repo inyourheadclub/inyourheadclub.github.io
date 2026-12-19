@@ -139,7 +139,7 @@
     var id = c.rid || (c.rv && c.rv.id), mine = (REQ || []).filter(function (q) { return q.review_id === id && !q.is_test; });
     var cur = c.rv ? mine.filter(function (q) { return q.review_sent === c.rv.sent; })[0] : mine[0];
     var h = cur ? reqLine(cur) : "";
-    if (!c.rv || c.status !== "wait") return h || (c.status === "wait" ? "<div>คลิปนี้ยังไม่มีการ์ดให้กด จึงสั่งจากหน้านี้ไม่ได้</div>" : "<div>คลิปนี้ไม่ได้รอกดผ่าน จึงไม่มีอะไรให้สั่ง</div>");
+    if (!c.rv || c.status !== "wait") return h || (c.status === "wait" ? "<div>ยังไม่มีการ์ดรุ่นปัจจุบันให้กด (รอการ์ดใหม่) จึงสั่งจากหน้านี้ไม่ได้</div>" : "<div>คลิปนี้ไม่ได้รอกดผ่าน จึงไม่มีอะไรให้สั่ง</div>");
     if (REQ === null) return "<div>อ่านสถานะคำสั่งไม่ได้ตอนนี้ · กดใน Telegram ไปก่อน</div>";
     if (cur && cur.status !== "failed") return h;
     var err = UI.id === c.id && UI.err ? '<div class="sc-warn">ส่งคำสั่งไม่ได้: ' + e(UI.err) + "</div>" : "", off = UI.busy ? " disabled" : "";
