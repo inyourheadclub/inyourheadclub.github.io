@@ -1,0 +1,90 @@
+<!doctype html><html lang=th><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><link rel=icon href="logo.png"><title>ห้องซ้อมไลฟ์ · เสียงในหัวเชียร์บอล</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap" rel=stylesheet>
+<style>
+*{box-sizing:border-box}body{font-family:'Mitr',sans-serif;margin:0;background:#111;color:#fff}
+.top{background:#961C24;padding:10px 14px;font-size:18px;font-weight:600;border-bottom:3px solid #FFD400}.top small{display:block;font-size:13px;font-weight:400}
+.w{max-width:560px;margin:0 auto;padding:10px}
+.tv{position:sticky;top:0;z-index:5;background:#111;padding:4px 0}
+.box{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#333}
+.box iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0;pointer-events:none}
+button{font:inherit;border:0;border-radius:12px;color:#fff;background:#961C24;cursor:pointer;font-weight:600;touch-action:manipulation}
+.row{display:flex;gap:8px;margin-top:8px}.big{flex:1;font-size:21px;padding:18px 6px;min-width:0}.big small{display:block;font-size:12px;font-weight:400;opacity:.85}
+.y{background:#FFD400;color:#111}.k{background:#444}.sm{flex:1;font-size:14px;padding:10px 6px}
+#snd{width:100%;font-size:19px;padding:14px;background:#2E7D4F;margin-top:8px}
+#msg{color:#FFD400;min-height:26px;margin:8px 0 0;text-align:center}
+details{background:#1E1E22;border-radius:12px;padding:10px 12px;margin-bottom:8px}summary{font-weight:600;color:#FFD400;cursor:pointer}
+details h4{margin:10px 0 2px;font-size:15px}details ol{margin:0;padding-left:20px;font-size:14px;line-height:1.6}
+.note{font-size:13px;opacity:.7;line-height:1.5;margin-top:10px}
+</style></head><body>
+<div class=top>🎮 ห้องซ้อมไลฟ์<small>กดผิดกดถูกได้ ไม่ขึ้นไลฟ์ ไม่แตะระบบจริง</small></div>
+<div class=w>
+<details><summary>📋 คู่มือหน้าเดียว (แตะเปิด)</summary>
+<h4>ก่อนไลฟ์</h4><ol>
+<li>เสียบไมค์ Maono และกล้อง</li>
+<li>ให้เสียงคอมออกลำโพง ไม่ใช่หูฟัง</li>
+<li>เสี่ยวเอ้อเปิดระบบ 21:15 และส่งลิงก์หน้าปุ่มจริงเข้า Telegram</li>
+<li>คลิกจอแท็บลำโพง 1 ครั้ง ให้เสียงออก</li>
+<li>ลองกด F9 → F7 → F8 แล้วสกอร์ต้องกลับเป็น 0-0</li>
+<li>ชื่อไลฟ์ห้ามมี LIVE / vs / ดูสด</li>
+<li>ตอบช่อง "สร้างมาเพื่อเด็ก" เอง แล้วค่อยกด Go LIVE</li></ol>
+<h4>ระหว่างไลฟ์</h4><ol>
+<li>แมนยูยิง → F9 (เพลง EDM)</li>
+<li>คู่แข่งยิง → F10 (ธรณีกรรแสง)</li>
+<li>กดผิด หรือ VAR ไม่ให้ → F8</li>
+<li>รีเพลย์มาแล้ว อยากเล่นการ์ตูนเลย → F7</li>
+<li>ไม่อยากเล่นการ์ตูน → F6</li>
+<li>ลืมกด ไม่เป็นไร ระบบเด้งเองช้ากว่าภาพจริงหน่อย อย่ากดซ้ำ</li>
+<li>เสียงจากปุ่ม Maono หยุดด้วย F8 ไม่ได้ ต้องหยุดที่ Maono</li></ol>
+<h4>หลังไลฟ์</h4><ol>
+<li>จบเกม รอการ์ดหัวข้อคุยใน Telegram</li>
+<li>คุยต่อราว 15 นาที</li>
+<li>กดหยุดไลฟ์ใน Restream</li>
+<li>ไฮไลต์ระบบตัดให้เอง รอปุ่มกดผ่านใน Telegram</li></ol>
+</details>
+<div class=tv><div class=box id=box><iframe id=scr title="จอตัวอย่าง" src="screen.html?spk=1&v=e442adbc"></iframe></div></div>
+<button id=snd>🔊 แตะตรงนี้ก่อน เพื่อเปิดเสียง</button>
+<div class=row><button class=big data-a=mun>MUN ยิง<small>F9</small></button><button class=big data-a=opp>ARS ยิง<small>F10</small></button></div>
+<div class=row><button class="big k" data-a=undo>↩ ย้อน<small>F8 · กดผิด / VAR</small></button></div>
+<div class=row><button class="big y" data-a=crush>ขยี้เลย!<small>F7</small></button><button class="big k" data-a=skip>ข้ามขยี้<small>F6</small></button></div>
+<div id=msg></div>
+<div class=row><button class="sm k" data-a=popside>ย้ายป๊อปอัพ ซ้าย/ขวา</button><button class="sm k" data-a=zoom>🔍 ซูมฉาก</button><button class="sm k" data-a=reset>เริ่มใหม่ 0-0</button></div>
+<div class=note>ไม่มีเสียงบน iPhone: ปิดโหมดเงียบแล้วแตะปุ่มเปิดเสียงอีกครั้ง<br>เสียงเฮ เสียงกระแทก เสียง "โอ้" ในห้องซ้อมเป็นเสียงแทน บนไลฟ์จริงเป็นอีกชุด ส่วนเพลงกับเสียงปุ้มตรงกับของจริง</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+// เสียง: ปลดล็อกด้วยการแตะครั้งเดียว (มือถือห้ามเล่นเอง) แล้วจอตัวอย่างยืมเครื่องเล่นนี้
+const AC=new (window.AudioContext||window.webkitAudioContext)(),BUF={};
+window.LOG=[];
+function load(n){return BUF[n]||(BUF[n]=fetch('sfx/'+n+'.mp3?v=e442adbc').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))))}
+['popper','yeah','impact','ooo','goal-edm','goal-sad','boing'].forEach(n=>load(n).catch(()=>{}));
+window.makeAudio=function(url){const n=String(url).split('/').pop().replace(/\.mp3.*$/,'');let g=null,s=null,vol=1,dead=false;
+  return {src:String(url),get volume(){return vol},set volume(v){vol=v;if(g)g.gain.value=v},
+    play(){dead=false;return load(n).then(b=>{if(dead)return;s=AC.createBufferSource();g=AC.createGain();g.gain.value=vol;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start();LOG.push(['play',n]);s.onended=()=>LOG.push(['end',n])})},
+    pause(){dead=true;if(s){try{s.stop()}catch(e){}LOG.push(['stop',n])}}}};
+function unlock(){AC.resume();const s=AC.createBufferSource();s.buffer=AC.createBuffer(1,1,22050);s.connect(AC.destination);s.start();$('snd').textContent='🔊 เสียงเปิดแล้ว'}
+$('snd').onclick=unlock;
+// กติกาเดียวกับเซิร์ฟเวอร์จริง (studio.py: press_goal / undo_goal / crush_now / crush_skip)
+const WAIT=6.5,LEN=4.5,T0=()=>Date.now()/1000;
+let S;const fresh=()=>({mg:{home:0,away:0},presses:[],flash:null,crush:null,side:'left'});S=fresh();
+const TEAM={home:{name:'อาร์เซนอล',en:'Arsenal',abbr:'ARS',color:'#e20520',id:'359'},away:{name:'แมนยู',en:'Manchester United',abbr:'MUN',color:'#da020e',id:'360'}};
+window.state=function(){const teams={home:{...TEAM.home,score:String(S.mg.home)},away:{...TEAM.away,score:String(S.mg.away)}},now=T0(),c=S.crush;
+  return {m:{state:'in',detail:'1st Half',clock:"23'",period:1,teams,stats:[],events:[],table:[]},match:{"date": "2026-12-20", "home": "อาร์เซนอล", "away": "แมนยู", "competition": "พรีเมียร์ลีก", "kickoff_th": "23:30", "venue": "เอมิเรตส์ สเตเดียม", "espn_id": "401879204"},q:null,pin:null,chat:[],brk:false,side:S.side,crush_full:false,crush_len:LEN,
+    flash:S.flash&&S.flash.until>now?S.flash:null,crush:c&&now<c.due+LEN+1.5?{...c,in:+(c.due-now).toFixed(2)}:null,ev:null}};
+function press(who){const sd=who==='mun'?'away':'home',o=sd==='home'?'away':'home',t=T0();
+  if(S.presses.some(p=>p.side===sd&&t-p.ts<20))return 'กดซ้ำ (ข้ามให้แล้ว) · ของจริงก็กันไว้ 20 วิ';
+  const n=S.mg[sd]+1;S.presses.push({side:sd,ts:t,n});S.mg[sd]=n;
+  S.flash={goal:sd,id:TEAM[sd].id,vid:TEAM[o].id,color:TEAM[sd].color,abbr:TEAM[sd].abbr,who:'',n,until:t+4,manual:true};
+  S.crush={k:sd+n+'-'+Date.now(),side:sd,n,due:t+WAIT};return 'ประตู '+TEAM[sd].abbr+' ลูกที่ '+n}
+const ACT={mun:()=>press('mun'),opp:()=>press('opp'),
+  undo(){const p=S.presses.pop();if(!p)return 'ไม่มีลูกให้ย้อน';S.mg[p.side]=p.n-1;S.flash=S.crush=null;return 'ย้อนแล้ว ('+TEAM[p.side].abbr+')'},
+  crush(){const c=S.crush;if(!c)return 'ยังไม่มีประตูให้ขยี้';c.due=T0();c.k=c.side+c.n+'-'+Date.now();return 'ขยี้เลย!'},
+  skip(){S.crush=null;return 'ข้ามฉากขยี้แล้ว'},
+  popside(){S.side=S.side==='left'?'right':'left';return 'ป๊อปอัพอยู่'+(S.side==='left'?'ซ้าย':'ขวา')},
+  zoom(){Z=!Z;fit();return Z?'ซูมฉากอยู่ (กดอีกครั้งเพื่อกลับ)':'จอเต็ม'},
+  reset(){S=fresh();return 'เริ่มใหม่ 0-0'}};
+function act(a){unlock();if(navigator.vibrate)navigator.vibrate(60);$('msg').textContent=ACT[a]()}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a));
+addEventListener('keydown',e=>{const a={F9:'mun',F10:'opp',F8:'undo',F7:'crush',F6:'skip'}[e.key];if(a){e.preventDefault();if(!e.repeat)act(a)}});
+let Z=false;function fit(){const w=$('box').clientWidth,k=w/1280*(Z?1.75:1);$('scr').style.transform=Z?`translate(${w/2-640*k}px,${w*9/16-720*k}px) scale(${k})`:`scale(${k})`}
+addEventListener('resize',fit);fit();
+</script></body></html>

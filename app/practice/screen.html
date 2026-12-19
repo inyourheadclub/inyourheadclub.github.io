@@ -1,0 +1,273 @@
+<!doctype html><html lang=th><head><meta charset=utf-8><title>จอไลฟ์ · เสียงในหัวเชียร์บอล</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Kanit:wght@600;700&display=swap" rel=stylesheet>
+<script>window.fetch=u=>Promise.resolve({json:async()=>JSON.parse(JSON.stringify(parent.state())),text:async()=>''});window.Audio=function(u){return parent.makeAudio(u)};document.documentElement.style.background='#4a4f58';</script><style>
+/* สีช่อง: แดง #961C24 · เหลือง #FFD400 · ดำ #1D1D1F (brand/colors.md) · ทุกขนาดเป็น vw → ยืดตามกล่องวิดเจ็ต 16:9 */
+:root{--red:#961C24;--yel:#FFD400;--ink:#1D1D1F;--glass:rgba(12,14,18,.86)}
+*{box-sizing:border-box}html,body{margin:0;background:transparent;font-family:'Mitr','Leelawadee UI',sans-serif;color:#fff;overflow:hidden;height:100vh}
+.brand{position:fixed;left:2vw;top:1.6vw;display:flex;align-items:center;gap:.8vw;background:var(--red);padding:.5vw 1.1vw;border-radius:.8vw;font-size:1.3vw;font-weight:600;box-shadow:0 .4vw 1.2vw rgba(0,0,0,.4)}
+.brand img{height:1.9vw}.brand .live{background:#fff;color:var(--red);border-radius:.4vw;padding:0 .5vw;font-size:1vw}
+/* สกอร์บอร์ด */
+.sb{position:fixed;left:2vw;top:1.6vw;display:flex;align-items:stretch;height:4.2vw;overflow:hidden;box-shadow:0 .5vw 1.6vw rgba(0,0,0,.5);font-weight:600;background:rgba(18,18,22,.92)}
+.sb .bd{width:.5vw}.sb .chn{display:flex;align-items:center;gap:.5vw;padding:0 .9vw;background:#961C24;color:#fff;font-size:1.25vw;line-height:1.25;white-space:nowrap}.sb .chn img{height:2.8vw}
+.sb .tm{display:flex;align-items:center;gap:.8vw;padding:0 1.3vw;font-size:2.4vw;color:#fff;letter-spacing:.1vw}
+.sb .tm img{height:3.2vw;width:3.2vw;object-fit:contain}
+.sb .sc{background:#fff;color:var(--ink);font-size:2.7vw;display:flex;align-items:center;padding:0 1.2vw;gap:.9vw}
+.sb .sc i{width:.15vw;height:2.6vw;background:#333;display:block}
+.sb .ck{background:#37003C;color:#fff;font-size:2.4vw;display:flex;align-items:center;padding:0 1.4vw;min-width:9vw;justify-content:center;letter-spacing:.1vw}
+.gl{position:fixed;left:2vw;background:#000;color:#fff;font-size:1.7vw;padding:.15vw .8vw;font-weight:500}
+.add{position:fixed;background:linear-gradient(90deg,#E90052,#FF5A1F);color:#fff;font-size:2vw;font-weight:600;text-align:center;padding:.1vw 0;box-shadow:0 .4vw 1vw rgba(0,0,0,.45)}
+.rc{position:fixed;left:1vw;bottom:1.4vw;width:24vw;height:22vw;border:0;border-radius:.8vw;background:transparent;opacity:.88}
+.wm{position:fixed;right:3.3vw;top:.4vw;background:var(--red);border-radius:.5vw;padding:.2vw .8vw;display:flex;align-items:center;gap:.6vw;box-shadow:0 .4vw 1.2vw rgba(0,0,0,.45);font-size:1.1vw;font-weight:600;border-bottom:.2vw solid var(--yel)}.wm img{height:2vw}
+.bn{position:fixed;left:50%;transform:translateX(-50%);bottom:1.4vw;width:33vw;background:var(--glass);border-radius:1vw;overflow:hidden;box-shadow:0 .5vw 1.6vw rgba(0,0,0,.5);text-align:center}
+.bn .h{background:var(--red);color:#fff;font-size:1.4vw;font-weight:600;padding:.25vw 0;border-bottom:.2vw solid var(--yel)}
+.bn .r{display:flex;align-items:center;gap:.7vw;font-size:1.3vw;padding:.35vw 1vw;text-align:left;line-height:1.3}.bn .r+.r{border-top:1px solid rgba(255,255,255,.12)}
+.bn .r b{flex:none;width:1.7vw;height:1.7vw;border-radius:50%;background:var(--yel);color:#111;display:grid;place-items:center;font-size:1.1vw}.bn .r em{font-style:normal;color:var(--yel);font-weight:600;margin-right:.4vw}
+.bn .b{font-size:1.85vw;padding:.7vw 1.2vw;line-height:1.4}.bn .b em{font-style:normal;color:var(--yel);font-weight:600}
+.sb .ck.st{background:#fff;color:#37003C}
+/* แผงข้อมูลขวา */
+.pn{position:fixed;right:2vw;bottom:2.5vw;width:23vw;background:var(--glass);border-radius:1vw;overflow:hidden;box-shadow:0 .5vw 1.6vw rgba(0,0,0,.5);transition:opacity .5s}
+.pn h3{margin:0;background:var(--red);font-size:1.45vw;padding:.6vw 1.1vw;display:flex;justify-content:space-between;align-items:center;border-bottom:.25vw solid var(--yel)}
+.pn h3 small{font-size:.9vw;opacity:.8;font-weight:400}
+.pn .bd{padding:.8vw 1.1vw;font-size:1.25vw;line-height:1.55}
+.row{display:flex;justify-content:space-between;gap:.6vw;padding:.15vw 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.row.us{color:var(--yel);font-weight:600}.row b{font-weight:600}
+.st{display:grid;grid-template-columns:3.4vw 1fr 3.4vw;align-items:center;column-gap:.5vw;margin:.1vw 0}.st span{text-align:center;font-weight:600}
+.st .bar{height:.55vw;border-radius:.3vw;background:#555;position:relative;overflow:hidden}.st .bar div{position:absolute;left:0;top:0;bottom:0;background:var(--yel)}
+.st small{grid-column:2;grid-row:1;text-align:center;font-size:.9vw;opacity:.8;line-height:1.3}.st .bar{grid-column:2;grid-row:2}.st span{grid-row:1/3}
+.fm{display:flex;gap:.35vw;margin:.2vw 0 .6vw}.fm i{font-style:normal;width:2.1vw;height:2.1vw;border-radius:.4vw;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1.1vw}
+.W{background:#2E9E5B}.D{background:#7A7A80}.L{background:#C8323C}
+.xi{columns:2;font-size:1.1vw;line-height:1.5}
+.dots i{display:inline-block;width:.6vw;height:.6vw;border-radius:50%;background:#fff;opacity:.3;margin-left:.3vw}.dots i.on{opacity:1;background:var(--yel)}
+/* นับถอยหลัง (ก่อนเตะ) */
+.pre{position:fixed;left:50%;bottom:2vw;transform:translateX(-50%) scale(.68);transform-origin:50% 100%;text-align:center;background:var(--glass);border-radius:1.2vw;overflow:hidden;box-shadow:0 .6vw 2vw rgba(0,0,0,.55);min-width:44vw}
+.pre .t{background:var(--red);font-size:1.4vw;padding:.5vw 1vw;border-bottom:.25vw solid var(--yel)}
+.pre .vs{font-size:2.2vw;font-weight:600;padding:.6vw 1.5vw 0;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:.8vw}.pre .vs img{height:3.4vw;width:3.4vw;object-fit:contain}.pre .vs em{font-style:normal;color:var(--yel);font-size:2vw;margin:0 1vw}
+.pre .cd{font-size:4.6vw;font-weight:600;color:var(--yel);letter-spacing:.3vw;line-height:1.1}
+.pre .s{font-size:1.2vw;opacity:.85;padding:0 1vw .8vw}
+/* แชต */
+.ch{position:fixed;left:1vw;bottom:5.2vw;width:25vw;display:flex;flex-direction:column;gap:.5vw}
+.ch div{background:rgba(20,20,26,.72);border-radius:.5vw;padding:.35vw .7vw;font-size:1.2vw;line-height:1.35;color:#fff;text-shadow:0 1px 2px #000}
+.ch b{font-weight:600;margin-right:.45vw}
+@keyframes in{from{opacity:0;transform:translateX(-2vw)}}
+/* คำถามโดเนท */
+.qa{z-index:5;position:fixed;left:2vw;top:9.4vw;width:29vw;background:#fff;color:var(--ink);border-radius:1.2vw;overflow:hidden;box-shadow:0 .8vw 2.6vw rgba(0,0,0,.6);animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+.qa .h{background:var(--yel);padding:.6vw 1.2vw;font-size:1.2vw;font-weight:600;display:flex;justify-content:space-between}
+.qa .h span{background:var(--red);color:#fff;border-radius:.5vw;padding:0 .7vw}
+.qa .b{padding:.6vw .9vw;font-size:1.45vw;line-height:1.4;font-weight:500}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+/* ป๊อปอัพทุกตัว (ท่านพี่สั่ง 19 ธ.ค. 69): กรอบเล็ก ≤1/3 จอ ใต้แถบสกอร์ ฝั่งที่ไม่มีคน เด้ง ~3 วิ แล้วยุบเข้าแถบสกอร์
+   เขตห้ามบัง (วัดจากภาพไลฟ์จริง 5 ธ.ค.): กลางจอ x 32–100% y 20–75% = หน้าและตัวพิธีกร · ป๊อปอัพอยู่ x ≤32% y 17–38% */
+.pop{position:fixed;left:2vw;top:9.4vw;width:29vw;z-index:20;pointer-events:none}
+body.popR .pop{left:auto;right:2vw}body.popR .qa{left:auto;right:2vw}
+.pc{background:linear-gradient(160deg,rgba(14,14,20,.95),rgba(8,8,12,.95));border-left:.7vw solid var(--tc);border-radius:.8vw;overflow:hidden;box-shadow:0 .6vw 1.8vw rgba(0,0,0,.6);transform-origin:0 0;animation:popc 3.5s forwards}
+body.popR .pc{transform-origin:100% 0}
+@keyframes popc{0%{opacity:0;transform:scale(1.25)}7%{opacity:1;transform:none}86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-7vw) scale(.25,.12)}}
+.pc .hd{background:var(--tc);padding:.25vw .9vw;font-size:1.35vw;font-weight:600;text-shadow:0 1px 3px #000;white-space:nowrap;overflow:hidden}
+.pc .bd{display:flex;align-items:center;gap:.9vw;padding:.5vw .9vw}.pc .bd>img:not(.emo){width:5vw;height:5vw;flex:none}
+.pc .big{font-size:4.2vw;font-weight:600;font-style:italic;line-height:1.05;color:var(--yel)}
+.pc .md{font-size:1.9vw;font-weight:600;line-height:1.3}.pc .sm{font-size:1.35vw;line-height:1.35;opacity:.92}
+.pc .cdx{width:2.8vw;height:3.9vw;border-radius:.3vw;flex:none}
+.cr{position:fixed;left:50%;margin-left:-12vw;bottom:.4vw;width:24vw;height:30vw;z-index:19;pointer-events:none;transform-origin:50% 100%;animation:crin 4.5s forwards;filter:drop-shadow(0 .6vw 1.6vw rgba(0,0,0,.65))}
+.cr svg{width:100%;height:100%}body.popR .cr{left:auto;right:2vw;margin:0}
+.cr.full,body.popR .cr.full{left:0;right:0;top:0;bottom:0;margin:0;width:100vw;height:100vh;background:rgba(0,0,0,.62);filter:none;padding:2vh 0}
+@keyframes crin{0%{opacity:0;transform:scale(.3) rotate(-8deg)}6%{opacity:1;transform:scale(1.06) rotate(1deg)}10%{transform:none}91%{opacity:1;transform:none}100%{opacity:0;transform:translateY(4vw) scale(.6)}}
+.gbx{position:fixed;left:50%;margin-left:-13vw;bottom:1.2vw;width:26vw;z-index:19;text-align:center;background:var(--tc);border:.45vw solid #FFD400;border-radius:1.2vw;padding:.2vw 0 .7vw;box-shadow:0 .6vw 1.8vw rgba(0,0,0,.65);animation:gbxin .35s both cubic-bezier(.2,1.6,.4,1),gbxblink .8s ease-in-out infinite alternate}
+body.popR .gbx{left:auto;right:2vw;margin:0}
+.gbx .g{font-size:7vw;line-height:1.1;font-weight:600;font-style:italic;color:#FFD400;text-shadow:0 .3vw 0 #000}.gbx .s{font-size:1.6vw;font-weight:600;color:#fff;text-shadow:0 1px 3px #000}
+@keyframes gbxin{from{opacity:0;transform:scale(.3)}}
+@keyframes gbxblink{from{transform:scale(.95);filter:brightness(.85)}to{transform:scale(1.06);filter:brightness(1.3) drop-shadow(0 0 1.4vw #FFD400)}}
+.gb{position:fixed;inset:0;z-index:40;overflow:hidden;pointer-events:none;background:radial-gradient(circle,#ff2a2a 0,var(--tc) 42%,#3d0008 100%);animation:gbfade 1.8s forwards}
+@keyframes gbfade{0%{opacity:0}6%{opacity:1}80%{opacity:1}100%{opacity:0;visibility:hidden}}
+.gb .rays{position:absolute;left:50%;top:50%;width:170vw;height:170vw;margin:-85vw 0 0 -85vw;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,120,.34) 0 7deg,transparent 7deg 18deg);animation:gbspin 1.8s linear forwards}
+@keyframes gbspin{to{transform:rotate(40deg)}}
+.gb i{position:absolute;left:50%;top:50%;width:1.1vw;height:1.9vw;border-radius:.2vw;animation:gbconf 1.6s cubic-bezier(.1,.8,.4,1) both}
+@keyframes gbconf{from{transform:scale(.2)}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+.gb .tx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;color:#fff;text-shadow:0 .5vw 0 rgba(0,0,0,.55);animation:gbzoom .45s cubic-bezier(.2,1.7,.4,1) both}
+@keyframes gbzoom{from{transform:scale(.2)}}
+.gb .g{font-size:17vw;line-height:1.05;font-style:italic;color:#FFD400}.gb .n{font-size:6vw;line-height:1.3}.gb .s{font-size:3vw}
+.crrays{transform-origin:200px 300px;animation:crspin 14s linear infinite}@keyframes crspin{to{transform:rotate(360deg)}}
+.crbub{animation:crpop .35s .5s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:50% 100%}@keyframes crpop{from{transform:scale(0);opacity:0}}
+.crboom{transform-box:fill-box;transform-origin:50% 50%;animation:crpulse .35s ease-in-out infinite alternate}@keyframes crpulse{to{transform:scale(1.18) rotate(9deg)}}
+.crjab{animation:crjab .5s ease-in infinite alternate}@keyframes crjab{from{transform:translate(-26px,8px)}}
+.crstomp{animation:crstomp .5s ease-in infinite alternate}@keyframes crstomp{from{transform:translateY(-34px)}}
+.crtear{animation:crdrop .7s linear infinite}@keyframes crdrop{to{transform:translateY(46px);opacity:0}}
+.crrain{animation:crdrop .7s linear infinite}
+.sb.hit{animation:sbhit .5s 3 alternate}@keyframes sbhit{to{filter:brightness(1.6);box-shadow:0 0 2vw var(--yel)}}
+@keyframes gxbg{from{opacity:0}}
+@keyframes gxup{from{transform:translateY(3vw);opacity:0}}
+@keyframes tzpt{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.brk{position:fixed;inset:0;z-index:15;overflow:hidden;background:#05070d;animation:gxbg .8s both}
+.brk canvas{position:absolute;inset:0;width:100%;height:100%}
+.brk .card{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);text-align:center;min-width:56vw;background:rgba(10,12,20,.62);backdrop-filter:blur(.6vw);border-radius:1.4vw;overflow:hidden;box-shadow:0 1vw 4vw rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.15)}
+.brk .nx{background:var(--red);font-size:1.6vw;font-weight:700;letter-spacing:.4vw;padding:.5vw;border-bottom:.25vw solid var(--yel)}
+.brk .tms{display:flex;align-items:center;justify-content:center;gap:2.5vw;padding:2vw 2.5vw .6vw}
+.brk .tm{display:flex;flex-direction:column;align-items:center;gap:.6vw;font-size:2.4vw;font-weight:700;white-space:nowrap}
+.brk .tm img{width:9vw;height:9vw;object-fit:contain;filter:drop-shadow(0 0 1.5vw rgba(255,255,255,.35));animation:bkfl 3s ease-in-out infinite alternate}
+.brk .tm:last-child img{animation-delay:1.5s}
+.brk .v{font-size:3vw;font-weight:800;color:var(--yel);font-style:italic}
+.brk .vn{font-size:1.5vw;opacity:.8}
+.brk .cd{font-size:7vw;font-weight:800;color:var(--yel);letter-spacing:.4vw;line-height:1.05;text-shadow:0 0 2vw rgba(255,212,0,.45)}
+.brk .s{font-size:1.4vw;opacity:.85;padding:.2vw 1vw 1.4vw}
+.brk .lg{position:absolute;left:50%;top:3.5vw;transform:translateX(-50%);display:flex;align-items:center;gap:.8vw;font-size:1.8vw;font-weight:700}.brk .lg img{height:3.2vw}
+@keyframes bkfl{to{transform:translateY(-.8vw) scale(1.04)}}
+.hide{display:none!important}
+img.emo{height:1em;width:1em;vertical-align:-.12em;display:inline-block}
+</style></head><body>
+<div id=brand class=brand><img src=logo.png alt=""><span>เสียงในหัวเชียร์บอล</span><span class=live>LIVE</span></div>
+<div id=sb class="sb hide"></div>
+<div id=pn class="pn hide"></div>
+<div id=pre class="pre hide"></div>
+<div id=ch class=ch></div><div id=add class="add hide"></div><div id=gl class="gl hide"></div><div class=wm><img src=logo.png>เสียงในหัวเชียร์บอล</div><div id=bn class=bn></div>
+<div id=qa class="qa hide"></div>
+<div id=gbox></div><div id=gb></div><div id=pop class=pop></div><div id=cr class="cr hide"></div><div id=brk class="brk hide"><canvas></canvas><div class=lg><img src=logo.png>เสียงในหัวเชียร์บอล</div><div class=card></div></div>
+<script src=crush.js?v=e442adbc></script>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// อีโมจิ → รูป Twemoji (ตัวเรนเดอร์ของ Restream ไม่มีฟอนต์อีโมจิ ขึ้นเป็นกล่องขาว · ท่านพี่เจอ 5 ธ.ค. 69)
+const EMO=/\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}|\p{Emoji_Modifier})*|[\u{1F1E6}-\u{1F1FF}]{2}/gu;
+function emoImg(m){const cp=Array.from(m).map(c=>c.codePointAt(0).toString(16)).filter(x=>x!=='fe0f').join('-');return `<img class=emo alt="" src="/emo/${cp}.svg">`}
+function twe(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];let n;while(n=w.nextNode()){EMO.lastIndex=0;if(EMO.test(n.nodeValue)&&!/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))L.push(n)}
+  for(const t of L){const sp=document.createElement('span');sp.innerHTML=t.nodeValue.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(EMO,emoImg);t.replaceWith(...sp.childNodes)}}
+0&&new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){if(m.target.parentNode)twe(m.target.parentNode)}else m.addedNodes.forEach(x=>{if(x.nodeType===3){if(x.parentNode)twe(x.parentNode)}else if(x.nodeType===1&&x.nodeName!=='IMG')twe(x)})}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+let D=null, slide=0, lastQ=0, firstLoad=true, GX='';
+// วงกลมสีประจำทีมแทนโลโก้สโมสร ห้ามดึงโลโก้บุคคลที่สามมาขึ้นจอ (Facebook ตรวจจับเอง · ท่านพี่สั่ง 19 ธ.ค. 69) · แมนยูขอบทอง ทีมอื่นขอบขาว
+function crest(id,plain){const t=D&&D.m&&D.m.teams,s=t&&[t.home,t.away].find(x=>String(x.id)===String(id))||{};
+  const txt=plain?'':`<text x="50" y="61" font-family="Arial,sans-serif" font-size="30" font-weight="800" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${esc(s.abbr||'')}</text>`;
+  return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="${s.color||'#961C24'}" stroke="${String(id)==='360'?'#FFD400':'#fff'}" stroke-width="8"/>${txt}</svg>`)}
+// ป๊อปอัพ: ทีละใบ 3.5 วิ · ประตูแซงคิวเสมอ
+let PQ=[],PN=null,PT=0;
+function popRun(){if(PN)return;PN=PQ.shift()||null;if(!PN)return;const g=$('pop');g.style.setProperty('--tc',PN.color||'#961C24');g.innerHTML=`<div class=pc>${PN.html}</div>`;PT=setTimeout(popEnd,3500)}
+function popEnd(){clearTimeout(PT);$('pop').innerHTML='';PN=null;popRun()}
+function pop(kind,color,html){if(kind==='goal'){PQ=PQ.filter(x=>x.kind!=='goal');PQ.unshift({kind,color,html});popEnd()}else{PQ.push({kind,color,html});popRun()}}
+const NICK={363:'สิงห์บลู',364:'หงส์แดง',360:'ผีแดง',359:'ปืนใหญ่',382:'เรือใบ',367:'ไก่เดือยทอง',361:'สาลิกาดง',362:'วิลล่า',368:'ทอฟฟี่',371:'ค้อนเหล็ก',388:'ช้างฟ้า'};
+function sfx(n,v){if(!/spk=1/.test(location.search))return;const a=new Audio('/sfx/'+n+'.mp3');a.volume=v||.9;a.play().catch(()=>{})}
+// เพลงประกอบ: แมนยูยิง = EDM · แมนยูโดนยิง = ธรณีกรรแสง (ล็อก 20 ธ.ค. · สร้างด้วย goal_music.py) · ย้อน/ข้าม/ประตูใหม่ = หยุด (ปุ่มเสียง Maono คนละสาย หยุดไม่ได้)
+let MUS=null;
+function musicStop(){const a=MUS;MUS=null;if(!a)return;const f=setInterval(()=>{if(a.volume>.12)a.volume-=.12;else{clearInterval(f);a.pause()}},30)}
+function musicPlay(n){musicStop();if(!/spk=1/.test(location.search))return;MUS=new Audio('/sfx/'+n+'.mp3');MUS.play().catch(e=>console.log('music',e))}
+// ประตู (ท่านพี่สั่ง 20 ธ.ค. 69): ① ระเบิด GOAL! เต็มจอ 1.8 วิ ② กล่อง GOAL กลางล่างกระพริบ ③ ฉากการ์ตูนขยี้ที่จุดเดิม · ② ③ ไม่บังหน้าคน
+// จังหวะทั้งหมดเป็น CSS animation · ลืมกด (ESPN เด้งเอง ช้ากว่าจริง) = ข้าม ① ไม่ให้เต็มจอขัดจังหวะ
+const EN={360:'MAN UTD',359:'ARSENAL',364:'LIVERPOOL'};
+let GT=0;
+function goalStop(){clearTimeout(GT);$('gb').innerHTML='';$('gbox').innerHTML=''}
+function goalFx(F){const t=D.m.teams,name=esc(EN[F.id]||F.abbr),score=`${esc(t.home.abbr)} ${esc(t.home.score)} - ${esc(t.away.score)} ${esc(t.away.abbr)}`,wait=F.manual?1.8:0;
+  goalStop();musicStop();const mun=F.manual&&String(F.id)==='360',lost=F.manual&&String(F.vid)==='360';
+  if(F.manual){const COL=['#FFD400','#fff','#ff3b3b','#5CE1E6','#9BE15D','#FF8AD8'];
+    const conf=[...Array(130)].map((_,i)=>{const a=Math.random()*6.283,r=12+Math.random()*48;return `<i style="background:${COL[i%6]};--dx:${(Math.cos(a)*r).toFixed(1)}vw;--dy:${(Math.sin(a)*r*.7+8).toFixed(1)}vw;--r:${(Math.random()*900-450)|0}deg;animation-delay:${(Math.random()*.12).toFixed(2)}s"></i>`}).join('');
+    $('gb').innerHTML=`<div class=gb style="--tc:${F.color}"><div class=rays></div>${conf}<div class=tx><div class=g>GOAL!</div><div class=n>${name}</div><div class=s>${score}</div></div></div>`;
+    sfx('popper',mun||lost?.7:.9);if(!lost)setTimeout(()=>sfx('yeah',mun?.4:.9),350);if(mun||lost)musicPlay(mun?'goal-edm':'goal-sad')}else sfx('yeah');
+  $('gbox').innerHTML=`<div class=gbx style="--tc:${F.color};animation-delay:${wait}s,${wait+.35}s"><div class=g>GOAL!</div><div class=s>${name} · ${score}</div></div>`;
+  GT=setTimeout(goalStop,15000);
+  const sb=$('sb');setTimeout(()=>{sb.classList.remove('hit');void sb.offsetWidth;sb.classList.add('hit')},wait*1000)}
+// พักครึ่ง / จบเกม
+let PH=null;
+function phaseFx(){const m=D.m||{},t=m.teams;if(!t)return;const ph=m.state==='post'?'FT':(m.detail==='HT'||/half ?time/i.test(m.detail||''))?'HT':m.state;
+  if(PH!==null&&ph!==PH&&(ph==='HT'||ph==='FT'))pop('phase','#37003C',`<div class=hd>${ph==='HT'?'⏸ จบครึ่งแรก':'🏁 จบเกม'}</div><div class=bd><div class=md>${esc(t.home.abbr)} ${esc(t.home.score)} - ${esc(t.away.score)} ${esc(t.away.abbr)}</div></div>`);PH=ph}
+
+// จอพัก: สนามบอลกลางคืน วาดด้วยโค้ด (สีทีมเจ้าบ้าน) + ไฟแฟลชโบเก้ + นับถอยหลังคู่ต่อไป
+let BK=null;
+function brkDraw(){const cv=$('brk').querySelector('canvas'),x=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight;
+  const tc=(D&&D.m&&D.m.teams&&D.m.teams.home.color)||'#da020e';
+  const B=[...Array(140)].map(()=>({x:Math.random()*W,y:H*(.12+Math.random()*.36),r:Math.random()*W*.012+2,p:Math.random()*6,s:Math.random()*.03+.01,c:Math.random()<.35?tc:(Math.random()<.5?'#fff':'#ffd27a')}));
+  const L=[.12,.88].map(f=>({x:W*f,y:H*.06}));
+  function fr(){if($('brk').classList.contains('hide')){BK=null;return}
+    const t=Date.now()/1000;
+    let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#03050c');g.addColorStop(.45,'#0b1222');g.addColorStop(.5,'#0d1a10');g.addColorStop(1,'#06200c');x.fillStyle=g;x.fillRect(0,0,W,H);
+    // อัฒจันทร์
+    x.fillStyle=tc;x.globalAlpha=.22;x.beginPath();x.moveTo(0,H*.14);x.quadraticCurveTo(W/2,H*.02,W,H*.14);x.lineTo(W,H*.5);x.lineTo(0,H*.5);x.fill();x.globalAlpha=1;
+    for(let i=0;i<5;i++){x.strokeStyle='rgba(255,255,255,.05)';x.beginPath();x.moveTo(0,H*(.2+i*.06));x.quadraticCurveTo(W/2,H*(.09+i*.06),W,H*(.2+i*.06));x.stroke()}
+    // สนามแนวลึก ลายหญ้า
+    const top=H*.5,bot=H*1.05;for(let i=0;i<14;i++){const y0=top+(bot-top)*Math.pow(i/14,1.6),y1=top+(bot-top)*Math.pow((i+1)/14,1.6);x.fillStyle=i%2?'#1d6b2a':'#237a31';x.fillRect(0,y0,W,y1-y0)}
+    x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=W*.002;x.beginPath();x.moveTo(W*.08,H*.98);x.lineTo(W*.3,top+2);x.lineTo(W*.7,top+2);x.lineTo(W*.92,H*.98);x.stroke();
+    x.beginPath();x.moveTo(W*.19,H*.74);x.lineTo(W*.81,H*.74);x.stroke();x.beginPath();x.ellipse(W/2,H*.74,W*.11,H*.06,0,0,Math.PI*2);x.stroke();
+    // ไฟสนาม
+    for(const l of L){const rg=x.createRadialGradient(l.x,l.y,0,l.x,l.y,W*.35);rg.addColorStop(0,'rgba(255,255,240,.55)');rg.addColorStop(1,'rgba(255,255,240,0)');x.fillStyle=rg;x.fillRect(0,0,W,H)}
+    // โบเก้ไฟแฟลชคนดู
+    for(const b of B){const a=(Math.sin(t*3*b.s*30+b.p)+1)/2;x.globalAlpha=.15+a*.6;const rg=x.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);rg.addColorStop(0,b.c);rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.fill()}
+    x.globalAlpha=1;
+    const vg=x.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,W*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.65)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+    BK=requestAnimationFrame(fr)}
+  fr()}
+function brkRender(){const on=!!(D&&D.brk);$('brk').classList.toggle('hide',!on);if(!on)return;
+  const m=D.m||{},t=m.teams,LG=id=>crest(id),st=m.state||'pre';
+  const ms=new Date(m.kickoff||`${D.match.date}T${D.match.kickoff_th}:00+07:00`)-Date.now(),s=Math.max(0,Math.floor(ms/1000));
+  const mid=st==='pre'&&ms>0?`<div class=s style="padding:0;opacity:.7">เริ่มเตะใน</div><div class=cd>${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}</div>`:st==='in'?`<div class=cd>${esc(t.home.score)} - ${esc(t.away.score)}</div>`:`<div class=cd style="font-size:4vw">เร็วๆ นี้</div>`;
+  $('brk').querySelector('.card').innerHTML=`<div class=nx>NEXT MATCH · คู่ต่อไป</div><div class=tms><div class=tm>${t?`<img src="${LG(t.home.id)}">${esc(t.home.en||t.home.name)}`:esc(D.match.home)}</div><div class=v>VS</div><div class=tm>${t?`<img src="${LG(t.away.id)}">${esc(t.away.en||t.away.name)}`:esc(D.match.away)}</div></div><div class=vn>${esc(D.match.competition)} · ${esc(D.match.venue||'')} · เตะ ${esc(D.match.kickoff_th)} น.</div>${mid}<div class=s>ทายสกอร์ในแชตก่อนเตะ · ทายถูกจับรางวัล 1 คน</div>`;
+  if(!BK)brkDraw()}
+setInterval(brkRender,1000);
+const US='แมนยู';
+function pad(n){return String(n).padStart(2,'0')}
+// นาฬิกาเดินวินาทีแบบเรียลไทม์ (ท่านพี่ขอ 5 ธ.ค. 69): ESPN ให้แค่นาที "42'" → จับเวลาตอนนาทีเปลี่ยน แล้วนับวินาทีต่อเอง (ไม่เกิน :59 จนกว่านาทีถัดไปจะมา)
+let CK={raw:'',min:-1,at:0};
+function liveClock(raw){const s=String(raw||'');const mm=s.match(/^(\d+)'?(?:\s*\+\s*(\d+)'?)?$/);if(!mm)return {t:s,add:''};
+  const m=+mm[1]+(+mm[2]||0);
+  if(s!==CK.raw){CK={raw:s,min:m,at:Date.now()}}
+  const sec=Math.min(59,Math.floor((Date.now()-CK.at)/1000));return {t:`${pad(Math.max(0,m-1))}:${pad(sec)}`,add:mm[2]?`+${mm[2]}'`:''}}
+function panels(m){
+  const P=[];if(!m||!m.teams)return P;const h=m.teams.home,a=m.teams.away;
+  if(m.stats&&m.stats.length&&m.state!=='pre')P.push(['สถิติสด',`<div style="display:flex;justify-content:space-between;font-weight:600"><span>${esc(h.name)}</span><span>${esc(a.name)}</span></div>`+
+    m.stats.map(([k,x,y])=>{const X=parseFloat(x)||0,Y=parseFloat(y)||0,p=X+Y?X/(X+Y)*100:50;return `<div class=st><span>${esc(x)}</span><div class=bar><div style="width:${p}%"></div></div><span>${esc(y)}</span><small>${esc(k)}</small></div>`}).join('')]);
+  if(m.events&&m.events.length)P.push(['เหตุการณ์สำคัญ',m.events.map(e=>`<div class=row><span>${esc(e.t)} ${({'Goal':'⚽','Yellow Card':'🟨','Red Card':'🟥','Own Goal':'😱','Penalty - Scored':'🎯','Substitution':'🔄'})[e.txt]||''}</span><b>${esc(e.who)}</b></div>`).join('')]);
+  if(m.lineup&&m.lineup.home&&m.lineup.home.xi.length)['home','away'].forEach(s=>{const L=m.lineup[s];if(L&&L.xi.length)P.push([`ตัวจริง ${m.teams[s].name}`,`<div style="color:var(--yel);margin-bottom:.3vw">แผน ${esc(L.formation)}</div><div class=xi>${L.xi.map(esc).join('<br>')}</div>`])});
+  if(m.table&&m.table.length){const ids=[h.name,a.name];const top=m.table.slice(0,3);const near=m.table.filter(r=>ids.includes(r.team));const rows=[...top,...near.filter(r=>!top.includes(r))];
+    P.push(['ตารางพรีเมียร์ลีก',`<div class=row style="opacity:.7;font-size:1vw"><span>อันดับ ทีม</span><span>นัด · ได้เสีย · แต้ม</span></div>`+rows.map(r=>`<div class="row ${ids.includes(r.team)?'us':''}"><span>${r.rank}. ${esc(r.team)}</span><span>${r.gp} · ${esc(r.gd)} · <b>${r.pts}</b></span></div>`).join('')])}
+  if(m.form&&m.form.home)P.push(['ฟอร์ม 5 นัดล่าสุด',['home','away'].map(s=>`<div style="font-weight:600">${esc(m.teams[s].name)}</div><div class=fm>${(m.form[s]||[]).map(f=>`<i class=${f.r} title="${esc(f.opp)}">${({'W':'ช','D':'ส','L':'พ'})[f.r]||'-'}</i>`).join('')}</div>`).join('')+`<div style="font-size:.95vw;opacity:.75">ช = ชนะ · ส = เสมอ · พ = แพ้</div>`]);
+  if(m.leaders&&m.leaders.home)P.push(['ดาวเด่นฤดูกาลนี้',['home','away'].map(s=>`<div style="font-weight:600;color:var(--yel)">${esc(m.teams[s].name)}</div>`+(m.leaders[s]||[]).map(([l,n,v])=>`<div class=row><span>${esc(l)}</span><span>${esc(n)} <b>${esc(v)}</b></span></div>`).join('')).join('<div style="height:.5vw"></div>')]);
+  return P}
+function render(){
+  if(!D)return;const m=D.m||{},t=m.teams;const st=m.state||'pre';
+  // สกอร์บอร์ด / นับถอยหลัง
+  if(t&&st!=='pre'){$('brand').classList.add('hide');$('pre').classList.add('hide');$('sb').classList.remove('hide');
+    const LC=(st==='post'||m.detail==='HT'||/half ?time/i.test(m.detail||''))?{t:'',add:''}:liveClock(m.clock);const ck=st==='post'?'Full-Time':(LC.t||'Half-Time');
+    $('sb').innerHTML=`<div class=chn><img src=logo.png alt="">เสียงในหัว<br>เชียร์บอล</div><div class=bd style="background:${t.home.color}"></div><div class=tm><img src="${crest(t.home.id,1)}">${esc(t.home.abbr||t.home.name)}</div><div class=sc>${esc(t.home.score)}<i></i>${esc(t.away.score)}</div><div class=tm>${esc(t.away.abbr||t.away.name)}<img src="${crest(t.away.id,1)}"></div><div class=bd style="background:${t.away.color}"></div><div class="ck${LC.t?'':' st'}" id=ckc>${esc(ck)}</div>`;
+    const G=(m.events||[]).filter(e=>/Goal|Penalty - Scored/.test(e.txt)),gl=$('gl'),sr=$('sb').getBoundingClientRect();
+    if(G.length){gl.innerHTML=G.map(e=>`${esc(e.who.split(' ').slice(-1)[0])} ${esc(e.t)}${e.txt==='Own Goal'?' (OG)':''}`).join(' · ');gl.style.top=(sr.bottom+4)+'px';gl.classList.remove('hide')}else gl.classList.add('hide');
+    const ad=$('add'),cr=$('ckc').getBoundingClientRect();if(LC.add){ad.textContent=LC.add;ad.style.left=cr.left+'px';ad.style.width=cr.width+'px';ad.style.top=cr.bottom+'px';ad.classList.remove('hide')}else ad.classList.add('hide');
+  }else{$('sb').classList.add('hide');$('brand').classList.remove('hide');
+    const ko=new Date(m.kickoff||`${D.match.date}T${D.match.kickoff_th}:00+07:00`);const ms=ko-Date.now();
+    if((ms>0||st==='pre')&&!D.q){const s=Math.max(0,Math.floor(ms/1000));$('pre').classList.remove('hide');
+      $('pre').innerHTML=`<div class=t>${esc(D.match.competition)} · ${esc(D.match.venue||'')} · เตะ ${esc(D.match.kickoff_th)} น.</div><div class=vs>${t?`<img src="${crest(t.home.id)}">${esc(t.home.en||t.home.name)}<em>VS</em>${esc(t.away.en||t.away.name)}<img src="${crest(t.away.id)}">`:`${esc(D.match.home)}<em>VS</em>${esc(D.match.away)}`}</div><div class=s style="padding:0;opacity:.7">${s>0?'เริ่มเตะใน':'นักเตะเตรียมลงสนาม'}</div><div class=cd>${s>0?`${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`:'เตรียมเตะ! ⚽'}</div><div class=s>ทายสกอร์ในแชตก่อนเตะ เช่น 2-1 (${esc(t?(t.home.en||t.home.name):D.match.home)}ก่อน) · ทายถูกลุ้นรางวัล!</div>`}
+    else $('pre').classList.add('hide')}
+  // แผงขวา
+  const P=panels(m);if(P.length){$('pn').classList.remove('hide');let i=slide%P.length;if(D.pin){const k=P.findIndex(p=>p[0].startsWith(D.pin));if(k>=0)i=k}
+    $('pn').innerHTML=`<h3><span>${P[i][0]}</span><span class=dots>${P.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span></h3><div class=bd>${P[i][1]}</div>`}else $('pn').classList.add('hide');
+  // แชต (ซ่อนตอนคำถามขึ้น/ก่อนเตะไม่ชนกล่องนับถอยหลังเพราะอยู่คนละฝั่ง)
+  const NC=['#FFD400','#FF7A59','#5CE1E6','#9BE15D','#FF8AD8','#B79CFF','#FFB347'];const nc=w=>{let h=0;for(const ch of String(w))h=(h*31+ch.charCodeAt(0))>>>0;return NC[h%NC.length]};
+  $('ch').innerHTML=(D.chat||[]).slice(-4).map(c=>`<div><b style="color:${nc(c.who)}">${c.src==="fb"?"ⓕ ":""}${esc(String(c.who).startsWith("@")?c.who:"@"+c.who)}</b>${esc(String(c.msg).length>55?String(c.msg).slice(0,55)+'…':c.msg)}</div>`).join('');
+  // คำถามโดเนท
+  if(D.q){$('qa').classList.remove('hide');$('qa').innerHTML=`<div class=h><span>คำถามจาก ${esc(D.q.who||'คนดู')}</span>${D.q.amt?`<span>${esc(D.q.amt)} บาท</span>`:''}</div><div class=b>${esc(D.q.txt)}</div>`;
+    if(D.q.seq!==lastQ){if(!firstLoad&&D.q.tts)say(D.q);lastQ=D.q.seq}}else $('qa').classList.add('hide');
+  firstLoad=false;
+  // ประตู / บิงโก / ป้ายข้อความ
+  const F=D.flash;document.body.classList.toggle('popR',D.side==='right');
+  if(F&&F.goal){const k=F.goal+F.until;if(k!==GX){GX=k;goalFx(F)}}
+  else{if(F){const k='f'+F.until;if(k!==BX){BX=k;if(F.bingo){pop('bingo','#E90052',`<div class=hd>🎯 BINGO ALERT</div><div class=bd><div><div class=md>${esc(F.txt)}</div><div class=sm>✅ ใครเล่นบิงโก ติ๊กช่องนี้เลย!</div></div></div>`);bingoSound(F)}else pop('flash','#961C24',`<div class=bd><div class=md>${esc(F.txt)}</div></div>`)}}}
+  phaseFx();crushFx()
+}
+// ฉากขยี้: เซิร์ฟเวอร์บอกว่าอีกกี่วิ จอนับเอง · ย้อน/ข้าม = เก็บทันที
+let CRK='',CRDUE=0,CRT=0,CRH=0;
+function crushHide(){clearTimeout(CRH);$('cr').className='cr hide';$('cr').innerHTML=''}
+function crushShow(c){const t=D.m.teams;if(!t)return;const me=t[c.side],other=t[c.side==='home'?'away':'home'],us=String(me.id)==='360',o=us?other:me,g=$('cr');
+  crushHide();goalStop();void g.offsetWidth;g.innerHTML=crushSVG({us,n:c.n,oppId:o.id,oppAbbr:o.abbr,oppColor:o.color});g.className='cr'+(D.crush_full?' full':'');const len=D.crush_len||4.5;g.style.animationDuration=len+'s';CRH=setTimeout(crushHide,len*1000);const soft=!!MUS,sad=soft&&MUS.src.includes('goal-sad');if(!sad)sfx('impact',soft?.4:.9);setTimeout(()=>sfx('ooo',sad?.3:soft?.35:.9),sad?0:900)}
+function crushFx(){const c=D.crush;if(!c){if(CRK){clearTimeout(CRT);CRK='';crushHide();goalStop();musicStop()}return}  // กดย้อน/ข้าม = เก็บทันที
+  if(c.k!==CRK){CRK=c.k;clearTimeout(CRT);crushHide();if(c.in>-2)CRT=setTimeout(()=>crushShow(c),Math.max(0,c.in*1000))}}
+// ป้ายบิงโก: เสียงพากย์ชวนติ๊ก (ท่านพี่สั่ง 5 ธ.ค. 69)
+let BX='';
+function bingoSound(F){if(performance.now()<5000)return;sfx('boing');setTimeout(()=>sfx('yeah'),350);
+  if(/spk=1/.test(location.search))setTimeout(()=>{const a=new Audio('/ttsb?u='+F.until);a.volume=1;a.play().catch(()=>{})},900)}
+function chime(){try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.setValueAtTime(880,c.currentTime);o.frequency.setValueAtTime(1320,c.currentTime+.15);g.gain.setValueAtTime(.25,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.6);o.start();o.stop(c.currentTime+.6)}catch(e){}}
+function say(q){if(!/spk=1/.test(location.search))return;chime();setTimeout(()=>{const a=new Audio('/tts?s='+q.seq);a.volume=1;a.play().catch(e=>console.log('tts',e))},700)}
+let EVK='';function evFx(){const e=D&&D.ev;if(!e||e.id===EVK)return;EVK=e.id;
+  pop('ev',e.kind==='red'?'#b30000':e.color,`<div class=hd>${e.kind==='sub'?'🔄 เปลี่ยนตัว':e.kind==='red'?'🟥 ใบแดง!':'🟨 ใบเหลือง'} · ${esc(e.t)} · ${esc(e.team)}${e.inj?' · 🚑 เจ็บ':''}</div><div class=bd>`+
+  (e.kind==='sub'?`<div class=md><span style="color:#3ddc63">▲</span> ${esc(e.inn)}<br><span style="color:#ff4d4d">▼</span> ${esc(e.out)}</div>`:`<div class=cdx style="background:${e.kind==='red'?'#e10600':'#ffd400'}"></div><div class=md>${esc(e.who)}${e.kind==='red'?' · ไล่ออก!':''}</div>`)+'</div>')}
+async function pull(){try{const r=await fetch('/api',{cache:'no-store'});D=await r.json();const m=D.m||{};if(D.match&&D.match.kickoff_fix&&(m.state==='pre'||(m.state==='in'&&!m.period))){m.state='pre';m.kickoff=`${D.match.date}T${D.match.kickoff_th}:00+07:00`}/* เลื่อนเตะ: ESPN ขึ้น in/Delay ครึ่งที่ 0 → ถือว่ายังไม่เตะ นับถึงเวลาในไฟล์ */render();evFx()}catch(e){}}
+if(location.search.includes('demo'))document.body.style.background='radial-gradient(ellipse at 50% 40%,#5a5f68,#22252b)';  // พรีวิวไม่มีพื้นโปร่ง
+
+// ป้ายกลางล่าง หมุนทุก 12 วิ: วิธีเล่นบิงโก + กติกา (ท่านพี่สั่ง 5 ธ.ค. 69)
+$('bn').innerHTML=`<div class=h>🎁 ร่วมสนุกกับเรา</div><div class=r><b>1</b><span><em>ทายผลก่อนเริ่มเกม</em> พิมพ์สกอร์ในแชต · คนทายถูกจับรางวัล 1 คน</span></div><div class=r><b>2</b><span><em>บิงโกบอล เล่นฟรี</em> ลิงก์ + กติกาอยู่ในแชตด้านล่าง</span></div>`;
+const bnt=()=>$('bn').classList.toggle('hide',Date.now()%300000>=60000||!$('pre').classList.contains('hide')); // ช่วงนับถอยหลังกล่องก่อนเตะบอกทายผลอยู่แล้ว ไม่ทับกัน
+bnt();setInterval(bnt,1000);
+// แก้ไฟล์หน้าจอแล้วรีโหลดตัวเองใน 20 วิ ไม่ต้องไปแก้วิดเจ็ตใน Restream
+let SZ='';setInterval(async()=>{try{const n=await (await fetch('/screen',{cache:'no-store'})).text();if(SZ&&n!==SZ)location.reload();SZ=n}catch(e){}},20000); // เทียบทั้งไฟล์ (เดิมเทียบแค่ความยาว แก้ตัวเลขยาวเท่าเดิมแล้วไม่รีโหลด)
+pull();setInterval(pull,700);setInterval(render,1000);setInterval(()=>{slide++;render()},15000);
+</script></body></html>
