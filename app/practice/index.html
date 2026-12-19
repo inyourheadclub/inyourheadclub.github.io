@@ -22,7 +22,7 @@ details h4{margin:10px 0 2px;font-size:15px}details ol{margin:0;padding-left:20p
 <h4>ก่อนไลฟ์</h4><ol>
 <li>เสียบไมค์ Maono และกล้อง</li>
 <li>ให้เสียงคอมออกลำโพง ไม่ใช่หูฟัง</li>
-<li>เสี่ยวเอ้อเปิดระบบ 21:15 และส่งลิงก์หน้าปุ่มจริงเข้า Telegram</li>
+<li>เสี่ยวเอ้อเปิดระบบก่อน 3 ทุ่ม และส่งลิงก์หน้าปุ่มจริงเข้า Telegram</li>
 <li>คลิกจอแท็บลำโพง 1 ครั้ง ให้เสียงออก</li>
 <li>ลองกด F9 → F7 → F8 แล้วสกอร์ต้องกลับเป็น 0-0</li>
 <li>ชื่อไลฟ์ห้ามมี LIVE / vs / ดูสด</li>
@@ -41,7 +41,7 @@ details h4{margin:10px 0 2px;font-size:15px}details ol{margin:0;padding-left:20p
 <li>กดหยุดไลฟ์ใน Restream</li>
 <li>ไฮไลต์ระบบตัดให้เอง รอปุ่มกดผ่านใน Telegram</li></ol>
 </details>
-<div class=tv><div class=box id=box><iframe id=scr title="จอตัวอย่าง" src="screen.html?spk=1&v=e442adbc"></iframe></div></div>
+<div class=tv><div class=box id=box><iframe id=scr title="จอตัวอย่าง" src="screen.html?spk=1&v=96cd5660"></iframe></div></div>
 <button id=snd>🔊 แตะตรงนี้ก่อน เพื่อเปิดเสียง</button>
 <div class=row><button class=big data-a=mun>MUN ยิง<small>F9</small></button><button class=big data-a=opp>ARS ยิง<small>F10</small></button></div>
 <div class=row><button class="big k" data-a=undo>↩ ย้อน<small>F8 · กดผิด / VAR</small></button></div>
@@ -55,7 +55,7 @@ const $=id=>document.getElementById(id);
 // เสียง: ปลดล็อกด้วยการแตะครั้งเดียว (มือถือห้ามเล่นเอง) แล้วจอตัวอย่างยืมเครื่องเล่นนี้
 const AC=new (window.AudioContext||window.webkitAudioContext)(),BUF={};
 window.LOG=[];
-function load(n){return BUF[n]||(BUF[n]=fetch('sfx/'+n+'.mp3?v=e442adbc').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))))}
+function load(n){return BUF[n]||(BUF[n]=fetch('sfx/'+n+'.mp3?v=96cd5660').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))))}
 ['popper','yeah','impact','ooo','goal-edm','goal-sad','boing'].forEach(n=>load(n).catch(()=>{}));
 window.makeAudio=function(url){const n=String(url).split('/').pop().replace(/\.mp3.*$/,'');let g=null,s=null,vol=1,dead=false;
   return {src:String(url),get volume(){return vol},set volume(v){vol=v;if(g)g.gain.value=v},
