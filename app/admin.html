@@ -1,9 +1,9 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>แอดมิน · In Your Head</title><meta name="robots" content="noindex">
-<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/command-room.css"><link rel="stylesheet" href="css/schedule.css"><link rel="stylesheet" href="css/board.css"></head><body>
+<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/command-room.css"><link rel="stylesheet" href="css/schedule.css"><link rel="stylesheet" href="css/board.css"><link rel="stylesheet" href="css/depts.css"></head><body>
 <header class="top"><h1>หลังบ้านท่านพี่</h1><p>สรุปก่อน แตะดูลึก</p></header>
 <main id="app"><div class="card">กำลังโหลด…</div></main>
-<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/command-room.js"></script><script src="js/schedule.js"></script><script src="js/board.js"></script>
+<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/command-room.js"></script><script src="js/schedule.js"></script><script src="js/board.js"></script><script src="js/depts.js"></script>
 <script>
 var $ = function (i) { return document.getElementById(i); }, E = sb.esc, B = sb.baht, app = $("app");
 var ME, D = {}, TAB = location.hash.slice(1).split("/")[0] || "cr", OPEN = null;   // แท็บตารางงานมีหน้าย่อย #sch/...
@@ -20,7 +20,7 @@ async function boot() {
 }
 async function load() {
   var r = await Promise.all([sb.q("payment", "order=created_at.desc&limit=300"), sb.q("profile", "order=created_at.desc&limit=500"), sb.q("subscription", ""),
-    sb.q("question", "order=created_at.desc&limit=200"), sb.q("tier", "order=sort"), sb.q("addon", "order=sort"), sb.q("setting", "order=key"), sb.q("horoscope_profile", "select=owner_user_id,slot_no,deleted_at"), sb.q("seat", "status=eq.pending&select=id,qty")]);
+    sb.q("question", "order=created_at.desc&limit=200"), sb.q("tier", "order=sort"), sb.q("addon", "order=sort"), sb.q("setting", "order=key&key=not.like.kd:*"), sb.q("horoscope_profile", "select=owner_user_id,slot_no,deleted_at"), sb.q("seat", "status=eq.pending&select=id,qty")]);
   D = { pay: r[0], prof: r[1], sub: r[2], q: r[3], tier: r[4], addon: r[5], set: r[6], hp: r[7], seatp: r[8] };
   D.pm = {}; D.prof.forEach(function (p) { D.pm[p.id] = p; });
 }
@@ -28,15 +28,15 @@ function who(id) { var p = D.pm[id]; return p ? E(p.nick || p.email || id.slice(
 
 function draw() {
   var pend = D.pay.filter(function (p) { return p.status === "pending"; }).length, pq = D.q.filter(function (q) { return q.status === "pending"; }).length, ps = (D.seatp || []).length;
-  var tabs = [["cr", "ห้องบัญชาการ"], ["sch", "ตารางงาน"], ["dw", "ดวง"], ["ov", "ภาพรวม"], ["sl", "สลิป" + (pend ? " (" + pend + ")" : "")], ["mb", "สมาชิก"], ["pr", "ราคา/ค่าตั้ง"], ["qq", "คิวคำถามดวง" + (pq ? " (" + pq + ")" : "")], ["cl", "คลาส" + (ps ? " (" + ps + ")" : "")], ["rp", "คอร์สย้อนหลัง"], ["qa", "แชมป์ไตรมาส"]];
+  var tabs = [["cr", "ห้องบัญชาการ"], ["sch", "ตารางงาน"], ["dp", "แผนก"], ["kd", "อาณาจักร"], ["hk", "คลังเปิดหัว"], ["dw", "ดวง"], ["ov", "ภาพรวม"], ["sl", "สลิป" + (pend ? " (" + pend + ")" : "")], ["mb", "สมาชิก"], ["pr", "ราคา/ค่าตั้ง"], ["qq", "คิวคำถามดวง" + (pq ? " (" + pq + ")" : "")], ["cl", "คลาส" + (ps ? " (" + ps + ")" : "")], ["rp", "คอร์สย้อนหลัง"], ["qa", "แชมป์ไตรมาส"]];
   var old = app.querySelector(".tabs"), sx = old ? old.scrollLeft : 0;   // แถบเมนูต้องค้างตรงที่เลือกไว้ ไม่เด้งกลับซ้ายสุด
   app.innerHTML = '<div class="tabs">' + tabs.map(function (t) { return '<button class="' + (TAB === t[0] ? "on" : "") + '" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '</div><div id="crx"></div><div id="pane"></div><div id="gm"></div><div id="pwbox" style="margin-top:12px"></div><div style="margin-top:16px"><button class="ghost sm" id="tsb">โหมดทดสอบ (ระวัง · เกี่ยวกับสวิตช์ระบบ)</button></div>';
   sb.pwBox(document.getElementById("pwbox"));
   var tb = app.querySelector(".tabs"), on = tb.querySelector(".on"); tb.scrollLeft = sx; if (on) { var r = on.getBoundingClientRect(), b = tb.getBoundingClientRect(); if (r.left < b.left) tb.scrollLeft -= b.left - r.left + 8; else if (r.right > b.right) tb.scrollLeft += r.right - b.right + 8; }
   if (TAB === "cr") $("crx").innerHTML = '<div class="card"><b>คอนซัลต์ธุรกิจคู่ดวง</b><br><small>เพิ่มคน เปิดขั้นดวง/ธุรกิจ ดูจุดชนะ</small><a class="btn full" style="margin-top:6px" href="consult.html">เปิดหน้าคอนซัลต์</a></div>';
   $("tsb").onclick = function () { TAB = "ts"; OPEN = null; draw(); };
-  document.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { TAB = b.dataset.tab; OPEN = null; if (location.hash) history.replaceState(null, "", location.pathname + location.search); if (TAB === "sch") history.replaceState(null, "", "#sch"); draw(); }; });
-  Promise.resolve(({ cr: function () { return CR.load($("pane")); }, sch: function () { return SCH.load($("pane")); }, dw: duangTab, ov: ov, sl: slips, mb: members, pr: prices, qq: queue, cl: klass, rp: replay, qa: qaward, cs: consultLink, ts: testTab })[TAB]()).catch(function (e) { say("gm", "err", e.message); });
+  document.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { if (b.dataset.tab === "kd") { location.href = "kingdom.html"; return; } TAB = b.dataset.tab; OPEN = null; if (location.hash) history.replaceState(null, "", location.pathname + location.search); if (TAB === "sch") history.replaceState(null, "", "#sch"); draw(); }; });
+  Promise.resolve(({ cr: function () { return CR.load($("pane")); }, sch: function () { return SCH.load($("pane")); }, dw: duangTab, ov: ov, sl: slips, mb: members, pr: prices, qq: queue, cl: klass, rp: replay, qa: qaward, dp: function () { return DP.load($("pane")); }, hk: function () { return HK.load($("pane")); }, kd: function () { location.href = "kingdom.html"; }, cs: consultLink, ts: testTab })[TAB]()).catch(function (e) { say("gm", "err", e.message); });
 }
 
 /* ลิงก์ #sch/... จากแท็บอื่น (กล่อง "วันนี้" ในห้องบัญชาการ) → เปิดแท็บตารางงาน */

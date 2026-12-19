@@ -97,7 +97,7 @@
     var j = await call("POST", "/storage/v1/object/sign/slips/" + path, { expiresIn: 600 });
     return C.url + "/storage/v1" + j.signedURL;
   };
-  sb.settings = async function () { var o = {}; (await sb.q("setting", "select=key,value")).forEach(function (r) { o[r.key] = r.value; }); return o; };
+  sb.settings = async function () { var o = {}; (await sb.q("setting", "select=key,value&key=not.like.kd:*")).forEach(function (r) { o[r.key] = r.value; }); return o; };
   sb.me = async function () { var u = sb.uid(); if (!u) return null; var r = await sb.q("profile", "id=eq." + u); return r[0] || null; };
   sb.esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   sb.baht = function (n) { return Number(n || 0).toLocaleString("th-TH"); };
