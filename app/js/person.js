@@ -51,7 +51,7 @@
       '<button class="ghost sm" id="rc">คำนวณดวงใหม่</button></div>' +
       '<div class="card" style="margin-top:10px"><h2>' + E(P.name) + (P.is_test ? ' <span class="bd">🧪 ทดสอบ</span>' : "") + "</h2><small>เกิด " + dtf(P.birth_date) + (P.birth_time ? " " + E(String(P.birth_time).slice(0, 5)) : " (ไม่ทราบเวลา)") + " · " + (P.gender === "f" ? "หญิง" : "ชาย") + " · ลบเองวันที่ " + dtf(P.purge_at) + "</small></div>" + DISC +
       '<div class="ov">' +
-      '<div class="card"><h2>ธุรกิจ <span class="bd">ไฟ 10 ขั้น</span></h2><p><span class="lk g"></span>เขียว ' + cnt.g + ' · <span class="lk y"></span>เหลือง ' + cnt.y + ' · <span class="lk r"></span>แดง ' + cnt.r + ' · ยังไม่ตอบ ' + cnt.none + "</p><p class=mute>" + (wz.z ? "Winning Zone: " + E(wz.z) : "ยังไม่ได้กรอก Winning Zone (แท็บ ①)") + "</p></div>" +
+      '<div class="card"><h2>ธุรกิจ <span class="bd">ไฟที่บันทึกไว้</span></h2><p><span class="lk g"></span>เขียว ' + cnt.g + ' · <span class="lk y"></span>เหลือง ' + cnt.y + ' · <span class="lk r"></span>แดง ' + cnt.r + "</p><p class=mute>" + (wz.z ? "Winning Zone: " + E(wz.z) : "ยังไม่ได้กรอก Winning Zone (แท็บ ①)") + "</p></div>" +
       '<div class="card"><h2>ดวง <span class="bd">ทดลอง</span></h2>' + (tt && !tt.err && tt.summary ? "<p><b>" + E(tt.summary.theme) + "</b></p><p><span class=\"lk g\"></span>แรงสุด: " + tt.summary.strong.map(function (i) { var c = tt.cols[i]; return "เลข" + c.num + " " + E(c.labels.join("·")); }).join(" / ") + '</p><p><span class="lk y"></span>ต้องระวัง: ' + tt.summary.watch.map(function (i) { var c = tt.cols[i]; return "เลข" + c.num + " " + E(c.labels.join("·")); }).join(" / ") + "</p>" : "<p class=mute>" + (P.status === "done" ? (tt && tt.err ? "ดวงไทยคำนวณไม่ได้: " + E(tt.err) : "ยังไม่มีผลดวงไทย (กด คำนวณดวงใหม่)") : P.data && P.data.err ? "คำนวณไม่ได้: " + E(P.data.err) : "ระบบกำลังคำนวณ… รอสักครู่แล้วรีเฟรช") + "</p>") + (a.daymaster ? "<small>" + E(a.daymaster) + "</small>" : "") + "</div>" +
       '<div class="card"><h2>ไพ่ ๓ ใบ</h2>' + (tri ? "<p><b>" + E(tri.q || TOPICS_NAME(tri.topic)) + '</b></p><p><span class="lk ' + ({ "+": "g", "~": "y", "-": "r" }[tri.tl] || "n") + '"></span>' + E(tri.verdict) + ' <span class="cl">' + E(tri.clarity) + "</span></p>" : '<p class="mute">ยังไม่ได้เปิดไพ่ · เปิดได้ทุกเมื่อ ไม่ต้องทำ ①–④ ให้ครบ</p>') + "</div>" +
       "</div>" +
@@ -72,9 +72,9 @@
       '<label>วงที่ 1 · ลูกค้ากลุ่มสูงอยากได้อะไร / จ่ายเพื่ออะไร</label><textarea id="wa">' + E(wz.a || "") + "</textarea>" +
       '<label>วงที่ 2 · เราทำอะไรได้ดีกว่าคนอื่น (ดวง จุดแข็ง ทรัพยากร)</label><textarea id="wb">' + E(wz.b || "") + "</textarea>" +
       '<label>ตรงกลาง · Winning Zone ของคนนี้ (สั้นๆ)</label><input id="wzz" value="' + E(wz.z || "") + '" maxlength="80"></div>' +
-      '<div class="card"><h2>10 ปัญหาธุรกิจ</h2><small class="mute">ตอบสั้นๆ แล้วติดไฟ · เก็บในที่เดียวกับหน้าคอนซัลต์</small><div id="bz"></div></div></div>';
+      '<div><div class="card"><h2>ปัญหาธุรกิจ</h2><small class="mute">ตอบสั้นๆ แล้วติดไฟ · เก็บในที่เดียวกับหน้าคอนซัลต์</small><div id="bz"></div></div></div></div>';
     $("pane").innerHTML = h;
-    var bz = ""; for (var i = 1; i <= ST.biz.length; i++) {
+    var bz = consultWzMoved(P.biz, E); for (var i = CONSULT_WZ_N + 1; i <= ST.biz.length; i++) {
       var b = P.biz[i] || {};
       bz += '<div class="step"><h3>' + i + ". " + E(ST.biz[i - 1][0]) + '</h3><small class="mute">' + E(ST.biz[i - 1][1]) + '</small><textarea data-a="' + i + '" placeholder="ปัญหา/คำตอบของข้อนี้">' + E(b.a || "") + '</textarea><div class="lights">' +
         ["g|🟢 ไฟเขียว", "y|🟡 เหลือง", "r|🔴 แดง"].map(function (x) { var p = x.split("|"); return '<button class="' + p[0] + (b.l === p[0] ? " on" : "") + '" data-l="' + p[0] + '" data-i="' + i + '">' + p[1] + "</button>"; }).join("") + "</div></div>";

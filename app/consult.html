@@ -15,7 +15,7 @@ main{max-width:640px}
 </style></head><body>
 <header class="top"><h1>คอนซัลต์ธุรกิจคู่ดวง</h1><p>เฉพาะแอดมิน · ข้อมูลลบเองใน 90 วัน · <a href="asks.html" style="color:inherit">ถามพิเศษ</a></p></header>
 <main id="app"><div class="card">กำลังโหลด…</div></main>
-<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/consult-steps.js"></script><script src="js/birthplace.js"></script>
+<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/consult-steps.js?v=1219"></script><script src="js/birthplace.js"></script>
 <script>
 var $ = function (i) { return document.getElementById(i); }, E = sb.esc, app = $("app"), ST = window.CONSULT_STEPS;
 var SEL = null, LIST = [], P = null, TAB = "biz", MODE = null, SLOTS = [];
@@ -172,13 +172,13 @@ function readings(rd) {
 
 /* ---------- แท็บธุรกิจ ---------- */
 function paneBiz() {
-  var n = so("biz"), h = "";
-  for (var i = 1; i <= n; i++) {
+  var h = consultWzMoved(P.biz, E);
+  for (var i = CONSULT_WZ_N + 1; i <= ST.biz.length; i++) {
     var b = (P.biz || {})[i] || {};
     h += '<div class="step" data-s="' + i + '"><h3>' + i + ". " + E(ST.biz[i - 1][0]) + '</h3><small class="mute">' + E(ST.biz[i - 1][1]) + '</small><textarea data-a="' + i + '" placeholder="บันทึกคำตอบ/ข้อมูลธุรกิจข้อนี้">' + E(b.a || "") + '</textarea>' +
       '<div class="lights"><button class="g ' + (b.l === "g" ? "on" : "") + '" data-l="g" data-i="' + i + '">🟢 ไฟเขียว</button><button class="y ' + (b.l === "y" ? "on" : "") + '" data-l="y" data-i="' + i + '">🟡 เหลือง</button><button class="r ' + (b.l === "r" ? "on" : "") + '" data-l="r" data-i="' + i + '">🔴 แดง</button></div></div>';
   }
-  $("pane").innerHTML = h + nav("biz"); bindNav("biz");
+  $("pane").innerHTML = h;
   var saveBiz = async function () { try { await sb.upd("consult_person", "id=eq." + P.id, { biz: P.biz }); say("บันทึกแล้ว", "ok"); } catch (e) { say(e.message, "err"); } };
   document.querySelectorAll("textarea[data-a]").forEach(function (t) { t.onchange = function () { P.biz = P.biz || {}; (P.biz[t.dataset.a] = P.biz[t.dataset.a] || {}).a = t.value; saveBiz(); }; });
   document.querySelectorAll("[data-l]").forEach(function (b) { b.onclick = function () { P.biz = P.biz || {}; var o = P.biz[b.dataset.i] = P.biz[b.dataset.i] || {}; o.l = o.l === b.dataset.l ? "" : b.dataset.l; saveBiz(); paneBiz(); }; });
@@ -188,8 +188,8 @@ function paneBiz() {
 function paneWin() {
   var cnt = { g: 0, y: 0, r: 0, none: 0 }, rd = (P.data && P.data.readings) || {};
   for (var i = 1; i <= ST.biz.length; i++) { var l = ((P.biz || {})[i] || {}).l; if (l) cnt[l]++; else cnt.none++; }
-  var h = '<div class="card"><h2>ธุรกิจ (ไฟ 10 ขั้น)</h2><p><span class="lk" style="background:#2E7D4F"></span>เขียว ' + cnt.g + ' · <span class="lk" style="background:#D9A21B"></span>เหลือง ' + cnt.y + ' · <span class="lk" style="background:#B42318"></span>แดง ' + cnt.r + " · ยังไม่ประเมิน " + cnt.none + "</p>" +
-    ST.biz.map(function (s, i) { var l = ((P.biz || {})[i + 1] || {}).l; return l === "r" || l === "y" ? "<div><small>" + (l === "r" ? "🔴" : "🟡") + " " + (i + 1) + ". " + E(s[0]) + "</small></div>" : ""; }).join("") + "</div>";
+  var h = '<div class="card"><h2>ธุรกิจ (ไฟที่บันทึกไว้)</h2><p><span class="lk" style="background:#2E7D4F"></span>เขียว ' + cnt.g + ' · <span class="lk" style="background:#D9A21B"></span>เหลือง ' + cnt.y + ' · <span class="lk" style="background:#B42318"></span>แดง ' + cnt.r + "</p>" +
+    ST.biz.map(function (s, i) { var l = ((P.biz || {})[i + 1] || {}).l; return l === "r" || l === "y" ? "<div><small>" + (l === "r" ? "🔴" : "🟡") + " " + (i < CONSULT_WZ_N ? "ข้อ " + (i + 1) : (i + 1) + ". " + E(s[0])) + "</small></div>" : ""; }).join("") + "</div>";
   h += '<div class="card"><h2>ดวง (หัวข้อที่เกี่ยวกับธุรกิจ)</h2>' + (P.status === "done" ? readings({ work: rd.work, money: rd.money, health: rd.health }) : '<p class="mute">ดวงยังไม่พร้อม</p>') + "</div>";
   h += '<div class="card"><h2>จุดชนะของคนนี้</h2><textarea id="wn" placeholder="เขียนสรุปจุดชนะ: ธุรกิจไฟเขียวตรงกับดวงช่วงไหน ควรลงมือเรื่องอะไรก่อน">' + E(((P.biz || {}).win) || "") + '</textarea><button class="full" id="ws" style="margin-top:8px">บันทึก</button></div>';
   $("pane").innerHTML = h;

@@ -4,7 +4,7 @@
 <style>.soon{position:relative;aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#2A1A1C,#961C24);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.soon b{font-size:18px;font-weight:600}.soon small{opacity:.8;font-size:13px}.soon .n{position:absolute;left:10px;top:8px;font-size:13px;background:#0005;padding:2px 8px;border-radius:8px}.soon.lock{background:linear-gradient(135deg,#3A3631,#6E6E73)}</style></head><body>
 <header class="top"><h1>คอร์สย้อนหลัง</h1><p>ดูบทแรกฟรี · ปลดล็อกทั้งคอร์สครั้งเดียว</p></header>
 <main id="app"><div class="card">กำลังโหลด…</div></main>
-<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/qr.js"></script><script src="js/pp.js"></script><script src="js/page.js"></script>
+<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/qr.js"></script><script src="js/pp.js"></script><script src="js/page.js"></script><script src="js/consult-steps.js?v=1219"></script>
 <script>
 var $ = IP.$, E = IP.E, B = IP.B, CODE = new URLSearchParams(location.search).get("c") || "replay-990", D = null;
 async function boot() {
@@ -23,8 +23,16 @@ function draw() {
   });
   if (!own) h += '<div class="card"><button class="full" id="buy">ปลดล็อกทั้งคอร์ส ' + B(p.price) + ' บาท</button><div id="paybox"></div>' + (IP.canBuy() ? "" : '<div class="msg info">ยังไม่เปิดขาย</div>') + "</div>";
   h += '<div class="card"><h3>ซื้อคอร์สย้อนหลังไม่ได้สิทธิ์สมาชิก</h3><p class="mute">ระบบสมาชิก (ห้อง AI ดวง ถามตอบ) เป็นของคนที่มาเรียนสดในคลาสเสาร์ · ดูรอบที่เปิดได้ที่ด้านล่าง</p><a class="btn ghost full" href="class.html">ไปหน้าคลาสเสาร์</a></div>';
+  if (own) h += wzCard();
   IP.app.innerHTML = h;
+  if (own && location.hash === "#wz") $("wz").scrollIntoView();
   if (!own && $("buy")) { $("buy").disabled = !IP.canBuy(); $("buy").onclick = buy; }
+}
+// Winning Zone ข้อ 1–9 ย้ายมาจากหน้าคอนซัลต์ (19 ธ.ค. 69) · เห็นเฉพาะคนมีสิทธิ์คอร์ส/แอดมิน (owned) · เนื้อความอยู่ js/consult-steps.js ที่เดียว
+function wzCard() {
+  return '<div class="card" id="wz"><h2>Winning Zone ข้อ 1–9 <span class="pill">ร่าง</span></h2>' + CONSULT_STEPS.biz.slice(0, CONSULT_WZ_N).map(function (s, i) {
+    return "<h3>" + (i + 1) + ". " + E(s[0]) + '</h3><p class="mute">' + E(s[1]) + "</p>";
+  }).join("") + "</div>";
 }
 function soon(l, open) {
   // ยังไม่มีคลิป = กรอบ 16:9 "เร็วๆ นี้" ให้เห็นหน้าตาคอร์สจริง · บทล็อก = กรอบจาง + 🔒

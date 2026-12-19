@@ -85,7 +85,7 @@ function view() {
   h += statusCard();
   h += pdpaCard(ok);
   if (ok) { h += slotsCard() + creditCard() + quarterCard() + tiersCard(true) + addonCard() + '<div id="paybox"></div>' + paysCard(); }
-  h += '<div class="card"><small>ราคาคลาสเสาร์ดูที่หน้า <a href="/class">/class</a> · ' + E(S.disclaimer || "เพื่อเป็นแนวทาง ไม่ใช่การรับประกันผล") + '</small></div>';
+  h += '<div class="card"><small>ราคาคลาสเสาร์ดูที่หน้า <a href="class.html">คลาสเสาร์</a> · ' + E(S.disclaimer || "เพื่อเป็นแนวทาง ไม่ใช่การรับประกันผล") + '</small></div>';
   app.innerHTML = h; bind();
 }
 function statusCard() {

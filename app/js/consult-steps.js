@@ -26,3 +26,16 @@ window.CONSULT_STEPS = {
     ["สามเหลี่ยม CEO", "การตลาด · การเงิน · การบริหาร เก่งกี่ด้านใน 3"]
   ]
 };
+
+/* ข้อ 1–9 (Winning Zone) แสดงที่หน้าคอร์สผู้เรียน replay.html#wz (19 ธ.ค. 69 ท่านพี่สั่งย้าย) · ข้อ 10 สามเหลี่ยม CEO ยังอยู่ในคอนซัลต์
+   การ์ดแทนที่ในหน้าแอดมิน: ลิงก์ไปหน้าคอร์ส + บันทึกเดิมของคนนั้น (อ่านอย่างเดียว ข้อมูลในฐานไม่ถูกแตะ) */
+window.CONSULT_WZ_N = 9;
+window.consultWzMoved = function (biz, esc) {
+  var LIGHT = { g: "🟢", y: "🟡", r: "🔴" }, old = "";
+  for (var i = 1; i <= window.CONSULT_WZ_N; i++) {
+    var b = (biz || {})[i] || {};
+    if (b.a || b.l) old += '<p style="margin:6px 0"><b>ข้อ ' + i + "</b> " + (LIGHT[b.l] || "") + " " + esc(b.a || "") + "</p>";
+  }
+  return '<div class="card"><b>Winning Zone ข้อ 1–9 ย้ายไปหน้าคอร์สผู้เรียนแล้ว</b><br><a class="btn ghost sm" style="margin-top:6px" href="replay.html#wz">ดูในหน้าคอร์ส</a>' +
+    (old ? '<details style="margin-top:8px"><summary>บันทึกเดิมของคนนี้ (ข้อ 1–9)</summary>' + old + "</details>" : "") + "</div>";
+};

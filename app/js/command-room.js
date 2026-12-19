@@ -54,11 +54,18 @@
       (g.source ? "<br>" + e(g.source) : "") + "</div></div>";
     return h;
   }
+  /* กล่อง "รอท่านพี่ตอบ" · คอลัมน์ key=nat ของ data.backlog · อยู่บนสุดของห้องบัญชาการ */
+  function natBox(b) {
+    var c = ((b && b.cols) || []).filter(function (x) { return x.key === "nat"; })[0];
+    if (!c || !(c.items || []).length) return "";
+    return '<div class="cr-sec" id="cr-nat"><h3>⚠️ รอท่านพี่ตอบ (' + c.items.length + ") <small>อัปเดต " + e(b.updated || "-") + "</small></h3>" +
+      c.items.map(function (x, i) { return '<div class="cr-row"><span class="d red"></span><div class="x"><b>' + (i + 1) + ". " + e(x.t) + "</b>" + (x.n ? "<small>" + e(x.n) + "</small>" : "") + "</div></div>"; }).join("") + "</div>";
+  }
   /* กล่อง "งานค้าง" 3 ช่อง · data.backlog (ตัวเก็บอ่าน ops/backlog.json) */
   function backlogBox(b) {
     if (!b || !b.cols) return "";
     var h = '<div class="cr-sec"><h3>งานค้าง' + (b.updated ? ' <small>อัปเดต ' + e(b.updated) + "</small>" : "") + '</h3><div class="cr-bl">';
-    h += b.cols.map(function (c) {
+    h += b.cols.filter(function (c) { return c.key !== "nat"; }).map(function (c) {
       return '<div class="cr-blc"><h4><span class="d ' + e(c.color || "gray") + '"></span>' + e(c.title) + " (" + (c.items || []).length + ")</h4>" +
         (c.items || []).map(function (x) { return '<div class="cr-bli"><b>' + e(x.t) + "</b>" + (x.n ? "<small>" + e(x.n) + "</small>" : "") + "</div>"; }).join("") + "</div>";
     }).join("");
@@ -77,6 +84,7 @@
     var stale = age == null || age > 40 * 60000, lv = !live ? "gray" : stale ? "yellow" : (d.level || "green");
     var h = '<div class="cr"><div class="cr-bar"><span class="cr-dot ' + (stale ? "yellow" : "green") + '"></span><b>ห้องบัญชาการ</b><span class="t">' +
       (live ? (stale ? "ข้อมูลเก่า · " : "สด · ") + "อัปเดต " + hhmm(live.updated_at) + " (" + ago(age) + ")" : "ยังไม่มีข้อมูล") + "</span></div>";
+    h += natBox(d.backlog);
     h += todayBox(d.today_box);
     if (d.gpu && d.gpu.alerts && d.gpu.alerts.length) h += gpuBox(d.gpu);
     h += '<div class="cr-sum">' + (live ? e(d.summary || "") : "ตัวเก็บตัวเลขยังไม่เคยเขียนข้อมูล") + (d.errors && d.errors.length ? "<small>อ่านไม่ได้บางส่วน: " + e(d.errors.join(" · ")) + "</small>" : "") + "</div>";
