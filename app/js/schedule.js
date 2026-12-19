@@ -1,4 +1,5 @@
-/* ตารางงาน (ตารางอาณาจักร) · แท็บอ่านอย่างเดียวในหน้าแอดมิน · [schedule-tab]
+/* ตารางงาน (ตารางอาณาจักร) · แท็บในหน้าแอดมิน · [schedule-tab]
+   สั่งงานคลิปที่รอกดผ่าน: ส่งแถวลง ops_requests (แอดมิน insert ได้อย่างเดียว) → สคริปต์บนคอม (ops/requests/apply.py) กดแทนทางเดียวกับ Telegram ทุก 1 นาที
    ข้อมูลชุดเดียว = ops_live.data.schedule (ตัวเก็บ ops/collect/schedule.py ทุก 15 นาที · เฉพาะแอดมิน · RLS)
    มุมมองอยู่ใน hash: #sch/q: m:2026-12 w:วันจันทร์ d:วัน c:วัน_เวลา s: x: f:สถานะ t:
    SCH.render(el, row) แยกจากการดึงข้อมูล เพื่อทดสอบหน้าตาด้วยข้อมูลตัวอย่างได้ · คลาสทุกตัวขึ้นต้น sc- (ไม่ชนหน้าอื่น) */
@@ -12,6 +13,8 @@
   var P = { youtube: "YouTube", facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok" };
   var PS = { posted: "ลงแล้ว", hold: "พักไว้", scheduled: "ตั้งเวลาแล้ว", cancelled: "ยกเลิก" };
   var D = null, TODAY = "", byDay = {}, evDay = {}, byId = {}, EL = null, ROW = null, fetched = 0;
+  var REQ = null, UI = {}, polled = 0;   // REQ = คำสั่งที่ส่งไปแล้ว (null = อ่านไม่ได้ → ไม่โชว์ปุ่ม) · UI = กล่องยืนยันที่เปิดอยู่
+  var RS = { new: ["plan", "ส่งแล้ว"], doing: ["making", "กำลังทำ"], done: ["posted", "เสร็จ"], failed: ["wait", "ไม่สำเร็จ"] };
 
   function e(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function dd(s) { var p = s.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); }
@@ -126,7 +129,54 @@
       (items.length ? '<div class="sc-two">' + col(items.slice(0, half)) + col(items.slice(half)) + "</div>" : card("", "ยังไม่มีข้อมูลของวันนี้ ไม่เดา"));
   }
 
-  /* คลิป (ดูอย่างเดียว) */
+  /* สั่งงานคลิป: ปุ่มขึ้นเฉพาะคลิปที่ส่งการ์ดให้กดแล้วและยังไม่มีผล (c.rv) */
+  function reqLine(q) {
+    var s = RS[q.status] || RS.new, late = q.status === "new" && Date.now() - new Date(q.created_at).getTime() > 3 * 60000;
+    var say = q.status === "new" ? (late ? "คอมยังไม่รับคำสั่ง อาจปิดอยู่ · ค้างเกิน 24 ชม. จะไม่ถูกทำ" : "รอคอมรับคำสั่ง (ภายใน 1–2 นาที)") : q.status === "doing" ? "คอมกำลังทำ" : q.result || "";
+    return '<div class="sc-row"><div class="sc-x"><span class="sc-pill s-' + s[0] + '">' + s[1] + "</span> " + (q.action === "approve" ? "✅ ผ่าน" : "✏️ สั่งแก้") + "<small>" + e(say) + (q.note ? "<br>จุดแก้: " + e(q.note) : "") + "</small></div></div>";
+  }
+  function actions(c) {
+    var id = c.rid || (c.rv && c.rv.id), mine = (REQ || []).filter(function (q) { return q.review_id === id && !q.is_test; });
+    var cur = c.rv ? mine.filter(function (q) { return q.review_sent === c.rv.sent; })[0] : mine[0];
+    var h = cur ? reqLine(cur) : "";
+    if (!c.rv || c.status !== "wait") return h || (c.status === "wait" ? "<div>คลิปนี้ยังไม่มีการ์ดให้กด จึงสั่งจากหน้านี้ไม่ได้</div>" : "<div>คลิปนี้ไม่ได้รอกดผ่าน จึงไม่มีอะไรให้สั่ง</div>");
+    if (REQ === null) return "<div>อ่านสถานะคำสั่งไม่ได้ตอนนี้ · กดใน Telegram ไปก่อน</div>";
+    if (cur && cur.status !== "failed") return h;
+    var err = UI.id === c.id && UI.err ? '<div class="sc-warn">ส่งคำสั่งไม่ได้: ' + e(UI.err) + "</div>" : "", off = UI.busy ? " disabled" : "";
+    var btn = function (act, cls, t) { return '<button type="button" class="sc-btn ' + cls + '" data-sc="' + act + '"' + off + ">" + t + "</button>"; };
+    if (UI.id === c.id && UI.mode === "approve") return h + err + '<div class="sc-confirm"><b>ยืนยันผ่านคลิปนี้?</b><div>' +
+      (c.rv.q ? "ผ่านแล้วระบบจะลงคิว และ<b>โพสต์สาธารณะ</b>ตามเวลาช่อง" : "ผ่านแล้วถือว่าอนุมัติให้<b>ลงสาธารณะ</b> · คลิปนี้ไม่ผูกกับช่องผลิต ระบบอาจไม่ลงคิวเอง") +
+      '</div><small>ภาพปกไม่ใช่ทั้งคลิป ดูคลิปใน Telegram หรือ Drive ก่อนถ้ายังไม่ได้ดู</small><div class="sc-btns">' + btn("send-approve", "sc-ok", "ยืนยันผ่าน") + btn("cancel", "", "ยกเลิก") + "</div></div>";
+    if (UI.id === c.id && UI.mode === "fix") return h + err + '<div class="sc-confirm"><b>สั่งแก้อะไร</b><textarea class="sc-note" maxlength="500" rows="4" placeholder="บอกจุดที่ต้องแก้">' + e(UI.note || "") +
+      '</textarea><small>คลิปจะถูกกันไม่ให้ลง · ระบบยังไม่แก้ให้เอง ต้องสั่งเสี่ยวเอ้อในแชตให้แก้ตามข้อความนี้</small><div class="sc-btns">' + btn("send-fix", "sc-bad", "ส่งสั่งแก้") + btn("cancel", "", "ยกเลิก") + "</div></div>";
+    return h + err + '<div class="sc-btns">' + btn("approve", "sc-ok", "✅ ผ่าน") + btn("fix", "sc-bad", "✏️ สั่งแก้") + "</div>";
+  }
+  function redraw() { if (alive() && onTab()) SCH.render(EL, ROW, true); }
+  async function fetchReq() {
+    try { REQ = await sb.q("ops_requests", "select=id,created_at,handled_at,action,review_id,review_sent,status,result,note,is_test&order=created_at.desc&limit=100"); }
+    catch (x) { REQ = null; }
+    polled = Date.now();
+  }
+  async function send(c, action) {
+    var note = action === "fix" ? String(UI.note || "").trim() : "";
+    if (action === "fix" && !note) { UI.err = "พิมพ์จุดที่ต้องแก้ก่อน"; redraw(); return; }
+    if (UI.busy) return;
+    UI.busy = true; UI.err = ""; redraw();
+    try { await sb.insMin("ops_requests", { action: action, review_id: c.rv.id, review_sent: c.rv.sent, review_msg: c.rv.msg, note: note }); UI = {}; }
+    catch (x) { UI.busy = false; UI.err = x.message || "ลองใหม่อีกครั้ง"; }
+    await fetchReq(); redraw();
+  }
+  function onClick(ev) {
+    var b = ev.target.closest && ev.target.closest("[data-sc]"); if (!b) return;
+    var c = byId[route()[1]], a = b.getAttribute("data-sc"); if (!c || !c.rv) return;
+    if (a === "approve" || a === "fix") UI = { id: c.id, mode: a, note: "" };
+    else if (a === "cancel") UI = {};
+    else return send(c, a.slice(5));
+    redraw();
+  }
+  function onType(ev) { if (ev.target.classList && ev.target.classList.contains("sc-note")) UI.note = ev.target.value; }
+
+  /* คลิป */
   function vC(id) {
     var c = byId[id];
     if (!c) return card("", 'ไม่พบคลิปนี้ในข้อมูลชุดล่าสุด · <a class="sc-go" href="' + link("w:") + '">กลับหน้าสัปดาห์</a>');
@@ -135,13 +185,15 @@
       '<div class="sc-card">' + pill(c) + ' <span class="sc-gry">' + lab(c.date) + " " + e(c.time) + '</span><div class="sc-title">' + e(c.title) + "</div><div>" + SH[c.show] + " · " + e(c.series) + "</div>" +
       (c.why ? '<div class="sc-row"><div class="sc-x">สถานะ<small>' + e(c.why) + "</small></div></div>" : "") +
       Object.keys(c.plats).map(function (k) { return '<div class="sc-row sc-slim"><div class="sc-x">' + e(P[k] || k) + "</div><span>" + e(PS[c.plats[k]] || c.plats[k]) + "</span></div>"; }).join("") + "</div>" +
-      card("สั่งงานคลิปนี้", "<div>หน้านี้ดูอย่างเดียว · ตอนนี้ยังกดผ่านหรือสั่งแก้ใน Telegram (ปุ่มใต้ข้อความคลิป)</div>") + "</div></div>";
+      card("สั่งงานคลิปนี้", actions(c)) + "</div></div>";
   }
 
   /* กรองตามสถานะ */
   function vF(k) {
     var a = D.clips.filter(function (c) { return c.status === k && (k === "wait" || (k === "input" ? c.date === TODAY : c.date >= stuckSince())); });
-    return '<div class="sc-say">' + e(SN[k] || k) + " " + a.length + " คลิป" + (k === "wait" ? " · กดผ่านใน Telegram" : "") + "</div>" + card("", a.map(function (c) { return clipRow(c, true); }).join("") || "ไม่มี");
+    var sent = k === "wait" ? (REQ || []).filter(function (q) { return !q.is_test; }).slice(0, 5) : [];
+    return '<div class="sc-say">' + e(SN[k] || k) + " " + a.length + " คลิป" + (k === "wait" && a.length ? " · แตะคลิปเพื่อผ่านหรือสั่งแก้" : "") + "</div>" + card("", a.map(function (c) { return clipRow(c, true); }).join("") || "ไม่มี") +
+      (sent.length ? card("คำสั่งจากหน้าเว็บล่าสุด", sent.map(reqLine).join("")) : "");
   }
 
   /* ซีรีส์ต่อเนื่อง */
@@ -210,9 +262,20 @@
     if (x && x.data) x = { updated_at: x.updated_at, schedule: x.data.schedule, errors: x.data.errors };   // ข้อมูลจำลองในหน้าพรีวิว
     return x;
   }
-  SCH.load = async function (el) { SCH.render(el, await fetchRow()); };
+  SCH.load = async function (el) {
+    var both = await Promise.all([fetchRow(), fetchReq()]); UI = {};
+    if (!el.dataset.sc) { el.dataset.sc = "1"; el.addEventListener("click", onClick); el.addEventListener("input", onType); }
+    SCH.render(el, both[0]);
+  };
   function alive() { return EL && EL.isConnected && EL.querySelector(".sc"); }
   function onTab() { return location.hash === "#sch" || location.hash.indexOf("#sch/") === 0; }
-  window.addEventListener("hashchange", function () { if (onTab() && alive()) SCH.render(EL, ROW); });
-  setInterval(function () { if (alive() && onTab() && !document.hidden && Date.now() - fetched > 5 * 60000) fetchRow().then(function (row) { if (alive() && row) SCH.render(EL, row, true); }).catch(function () { /* รอบหน้าลองใหม่ · ป้ายค้างจะขึ้นเอง */ }); }, 60000);
+  window.addEventListener("hashchange", function () { UI = {}; if (onTab() && alive()) SCH.render(EL, ROW); });
+  /* รีเฟรชเอง: ปกติทุก 5 นาที · มีคำสั่งค้าง/เพิ่งเสร็จ ดูผลทุก 10 วิ · ไม่วาดทับตอนกล่องยืนยันเปิดอยู่ (กันข้อความที่พิมพ์ค้างหาย) */
+  setInterval(function () {
+    if (!alive() || !onTab() || document.hidden || UI.mode) return;
+    var now = Date.now(), hot = (REQ || []).some(function (q) { return q.status === "new" || q.status === "doing" || now - new Date(q.handled_at || q.created_at).getTime() < 3 * 60000; });
+    var old = now - fetched > (hot ? 60000 : 5 * 60000);
+    if (!old && !(hot && now - polled >= 10000)) return;
+    Promise.all([old ? fetchRow() : ROW, fetchReq()]).then(function (r) { if (alive() && !UI.mode && r[0]) SCH.render(EL, r[0], true); }).catch(function () { /* รอบหน้าลองใหม่ · ป้ายค้างจะขึ้นเอง */ });
+  }, 5000);
 })();
