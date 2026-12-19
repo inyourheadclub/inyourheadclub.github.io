@@ -350,6 +350,10 @@ main:has(.v2){padding:8px 6px 40px!important}
 .qa .as .sm2{font-size:16px;color:var(--mute);font-weight:300}.qa .wt{font-size:18px;color:#B45309}
 @media (max-width:760px){.askfab{font-size:17px;padding:12px 18px}.askpan .ah b{font-size:20px}.askpan textarea{font-size:18px}.qa .qq{font-size:18px}.qa .as{font-size:17px}}
 
+/* ฟอร์มเข้าระบบ/ข้อความก่อนโหลด (หน้านี้ไม่โหลด app.css) */
+#boot .card{max-width:420px;margin:0 auto;text-align:left;font-size:16px}#boot .card h2{margin:0 0 4px;font-size:24px}#boot .card p{margin:0 0 12px}
+#boot .card input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;font:400 18px Kanit,sans-serif;padding:11px 12px;border:1.5px solid #B9C0CD;border-radius:10px}
+#boot .card .chk{display:flex;gap:8px;align-items:center;font-size:14px}#boot button{display:block;width:100%;box-sizing:border-box;margin-top:10px;font:600 17px Kanit,sans-serif;padding:12px;border-radius:10px;border:0;cursor:pointer}
 /* พิมพ์/บันทึก PDF A4 (เฟส 3) */
 @media print{@page{size:A4;margin:10mm}.tabs,.askfab,.askpan,.shr,.rdt,.lfb,.tgt,.penbar,.pencv{display:none!important}.hd{padding:10px 18px!important}.hd .t b{font-size:26px!important}.hd .who b{font-size:20px!important}body{background:var(--t-surface)!important}details{display:block}details>summary{display:none}details>*{display:block!important}.rd,.row{break-inside:avoid}main{padding:0 8px!important}}
 .shr{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 6px}
@@ -369,7 +373,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797655998";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797659039";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
 <script type="text/plain" id="mainjs">
 const D=window.__D;
@@ -1088,14 +1092,21 @@ let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth===lastW)return
 draw();
 if(P.get('h'))setTimeout(()=>document.body.setAttribute('data-h',document.documentElement.scrollHeight),600);
 </script>
+<script>function pickSelf(me,rows){let c=rows.filter(x=>me.birth_date&&x.birth_date===me.birth_date);if(c.length>1&&me.birth_time)c=c.filter(x=>x.birth_time===me.birth_time);return c.length===1?c[0].id:null}</script>
 <script>
 (async function(){
   const boot=document.getElementById('boot'),say=(t)=>{boot.innerHTML=t};
   if(!sb.ready)return say('ยังไม่ได้ตั้งค่าฐานข้อมูล');
-  if(!sb.loggedIn()){boot.innerHTML='';sb.loginForm(boot,'เข้าสู่ระบบแอดมิน');return}
-  const me=await sb.me();if(!me||!me.is_admin)return say('บัญชีนี้ไม่มีสิทธิ์แอดมิน');
+  const login=()=>{boot.innerHTML='';sb.loginForm(boot,'เข้าสู่ระบบแอดมิน')};
+  if(!sb.loggedIn())return login();
+  let me=null;try{me=await sb.me()}catch(e){if(sb.loggedIn())return say('โหลดไม่ได้: '+sb.esc(e.message)+'<br><button class="btn" onclick="location.reload()">ลองใหม่</button>')}
+  if(!sb.loggedIn())return login();   // เซสชันหมดอายุระหว่างโหลด → ให้เข้าใหม่ แทนที่จะบอกว่าไม่มีสิทธิ์
+  if(!me||!me.is_admin)return say('บัญชีนี้ไม่มีสิทธิ์แอดมิน<br><button class="btn" onclick="sb.logout()">ออกจากระบบ แล้วเข้าบัญชีอื่น</button>');
   const id=new URLSearchParams(location.search).get('id');
-  if(!id)return say('ไม่มี id · เปิดจากหน้าคอนซัลต์ → แตะชื่อคน → "เปิดหน้าผลดวงใหม่" <br><a href="consult.html">ไปหน้าคอนซัลต์</a>');
+  if(!id){let to='consult.html';
+    try{if(me.birth_date){const self=pickSelf(me,await sb.q('consult_person','birth_date=eq.'+encodeURIComponent(me.birth_date)+'&is_test=is.false&select=id,birth_date,birth_time'));
+      if(self){const u=new URL(location.href);u.searchParams.set('id',self);to=u.toString()}}}catch(e){}
+    location.replace(to);return}
   let row;try{row=(await sb.q('consult_person','id=eq.'+encodeURIComponent(id)+'&select=id,name,status,is_test,biz,r:data->r,err:data->err'))[0]}catch(e){return say('โหลดไม่ได้: '+e.message)}
   if(!row)return say('ไม่พบคนนี้ (อาจถูกลบแล้ว) <br><a href="consult.html">กลับหน้าคอนซัลต์</a>');
   if(!row.r||row.r.err||!row.r.meta)return say((row.r&&row.r.err?'คำนวณไม่ได้: '+row.r.err:(row.err?'คำนวณไม่ได้: '+row.err:'ระบบกำลังคำนวณหน้าผลดวงของ '+row.name+' (ราว 2 นาที)'))+'<br><button class="btn" onclick="location.reload()">รีเฟรช</button> <a href="consult.html">กลับ</a>');
