@@ -108,12 +108,31 @@
     h += rows.length ? rows.map(function (x) { return brow(x, live.updated_at); }).join("") : '<div class="cr-row"><span class="d green"></span><div class="x">ไม่มีงานค้างอยู่ตอนนี้</div></div>';
     return h + '<div class="cr-parn">งานที่เสร็จหรือปิดแล้วซ่อนเอง</div></div>';
   }
+  /* กล่อง "งานล้ม" · data.radar (ops/collect/incidents.py · เรดาร์ทุก 15 นาที) · ล้ม · กำลังแก้ (ตั้งแต่กี่โมง) · แก้แล้ว 48 ชม. */
+  function radarRow(x, col, ref) {
+    var l = [], color = col === "fail" ? (x.nat ? "yellow" : "red") : col === "fixing" ? "blue" : "green";
+    var tag = col === "fail" ? (x.nat ? "รอท่านพี่" : "ล้ม") : col === "fixing" ? "กำลังแก้" : "แก้แล้ว";
+    if (col === "fail") { l.push((x.since ? "ล้มเมื่อ " + when(x.since, ref) : "") + (x.count > 1 ? " · " + x.count + " ครั้ง" : "")); l.push(e(x.nat && x.ask ? x.ask : x.cause)); }
+    if (col === "fixing") { l.push("<b>ตั้งแต่ " + when(x.since, ref) + " · " + dur((new Date(ref) - new Date(x.since)) / 60000) + "</b>"); l.push(e([x.note, x.root ? "ต้นเหตุ: " + x.root : x.cause].filter(Boolean).join(" · "))); }
+    if (col === "fixed") { l.push("เมื่อ " + when(x.since, ref) + (x.how ? " · " + e(x.how) : "")); if (x.root) l.push("ต้นเหตุ: " + e(x.root)); if (x.guard) l.push("กันซ้ำ: " + e(x.guard)); }
+    return '<div class="cr-row cr-b"><div class="x"><span class="cr-pill ' + color + '">' + tag + '</span><span class="n">' + (x.test ? "🧪 " : "") + e(x.title) + "</span>" + l.filter(Boolean).map(function (s) { return "<small>" + s + "</small>"; }).join("") + "</div></div>";
+  }
+  function radarBox(r, ref) {
+    if (!r) return "";
+    var h = '<div class="cr-sec cr-radar"><h3>งานล้ม</h3><div class="cr-par"><span class="cr-pill ' + (r.fail.length ? "red" : "green") + '">ล้ม ' + r.fail.length + '</span> <span class="cr-pill ' + (r.fixing.length ? "blue" : "gray") + '">กำลังแก้ ' + r.fixing.length + '</span> <span class="cr-pill green">แก้แล้ว ' + r.fixed.length + "</span></div>";
+    if (!r.alive) h += '<div class="cr-row"><span class="d yellow"></span><div class="x"><b>' + (r.off ? "เรดาร์ปิดอยู่" : "เรดาร์เงียบ") + "</b><small>ข้อความล้มเด้งเข้า Telegram ตามเดิม · เช็กล่าสุด " + (r.beat ? when(r.beat, ref) : "-") + "</small></div></div>";
+    h += r.fail.map(function (x) { return radarRow(x, "fail", ref); }).join("") + r.fixing.map(function (x) { return radarRow(x, "fixing", ref); }).join("");
+    if (!r.fail.length && !r.fixing.length) h += '<div class="cr-row"><span class="d green"></span><div class="x">ไม่มีงานล้มค้าง</div></div>';
+    if (r.fixed.length) h += '<details class="cr-more"><summary>แก้แล้ว / ผ่านเอง ใน 48 ชม. (' + r.fixed.length + ")</summary>" + r.fixed.map(function (x) { return radarRow(x, "fixed", ref); }).join("") + "</details>";
+    return h + '<div class="cr-parn">เรดาร์เช็กทุก 15 นาที' + (r.beat ? " · ล่าสุด " + when(r.beat, ref) : "") + "</div></div>";
+  }
   CR.render = function (el, live, feed) {
     var d = live && live.data || {}, c = d.cards || {}, t = c.tokens, r = c.revenue, k = c.tasks, age = live ? Date.now() - new Date(live.updated_at).getTime() : null;
     var stale = age == null || age > 40 * 60000, lv = !live ? "gray" : stale ? "yellow" : (d.level || "green");
     var h = '<div class="cr"><div class="cr-bar"><span class="cr-dot ' + (stale ? "yellow" : "green") + '"></span><b>ห้องบัญชาการ</b><span class="t">' +
       (live ? (stale ? "ข้อมูลเก่า · " : "สด · ") + "อัปเดต " + hhmm(live.updated_at) + " (" + ago(age) + ")" : "ยังไม่มีข้อมูล") + "</span></div>";
     h += natBox(d.backlog);
+    h += radarBox(d.radar, live && live.updated_at);
     h += todayBox(d.today_box);
     if (window.KB) h += KB.box({ clips: d.clips, board: d.board, backlog: d.backlog, feed: live.done || feed || [] }, Date.now());
     if (d.gpu && d.gpu.alerts && d.gpu.alerts.length) h += gpuBox(d.gpu);
@@ -138,7 +157,7 @@
   };
   CR.load = async function (el) {
     /* ดึงเฉพาะคีย์ที่หน้านี้ใช้ · ก้อน data.schedule (ตาราง+ภาพปก) ใหญ่ ให้แท็บตารางงานดึงเอง · เพิ่มคีย์ใหม่ใน data ต้องเพิ่มชื่อที่นี่ */
-    var K = ["level", "summary", "errors", "cards", "board", "gpu", "backlog", "football", "parity", "playbook", "today_box"];
+    var K = ["level", "summary", "errors", "cards", "board", "gpu", "backlog", "football", "parity", "playbook", "today_box", "radar"];
     var r = await Promise.all([sb.q("ops_live", "id=eq.1&select=updated_at,clips:data->schedule->clips," + K.map(function (k) { return k + ":data->" + k; }).join(",")), sb.q("ops_feed", "order=at.desc&limit=50"), sb.q("ops_feed", "kind=eq.done&order=at.desc&limit=200").catch(function () { return null; })]);
     var row = r[0][0] || null, live = row;
     if (row && !row.data) { live = { updated_at: row.updated_at, data: { clips: row.clips } }; K.forEach(function (k) { live.data[k] = row[k]; }); }
