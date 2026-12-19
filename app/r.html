@@ -374,7 +374,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797662576";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797663102";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
 <script type="text/plain" id="mainjs">
 const D=window.__D;
@@ -426,7 +426,7 @@ function tCN(){
   let h=`<p class="intro">ผังปาจื้อ · วัยจร · ปีจร · อ่านจากวันเกิดคุณ${E(M.nick)} · แต่ละหัวข้อมีคำตอบ 1 บรรทัด ข้อควรทำ และข้อระวัง</p>`;
   h+=TOP.map(t=>rowHtml(t.name,t.cn.score,t.cn.head,'',t.cn.do,t.cn.avoid,t.cn.more.map(item).join(''))).join('');
   h+=`<h2 class="ot">อื่นๆ ที่น่าสนใจ</h2><p class="blur">กดเปิดดูทีละเรื่อง</p><div class="ots">`;
-  h+=blk('ผังปาจื้อ 4 เสา',`<div class="pil">${o.pillars.map(p=>`<div><span>เสา${E(p.k)}</span><b>${p.k=='ยาม'&&hideT?'?':E(p.gz[0])}</b><b>${p.k=='ยาม'&&hideT?'?':E(p.gz[1]||'')}</b></div>`).join('')}</div><div>ตัวเรา ${E(o.dm)} · ${o.strong?'ดวงแข็ง':'ดวงอ่อน ต้องมีคนหนุน'}</div><div class="rw">ธาตุช่วย ${chips(o.fav,'g')}</div>`);
+  h+=blk('ผังปาจื้อ 4 เสา',`<div class="pil">${o.pillars.slice().reverse().map(p=>`<div><span>เสา${E(p.k)}</span><b>${p.k=='ยาม'&&hideT?'?':E(p.gz[0])}</b><b>${p.k=='ยาม'&&hideT?'?':E(p.gz[1]||'')}</b></div>`).join('')}</div><div>ตัวเรา ${E(o.dm)} · ${o.strong?'ดวงแข็ง':'ดวงอ่อน ต้องมีคนหนุน'}</div><div class="rw">ธาตุช่วย ${chips(o.fav,'g')}</div>`);
   h+=blk(`ปี ${TN(y.be)} (${E(y.gz||'')})`,`<div>${E(y.head||'')}</div><div class="sm" style="margin-top:6px">${E(y.cn_line||'')}</div>${(y.rules||[]).map(r=>`<div class="it"><i class="z"></i><div>${E(r)}</div></div>`).join('')}${y.mas?`<div class="sm" style="margin-top:8px">${E(y.mas)}</div>`:''}`);
   h+=blk('วัยจร 10 ปี',`<div class="rw">${o.luck.map(l=>`<span class="ch ${l.good?'g':''} ${l.now?'now':''}">อายุ ${E(l.age)} ${E(l.gz)}${l.now?' ← ตอนนี้':''}</span>`).join('')}</div><div class="sm">กรอบเขียว = วัยจรธาตุช่วย · กรอบแดง = ช่วงตอนนี้ (อายุจีน ${M.age_cn})</div>`);
   h+=blk('เลขมงคล',`${Object.entries(o.nums.best).map(([k,v])=>`<div class="rw"><span class="sm">${k} หลัก</span>${chips(v,'g')}</div>`).join('')}<div class="rw"><span class="sm">เลขเลี่ยง</span>${chips(o.nums.bad,'r')}</div><div class="sm">${E(o.nums.phone)}</div>`);
@@ -620,7 +620,7 @@ function evHtml(e,sm){if(!e)return `<div class="nm" style="color:#6E6E73">ข้
 ${e.cn?`<div class="${sm?'sb':'nm'}"><b>จีน</b> ${E(e.cn)}</div>`:''}${e.th?`<div class="${sm?'sb':'nm'}"><b>ไทย</b> ${E(e.th)}${e.th_when?` <span style="color:#6E6E73">(${E(e.th_when)})</span>`:''}</div>`:''}`}
 function tOV(){
   const o=D.ov,t1=o.t1;
-  const pil=o.pillars.map(p=>{const hid=hideT&&p.k=='ยาม';return `<div><span>เสา${E(p.k)}</span>${hid?`<b style="color:#B9B4AE">?</b><b style="color:#B9B4AE">?</b><i>ซ่อนเวลา</i>`:`<b style="color:${WXC[p.gwx]}">${E(p.gan)}</b>${p.gp?`<small class="yy">${E(p.gwx)}${p.gp=='+'?'หยาง (+)':'หยิน (−)'}<br>${E(p.gg)}</small>`:''}<b style="color:${WXC[p.zwx]}">${E(p.zhi)}</b>${p.zp?`<small class="yy">${E(p.zwx)}${p.zp=='+'?'หยาง (+)':'หยิน (−)'}<br>${E(p.zg||'')}</small>`:''}<i>${E(p.zh)}</i>`}</div>`}).join('');
+  const pil=o.pillars.slice().reverse().map(p=>{const hid=hideT&&p.k=='ยาม';return `<div><span>เสา${E(p.k)}</span>${hid?`<b style="color:#B9B4AE">?</b><b style="color:#B9B4AE">?</b><i>ซ่อนเวลา</i>`:`<b style="color:${WXC[p.gwx]}">${E(p.gan)}</b>${p.gp?`<small class="yy">${E(p.gwx)}${p.gp=='+'?'หยาง (+)':'หยิน (−)'}<br>${E(p.gg)}</small>`:''}<b style="color:${WXC[p.zwx]}">${E(p.zhi)}</b>${p.zp?`<small class="yy">${E(p.zwx)}${p.zp=='+'?'หยาง (+)':'หยิน (−)'}<br>${E(p.zg||'')}</small>`:''}<i>${E(p.zh)}</i>`}</div>`}).join('');
   const bars=o.lucks.map(l=>`<div><i style="height:${[40,90,140][l.lvl]}px;background:${LC[l.lvl]};${l.now?'outline:4px solid #961C24;outline-offset:3px':''}"></i><span style="font-family:'Noto Serif SC',serif;font-size:26px;color:#1D1D1F">${E(l.gz)}</span>${E(l.age)}${l.now?'<br><b style="color:#961C24">ตอนนี้</b>':''}</div>`).join('');
   const hs=o.houses.map(h=>`<div style="border-color:${h.tone=='+'?'#9ACBA8':h.tone=='-'?'#F0C28C':'#E6E3DF'}"><span>${E(h.house)}</span><b style="color:${h.tone=='+'?'#1B6E35':h.tone=='-'?'#B45309':'#5F5B55'}">${h.score}</b></div>`).join('');
   const c7=o.c7.map(c=>`<div style="${c.bad?'border-color:#F0C28C;background:#FFF3E3':''}">ฐาน${TN(c.i+1)}<b>${c.sum}</b>${E(c.name||'')}</div>`).join('');
@@ -1076,7 +1076,7 @@ function duangChart(){
     return `<div class="${p.k=='วัน'?'me':''}"><span>เสา${E(p.k)}</span><b style="color:${WXC[p.gwx]}">${E(p.gan)}</b>${sp(p.gwx,p.gp)}<small>${E(p.gg)}</small><hr><b style="color:${WXC[p.zwx]}">${E(p.zhi)}</b>${sp(p.zwx,p.zp)}<small class="an">${E(p.zh)}</small><small>${E(p.zg||'')}</small></div>`};
   const lk=(o.lucks||[]).map(l=>{const g=l.gz[0],z=l.gz[1];return `<div class="${l.now?'now':''}"><span class="ag">อายุ ${E(l.age)}</span><span>พ.ศ. ${l.year}</span><span>ค.ศ. ${l.year-543}</span><b style="color:${WXC[GANWX[g]]}">${g}</b>${sp(GANWX[g],YANGG.includes(g)?'+':'-')}<small class="god">${tenGod(dm,g)}</small><hr><b style="color:${WXC[ZHIWX[z]]}">${z}</b>${sp(ZHIWX[z],YANGG.includes(ZMAIN[z])?'+':'-')}<small class="an">${ZTH[z]}</small><small class="god">${tenGod(dm,z)}</small></div>`}).join('');
   const th=D.th_other?thChart(D.th_other).replace('ผังดวงไทย (ดวงกำเนิด)','ดวงไทย · ดวงกำเนิด'):'';
-  return `<div id="mk"><h3>ดวงจีน · 8 ตัวอักษร (4 เสา)</h3><div class="p4">${o.pillars.map(cell).join('')}</div>${lk?`<h3>วัยจร 10 ปี · กรอบแดง = ตอนนี้</h3><div class="lk8">${lk}</div>`:''}${th}</div>`}
+  return `<div id="mk"><h3>ดวงจีน · 8 ตัวอักษร (4 เสา)</h3><div class="p4">${o.pillars.slice().reverse().map(cell).join('')}</div>${lk?`<h3>วัยจร 10 ปี · กรอบแดง = ตอนนี้</h3><div class="lk8">${lk}</div>`:''}${th}</div>`}
 
 const DAYW='(?:จันทร์|อังคาร|พุธกลางคืน \\(ราหู\\)|พุธ \\(กลางวัน\\)|พุธ|พฤหัสบดี|พฤหัส|ศุกร์|เสาร์|อาทิตย์)';
 const MASKS=[[/เกิดก่อนรุ่งสาง ไทยนับเป็นวันก่อน \(.*\)/g,''],

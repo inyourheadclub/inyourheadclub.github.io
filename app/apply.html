@@ -82,7 +82,7 @@ function card(r) {
 async function show(r, t) {
   var a = null; try { a = await sb.rpc("apply_get", { p_token: t }); } catch (_) {}
   var st = a && a.status || "new", h = card(r);
-  h += '<div class="card"><h2>🔒 ผัง 4 เสาเต็ม + อีก 8 ส่วน</h2><p class="mute" style="margin:0 0 8px">เสาราก · เสาการงาน · เสาตัวคุณ · เสาปลายทาง · วัยจร สีเลขเต็ม</p><div class="lockrow"><div class="pil"><div>甲子</div><div>乙丑</div><div>丙寅</div><div>丁卯</div></div><div class="lk"><span>🔒 อยู่ในคอร์ส</span></div></div>' +
+  h += '<div class="card"><h2>🔒 ผัง 4 เสาเต็ม + อีก 8 ส่วน</h2><p class="mute" style="margin:0 0 8px">เสาปลายทาง · เสาตัวคุณ · เสาการงาน · เสาราก · วัยจร สีเลขเต็ม</p><div class="lockrow"><div class="pil"><div>甲子</div><div>乙丑</div><div>丙寅</div><div>丁卯</div></div><div class="lk"><span>🔒 อยู่ในคอร์ส</span></div></div>' +
     '<p style="margin:10px 0 2px"><b>ปลดล็อกแล้ว 2 จาก 10</b></p><div class="pro"><i></i></div><small>ได้ฟรีแล้ว: ธาตุประจำตัว + จุดแข็ง/จุดระวัง/สี/จังหวะเดือน</small></div>';
   h += '<div class="card" id="cta"></div><div id="paybox"></div>';
   h += '<div class="card"><button class="ghost full" id="del">ลบข้อมูลและผลของฉัน</button><p class="mute" style="text-align:center;margin:8px 0 0">เพื่อเป็นแนวทาง ไม่ใช่การรับประกันผล</p></div>';
