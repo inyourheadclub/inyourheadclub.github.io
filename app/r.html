@@ -360,7 +360,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797651240";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797652770";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
 <script type="text/plain" id="mainjs">
 const D=window.__D;
@@ -898,7 +898,17 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-lv],
 var alert_=null;
 
 /* ---------- วาด ---------- */
-function draw(){draw0();askUI();bindShare();penUI();themeFix()}
+let lastTab=null;
+function draw(){
+  const bars=()=>[...document.querySelectorAll('#tabs,#main *')].filter(e=>e.scrollWidth>e.clientWidth&&/auto|scroll/.test(getComputedStyle(e).overflowX));
+  const same=lastTab===tab,key=d=>(d.querySelector('summary')||d).textContent.trim().slice(0,80);
+  const tb=document.getElementById('tabs'),tx=tb?tb.scrollLeft:0,xs=same?bars().filter(e=>e!==tb).map(e=>[e.className,e.scrollLeft]):[];
+  const op=same?[...document.querySelectorAll('#main details')].map(d=>[key(d),d.open]):[];
+  draw0();askUI();bindShare();penUI();themeFix();lastTab=tab;
+  if(op.length){const m=new Map(op);document.querySelectorAll('#main details').forEach(d=>{const k=key(d);if(m.has(k))d.open=m.get(k)})}
+  const after=bars().filter(e=>e!==tb);xs.forEach(([c,x])=>{const e=after.find(a=>a.className===c&&!a.dataset.kept);if(e){e.scrollLeft=x;e.dataset.kept=1}});
+  if(tb){tb.scrollLeft=tx;const on=tb.querySelector('.on');if(on){const a=on.getBoundingClientRect(),b=tb.getBoundingClientRect();if(a.left<b.left)tb.scrollLeft-=b.left-a.left+8;else if(a.right>b.right)tb.scrollLeft+=a.right-b.right+8}}
+}
 function draw0(){
   document.body.classList.toggle('ph',innerHeight<520||P.get('ph')=='1');
   document.getElementById('who').innerHTML=`<b>คุณ${E(M.nick)}</b><span>${E(M.born)} · ${hideT?'เวลา ••.••':(M.know_time?E(M.tob)+' น.':'ไม่ทราบเวลาเกิด')} · ${E(M.sex)}${ageTxt()} · ปี${E(M.zodiac)}${yearPil()} · ${E(M.dm)}</span><button class="chip tgt" style="font-size:16px;padding:2px 14px;margin-top:6px">${hideT?'<svg width="1.15em" height="1.15em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-.2em;margin-right:5px"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>แสดงเวลา':'<svg width="1.15em" height="1.15em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-.2em;margin-right:5px"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>ซ่อนเวลา'}</button>`;
@@ -1043,7 +1053,7 @@ function yearPil(){const p=(D.ov.pillars||[]).find(x=>x.k=='ปี');return p&&p
 /* ปุ่มธีม "เดิม/พาสเทล" เอาออก (ท่านพี่สั่ง 18 ธ.ค. 69) · ค่าธีมที่เคยจำไว้ไม่มีผลอีก */
 const PST=false;function themeFix(){}
 
-addEventListener('resize',()=>{small=false;draw()});if(P.get('hide')=='1')hideT=true;
+let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;small=false;draw()});if(P.get('hide')=='1')hideT=true;
 draw();
 if(P.get('h'))setTimeout(()=>document.body.setAttribute('data-h',document.documentElement.scrollHeight),600);
 </script>

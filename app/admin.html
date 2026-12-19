@@ -29,8 +29,10 @@ function who(id) { var p = D.pm[id]; return p ? E(p.nick || p.email || id.slice(
 function draw() {
   var pend = D.pay.filter(function (p) { return p.status === "pending"; }).length, pq = D.q.filter(function (q) { return q.status === "pending"; }).length, ps = (D.seatp || []).length;
   var tabs = [["cr", "ห้องบัญชาการ"], ["sch", "ตารางงาน"], ["dw", "ดวง"], ["ov", "ภาพรวม"], ["sl", "สลิป" + (pend ? " (" + pend + ")" : "")], ["mb", "สมาชิก"], ["pr", "ราคา/ค่าตั้ง"], ["qq", "คิวคำถามดวง" + (pq ? " (" + pq + ")" : "")], ["cl", "คลาส" + (ps ? " (" + ps + ")" : "")], ["rp", "คอร์สย้อนหลัง"], ["qa", "แชมป์ไตรมาส"]];
+  var old = app.querySelector(".tabs"), sx = old ? old.scrollLeft : 0;   // แถบเมนูต้องค้างตรงที่เลือกไว้ ไม่เด้งกลับซ้ายสุด
   app.innerHTML = '<div class="tabs">' + tabs.map(function (t) { return '<button class="' + (TAB === t[0] ? "on" : "") + '" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '</div><div id="crx"></div><div id="pane"></div><div id="gm"></div><div id="pwbox" style="margin-top:12px"></div><div style="margin-top:16px"><button class="ghost sm" id="tsb">โหมดทดสอบ (ระวัง · เกี่ยวกับสวิตช์ระบบ)</button></div>';
   sb.pwBox(document.getElementById("pwbox"));
+  var tb = app.querySelector(".tabs"), on = tb.querySelector(".on"); tb.scrollLeft = sx; if (on) { var r = on.getBoundingClientRect(), b = tb.getBoundingClientRect(); if (r.left < b.left) tb.scrollLeft -= b.left - r.left + 8; else if (r.right > b.right) tb.scrollLeft += r.right - b.right + 8; }
   if (TAB === "cr") $("crx").innerHTML = '<div class="card"><b>คอนซัลต์ธุรกิจคู่ดวง</b><br><small>เพิ่มคน เปิดขั้นดวง/ธุรกิจ ดูจุดชนะ</small><a class="btn full" style="margin-top:6px" href="consult.html">เปิดหน้าคอนซัลต์</a></div>';
   $("tsb").onclick = function () { TAB = "ts"; OPEN = null; draw(); };
   document.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { TAB = b.dataset.tab; OPEN = null; if (location.hash) history.replaceState(null, "", location.pathname + location.search); if (TAB === "sch") history.replaceState(null, "", "#sch"); draw(); }; });
