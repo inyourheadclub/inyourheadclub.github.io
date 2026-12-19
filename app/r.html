@@ -367,6 +367,12 @@ main:has(.v2){padding:8px 6px 40px!important}
 #mk hr{border:0;border-top:1px solid var(--t-line);margin:4px 8px}#mk .p4>.me{border-color:var(--t-secondary);border-width:2px}#mk .lk8>.now{border:2.5px solid var(--t-primary);background:var(--t-badbg)}
 #mk .thc{margin:4px 0;grid-auto-rows:minmax(68px,auto)}#mk .thc>div{padding:2px 3px;font-size:11px}#mk .thc .sg{font-size:10px}#mk .thc .ctr{font-size:12px}#mk .thc .ctr b{font:600 15px Kanit,sans-serif}#mk .blk{margin:0!important}#mk .blk h3~div.sm{display:none}
 @media print{#mk{margin-top:0}#mk .p4,#mk .lk8>div,#mk .blk{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.face{width:100%;max-width:320px;aspect-ratio:300/526;margin:10px auto 4px}
+.face svg{display:block;width:100%;height:auto;border-radius:13px;box-shadow:0 3px 12px #14213D33}
+.face text{font-family:Kanit,sans-serif}
+@media (max-width:760px){.three .cd{padding:14px 8px 16px}}
+@media print{.three{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}.three .cd{break-inside:avoid;padding:6px!important}.face{max-width:56mm}.face,.face *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 
 </head><body><div id="app" style="display:none">
@@ -374,9 +380,10 @@ main:has(.v2){padding:8px 6px 40px!important}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797663102";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797666014";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
-<script type="text/plain" id="mainjs">
+<script type="text/plain" id="mainjs">const CARDV='1797666014';
+
 const D=window.__D;
 const P=new URLSearchParams(location.search);
 const TN=n=>String(n).replace(/\d/g,d=>'๐๑๒๓๔๕๖๗๘๙'[d]);
@@ -496,7 +503,7 @@ function tCard(){
   const gridHtml=`<div class="grid ${shuffling?'shuf':''}">${Array.from({length:67},(_,i)=>`<div class="bk ${picks.includes(i)?'p':''}" data-i="${i}"><i>${i+1}</i>${picks.includes(i)?`<b>${'①②③'[picks.indexOf(i)]}</b>`:''}</div>`).join('')}</div>`;
   if(picks.length<3){h+=`<div class="empty">ยังไม่ได้เปิดไพ่${picks.length?` (เลือกแล้ว ${TN(picks.length)}/๓ ใบ)`:''}<br><span style="font-size:22px">เปิดครบ ๓ ใบแล้ว คำตอบ งาน เงิน รัก สุขภาพ จะขึ้นด้านล่างช่องเลข</span></div>`;return h+gridHtml}
   const r0=tri('work');
-  h+=`<div class="three" style="margin-top:34px">${r0.cs.map((c,k)=>`<div class="cd"><div class="ps">${W3[k][0]}</div><div class="no">เลขที่เลือก ${TN(picks[k]+1)} · ${E(c.set)}</div><div class="nm">${E(c.name)}</div><div class="kw">${E(c.key)}</div></div>`).join('')}</div>`;
+  h+=`<div class="three" style="margin-top:34px">${r0.cs.map((c,k)=>`<div class="cd"><div class="ps">${W3[k][0]}</div><div class="no">เลขที่เลือก ${TN(picks[k]+1)} · ${E(c.set)}</div>${faceHtml(c.id)}<div class="nm">${E(c.name)}</div><div class="kw">${E(c.key)}</div></div>`).join('')}</div>`;
   h+=ov3();
   h+=TOP.map(t=>{const r=tri(t.id);
     const more=r.story.map((s,i)=>`<div class="it"><i class="${i<3?(r.cs[i].tl=='+'?'p':r.cs[i].tl=='-'?'n':'z'):'p'}"></i><div>${E(s)}</div></div>`).join('')+`<div class="lvh">คะแนนรายใบ (หมวด${E(t.name)})</div>`+r.cs.map(c=>`<div class="it"><i class="${c.tl=='+'?'p':c.tl=='-'?'n':'z'}"></i><div>${E(c.name)}<small>${c.s5}/5 · ${c.tl=='+'?'ดี':c.tl=='-'?'ระวัง':'กลาง'}</small></div></div>`).join('');
@@ -923,7 +930,7 @@ function draw(){
   const same=lastTab===tab,key=d=>maskStr((d.querySelector('summary')||d).textContent).trim().slice(0,80);
   const tb=document.getElementById('tabs'),tx=tb?tb.scrollLeft:0,xs=same?bars().filter(e=>e!==tb).map(e=>[e.className,e.scrollLeft]):[];
   const op=same?[...document.querySelectorAll('#main details')].map(d=>[key(d),d.open]):[];
-  draw0();askUI();bindShare();penUI();themeFix();maskTime();lastTab=tab;
+  draw0();askUI();bindShare();penUI();themeFix();maskTime();faces();lastTab=tab;
   if(op.length){const m=new Map(op);document.querySelectorAll('#main details').forEach(d=>{const k=key(d);if(m.has(k))d.open=m.get(k)})}
   const after=bars().filter(e=>e!==tb);xs.forEach(([c,x])=>{const e=after.find(a=>a.className===c&&!a.dataset.kept);if(e){e.scrollLeft=x;e.dataset.kept=1}});
   if(tb){tb.scrollLeft=tx;const on=tb.querySelector('.on');if(on){const a=on.getBoundingClientRect(),b=tb.getBoundingClientRect();if(a.left<b.left)tb.scrollLeft-=b.left-a.left+8;else if(a.right>b.right)tb.scrollLeft+=a.right-b.right+8}}
@@ -1093,6 +1100,12 @@ function yearPil(){const p=(D.ov.pillars||[]).find(x=>x.k=='ปี');return p&&p
 
 /* ปุ่มธีม "เดิม/พาสเทล" เอาออก (ท่านพี่สั่ง 18 ธ.ค. 69) · ค่าธีมที่เคยจำไว้ไม่มีผลอีก */
 const PST=false;function themeFix(){}
+
+/* ---------- หน้าไพ่: โหลด cards/<id>.svg เฉพาะใบที่เปิด แล้วจำไว้ ---------- */
+const FACE={};
+function faceHtml(id){return `<div class="face" data-c="${id}">${FACE[id]||''}</div>`}
+function faces(){document.querySelectorAll('.face').forEach(el=>{if(el.firstChild)return;const id=el.dataset.c;
+  fetch('cards/'+id+'.svg?v='+CARDV).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{FACE[id]=t;document.querySelectorAll('.face[data-c="'+id+'"]').forEach(e=>e.innerHTML=t)}).catch(()=>el.remove())})}
 
 let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;small=false;draw()});if(P.get('hide')=='1')hideT=true;
 draw();
