@@ -369,7 +369,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797654977";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1797655998";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
 <script type="text/plain" id="mainjs">
 const D=window.__D;
@@ -910,10 +910,10 @@ var alert_=null;
 let lastTab=null;
 function draw(){
   const bars=()=>[...document.querySelectorAll('#tabs,#main *')].filter(e=>e.scrollWidth>e.clientWidth&&/auto|scroll/.test(getComputedStyle(e).overflowX));
-  const same=lastTab===tab,key=d=>(d.querySelector('summary')||d).textContent.trim().slice(0,80);
+  const same=lastTab===tab,key=d=>maskStr((d.querySelector('summary')||d).textContent).trim().slice(0,80);
   const tb=document.getElementById('tabs'),tx=tb?tb.scrollLeft:0,xs=same?bars().filter(e=>e!==tb).map(e=>[e.className,e.scrollLeft]):[];
   const op=same?[...document.querySelectorAll('#main details')].map(d=>[key(d),d.open]):[];
-  draw0();askUI();bindShare();penUI();themeFix();lastTab=tab;
+  draw0();askUI();bindShare();penUI();themeFix();maskTime();lastTab=tab;
   if(op.length){const m=new Map(op);document.querySelectorAll('#main details').forEach(d=>{const k=key(d);if(m.has(k))d.open=m.get(k)})}
   const after=bars().filter(e=>e!==tb);xs.forEach(([c,x])=>{const e=after.find(a=>a.className===c&&!a.dataset.kept);if(e){e.scrollLeft=x;e.dataset.kept=1}});
   if(tb){tb.scrollLeft=tx;const on=tb.querySelector('.on');if(on){const a=on.getBoundingClientRect(),b=tb.getBoundingClientRect();if(a.left<b.left)tb.scrollLeft-=b.left-a.left+8;else if(a.right>b.right)tb.scrollLeft+=a.right-b.right+8}}
@@ -1067,6 +1067,16 @@ function duangChart(){
   const lk=(o.lucks||[]).map(l=>{const g=l.gz[0],z=l.gz[1];return `<div class="${l.now?'now':''}"><span class="ag">อายุ ${E(l.age)}</span><span>พ.ศ. ${l.year}</span><span>ค.ศ. ${l.year-543}</span><b style="color:${WXC[GANWX[g]]}">${g}</b>${sp(GANWX[g],YANGG.includes(g)?'+':'-')}<small class="god">${tenGod(dm,g)}</small><hr><b style="color:${WXC[ZHIWX[z]]}">${z}</b>${sp(ZHIWX[z],YANGG.includes(ZMAIN[z])?'+':'-')}<small class="an">${ZTH[z]}</small><small class="god">${tenGod(dm,z)}</small></div>`}).join('');
   const th=D.th_other?thChart(D.th_other).replace('ผังดวงไทย (ดวงกำเนิด)','ดวงไทย · ดวงกำเนิด'):'';
   return `<div id="mk"><h3>ดวงจีน · 8 ตัวอักษร (4 เสา)</h3><div class="p4">${o.pillars.map(cell).join('')}</div>${lk?`<h3>วัยจร 10 ปี · กรอบแดง = ตอนนี้</h3><div class="lk8">${lk}</div>`:''}${th}</div>`}
+
+const DAYW='(?:จันทร์|อังคาร|พุธกลางคืน \\(ราหู\\)|พุธ \\(กลางวัน\\)|พุธ|พฤหัสบดี|พฤหัส|ศุกร์|เสาร์|อาทิตย์)';
+const MASKS=[[/เกิดก่อนรุ่งสาง ไทยนับเป็นวันก่อน \(.*\)/g,''],
+  [new RegExp('เกิดวัน'+DAYW+'(?: \\(ดาว[^)]*\\))?','g'),'เกิดวัน ••'],
+  [new RegExp('\\(ดาววัน'+DAYW+'\\)','g'),'(ดาววัน ••)'],
+  [/ดาววันเกิดกับเลขวันที่เป็นดาวเดียวกัน = นิสัยนี้ชัดมาก/g,'ซ่อนไว้ตอนซ่อนเวลา'],
+  [/(?:ปีจร)?[ก-๙]+(?: \([ก-๙\/]+\))?(?:ที่)?เสายาม(?: \(ปี [^)]*\))?/g,m=>m.startsWith('แตะ')?m:(m.startsWith('ปีจร')?'ปีจร':'')+'แตะเสาที่ซ่อน']];
+const maskStr=s=>MASKS.reduce((t,[a,b])=>t.replace(a,b),s);
+function maskTime(){if(!hideT)return;const w=document.createTreeWalker(document.getElementById('main'),NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  for(const n of ns){const t=maskStr(n.nodeValue);if(t===n.nodeValue)continue;n.nodeValue=t;const e=n.parentElement;if(!t&&e&&!e.textContent.trim())e.remove()}}
 
 function ageTxt(){if(!M.dob)return '';const [y,m,d]=M.dob.split('-').map(Number),n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1==m&&n.getDate()<d))a--;return ` · อายุ ${a} (จีน ${a+1})`}
 function yearPil(){const p=(D.ov.pillars||[]).find(x=>x.k=='ปี');return p&&p.gan&&p.gan!='?'?` ${p.gan}${p.zhi} ${p.gwx}${p.gp=='+'?'หยาง':p.gp=='-'?'หยิน':''}`:''}
