@@ -5,8 +5,15 @@
 </head><body>
 <header class="top"><h1>สมาชิก In Your Head</h1><p>ระบบธุรกิจ + ดวง ในที่เดียว · เริ่มที่ 199 บาท/เดือน</p></header>
 <main id="app"><div class="card">กำลังโหลด…</div></main>
-<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/qr.js"></script><script src="js/pp.js"></script>
+<script src="js/birthplace.js"></script><script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/qr.js"></script><script src="js/pp.js"></script>
 <script>
+// ช่องที่เกิด · เลือก "ไม่ระบุ" = ไม่เก็บ ระบบใช้กรุงเทพฯ พร้อมป้ายบอก
+function placeHtml(id){return '<div>'+BP.html(id).replace('<option value="กรุงเทพ">','<option value="">— ไม่ระบุ —</option><option value="กรุงเทพ">')+'</div>'}
+function placeRead(id){var p=BP.read(id);return p&&(p.kind!=='th'||p.name)?p:null}
+function placeSet(id,p){if(!p)return;var g=function(x){return document.getElementById(id+x)};g('k').value=p.kind;g('k').onchange();if(p.kind==='th')g('p').value=p.name||'';else{g('c').value=p.city||'';g('n').value=p.country||''}}
+// ฐานข้อมูลยังไม่มีคอลัมน์ที่เกิด → บันทึกแบบเดิม (ฟอร์มไม่พัง)
+var PLACE_DROPPED=false;
+async function withPlace(fn,obj,place){if(!place)return fn(obj);try{return await fn(Object.assign({birth_place:place},obj))}catch(e){if(!/birth_place|PGRST20|schema cache/i.test(String(e.message||e)))throw e;PLACE_DROPPED=true;return fn(obj)}}
 var S = {}, ME = null, TIERS = [], FEAT = [], ADDONS = [], SUB = null, PAYS = [], SLOTS = [], CRED = 0, QS = [], SLOTN = 0, pick = null;
 var $ = function (id) { return document.getElementById(id); }, E = sb.esc, B = sb.baht;
 var app = $("app");
@@ -126,7 +133,7 @@ function slotForm(n) {
   return h + '<button class="full" style="margin-top:8px" data-save="' + n + '">' + (n === 1 ? "บันทึกช่องของฉัน" : "บันทึก") + "</button>";
 }
 function formFields(n) {
-  return '<label>ชื่อ</label><input id="nm' + n + '" maxlength="40" value="' + (n === 1 ? E(ME.nick || "") : "") + '"><div class="row"><div><label>วันเกิด</label><input type="date" id="bd' + n + '"></div><div><label>เวลาเกิด (ไม่ทราบเว้นว่าง)</label><input type="time" id="bt' + n + '"></div></div>' +
+  return '<label>ชื่อ</label><input id="nm' + n + '" maxlength="40" value="' + (n === 1 ? E(ME.nick || "") : "") + '"><div class="row"><div><label>วันเกิด</label><input type="date" id="bd' + n + '"></div><div><label>เวลาเกิด (ไม่ทราบเว้นว่าง)</label><input type="time" id="bt' + n + '"></div></div>' + placeHtml("pl" + n) +
     (n > 1 ? '<label class="chk"><input type="checkbox" id="cf' + n + '"><span>ฉันได้รับความยินยอมจากเจ้าตัว หรือเป็นพ่อแม่/ผู้ปกครอง</span></label>' : "");
 }
 function slotShow(s) {
@@ -227,6 +234,7 @@ function bind() {
     var md = $("md" + n); if (!md) return;
     md.onchange = function () { var fam = md.value === "family"; $("own" + n).hidden = !fam; };
   });
+  for (var pn = 1; pn <= 20; pn++) if ($("pl" + pn + "k")) BP.bind("pl" + pn);
   document.querySelectorAll("[data-save]").forEach(function (b) { b.onclick = function () { saveSlot(+b.dataset.save); }; });
   if ($("qb")) { $("qp").onchange = function () { var v = $("qp").value; if (!v) return; var m = v.slice(0, v.search(/\d/)), i = +v.slice(m.length); $("qt").value = (S.preset_questions[m] || [])[i] || ""; };
     $("qb").onclick = async function () {
@@ -245,12 +253,13 @@ async function saveSlot(n) {
       var nm = $("nm" + n).value.trim(), bd = $("bd" + n).value, bt = $("bt" + n).value || null;
       if (!nm || !bd) return say("sm", "err", "กรอกชื่อและวันเกิด");
       if (mode === "family" && !$("cf" + n).checked) return say("sm", "err", "ติ๊กว่าได้รับความยินยอม/เป็นพ่อแม่ก่อน");
-      await sb.ins("horoscope_profile", { owner_user_id: ME.id, slot_no: n, mode: mode, name: nm, birth_date: bd, birth_time: bt, consent_by: mode === "self" ? "self" : "owner_parent", consent_at: new Date().toISOString(), is_test: ME.is_test });
-      if (n === 1) await sb.upd("profile", "id=eq." + ME.id, { birth_date: bd, birth_time: bt, birth_edit_until: new Date(Date.now() + 7 * 864e5).toISOString() });
+      var pl = placeRead("pl" + n);
+      await withPlace(function (o) { return sb.ins("horoscope_profile", o); }, { owner_user_id: ME.id, slot_no: n, mode: mode, name: nm, birth_date: bd, birth_time: bt, consent_by: mode === "self" ? "self" : "owner_parent", consent_at: new Date().toISOString(), is_test: ME.is_test }, pl);
+      if (n === 1) await withPlace(function (o) { return sb.upd("profile", "id=eq." + ME.id, o); }, { birth_date: bd, birth_time: bt, birth_edit_until: new Date(Date.now() + 7 * 864e5).toISOString() }, pl);
     }
     await loadMine(); view();
   } catch (e) { say("sm", "err", "บันทึกไม่สำเร็จ: " + e.message); }
 }
 boot().catch(function (e) { app.innerHTML = '<div class="card"><div class="msg err">ผิดพลาด: ' + E(e.message) + "</div></div>"; });
 </script><script src="js/guide.js"></script>
-</body></html>
+<link rel="stylesheet" href="css/theme.css"></body></html>

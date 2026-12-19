@@ -18,33 +18,33 @@ main{max-width:560px}
 .chip{display:inline-block;border-radius:99px;padding:2px 10px;font-size:14px;color:#fff;margin:2px 4px 2px 0}
 .bd{display:inline-block;font-size:12px;border-radius:8px;padding:1px 8px;margin-left:6px;background:#FCEBD2;color:#8A5200;font-weight:400}
 .cl{display:inline-block;font-size:13px;border-radius:8px;padding:1px 8px;background:#EEE9E1;color:#4a4a4f;margin-left:4px}
-.step{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:#fff}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:var(--t-surface)}
 .step h3{margin:0 0 2px}
-.lights{display:flex;gap:8px;margin:8px 0}.lights button{flex:1;background:#fff;color:var(--ink);border:2px solid var(--line);font-weight:400;font-size:14px;padding:6px}
+.lights{display:flex;gap:8px;margin:8px 0}.lights button{flex:1;background:var(--t-surface);color:var(--ink);border:2px solid var(--line);font-weight:400;font-size:14px;padding:6px}
 .lights button.g.on{background:#2E7D4F;color:#fff;border-color:#2E7D4F}.lights button.y.on{background:#D9A21B;color:#fff;border-color:#D9A21B}.lights button.r.on{background:#B42318;color:#fff;border-color:#B42318}
 /* ① 2 วง */
 .venn{position:relative;height:200px;margin:8px auto;max-width:360px}
 .venn i{position:absolute;top:10px;width:62%;height:180px;border-radius:50%;opacity:.8;font-style:normal;display:flex;align-items:flex-start;padding-top:28px!important;font-size:13px;padding:0 12px;color:#fff}
 .venn .a{left:0;background:#961C24;justify-content:flex-start;text-align:left}.venn .b{right:0;background:#2E7D4F;justify-content:flex-end;text-align:right}
-.venn .z{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#1D1D1F;border-radius:12px;padding:4px 8px;font-size:13px;max-width:34%;text-align:center;z-index:2;font-weight:600}
-.rd{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:#fff}
+.venn .z{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--t-surface);color:#1D1D1F;border-radius:12px;padding:4px 8px;font-size:13px;max-width:34%;text-align:center;z-index:2;font-weight:600}
+.rd{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:var(--t-surface)}
 .it{font-size:14px;margin:3px 0}.it small{display:block}
 .warn{background:#FFF3E6;border:1px solid #F2C894;border-radius:12px;padding:8px 12px;font-size:14px;margin:8px 0}
 .pill2{display:inline-block;border-radius:99px;padding:1px 9px;font-size:13px;color:#fff}
 /* ③ ตารางวางไพ่ */
 .grid7{display:grid;grid-template-columns:40px repeat(7,minmax(0,1fr));gap:4px;margin:8px 0}
 .grid7 .rl{font-size:11px;color:var(--mute);display:flex;align-items:center}
-.grid7 button.nb{background:#fff;color:var(--ink);border:1.5px solid var(--line);padding:0;font-size:17px;font-weight:400;min-height:44px}
+.grid7 button.nb{background:var(--t-surface);color:var(--ink);border:1.5px solid var(--line);padding:0;font-size:17px;font-weight:400;min-height:44px}
 .grid7 button.nb.lit{background:#961C24;color:#fff;border-color:#961C24}
 .grid7 .sm{background:#F4EFE7;border-radius:10px;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:600;border:1.5px solid transparent;cursor:pointer}
 .grid7 .sm.lit{border-color:#961C24}.sm.tp{color:#1E6B42}.sm.tm{color:#B8431E}
-details.tp{border:1px solid var(--line);border-radius:12px;background:#fff;margin:8px 0;padding:0 12px}
+details.tp{border:1px solid var(--line);border-radius:12px;background:var(--t-surface);margin:8px 0;padding:0 12px}
 details.tp summary{cursor:pointer;padding:12px 0;min-height:44px;list-style:none}
 details.tp summary::-webkit-details-marker{display:none}
 .sec{border-left:3px solid #961C24;padding:2px 0 2px 10px;margin:8px 0}.sec b{color:#961C24;font-size:13px;font-weight:600}.sec.lock{opacity:.45;border-color:#D6D1C9}
 /* ⑤ ไพ่ */
 .fan{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:5px;margin:10px 0}
-.fan button{min-height:52px;padding:0;background:repeating-linear-gradient(45deg,#961C24,#961C24 5px,#7d151c 5px,#7d151c 10px);color:#fff;font-size:15px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.fan button{min-height:52px;padding:0;background:repeating-linear-gradient(45deg,#961C24,#961C24 5px,#7d151c 5px,#7d151c 10px);color:#fff;font-size:15px;border:2px solid var(--t-surface);box-shadow:0 0 0 1px var(--line)}
 .fan button.sel{outline:3px solid #D9A21B;color:#FDE9A8}
 .fan{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}
 .fan button{position:relative;min-height:60px}.fan .pn{font-size:20px;font-weight:700;text-shadow:0 1px 2px #0008}
@@ -53,15 +53,15 @@ details.tp summary::-webkit-details-marker{display:none}
 #mn{flex:1;min-width:0;font-size:20px;padding:10px}
 .slots{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
 @media(min-width:768px){.slots{grid-template-columns:1fr 1fr 1fr}}
-.cd{border-radius:14px;border:2px solid var(--line);background:#fff;padding:12px;min-height:150px}
+.cd{border-radius:14px;border:2px solid var(--line);background:var(--t-surface);padding:12px;min-height:150px}
 .cd.back{background:repeating-linear-gradient(45deg,#f3eadf,#f3eadf 8px,#efe2d2 8px,#efe2d2 16px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--mute)}
 .cd .pos{font-size:13px;color:var(--mute)}.cd h3{margin:4px 0}.cd .set{font-size:12px;color:var(--mute)}
 .cd.t-p{border-color:#2E7D4F;background:#F1FAF4}.cd.t-m{border-color:#D9A21B;background:#FFFBEF}.cd.t-n{border-color:#B42318;background:#FFF4F2}
-.topics{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.topics button{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:400;font-size:14px;padding:6px 12px}.topics button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.topics button{background:var(--t-surface);color:var(--ink);border:1.5px solid var(--line);font-weight:400;font-size:14px;padding:6px 12px}.topics button.on{background:var(--red);color:#fff;border-color:var(--red)}
 .fab{position:fixed;right:14px;bottom:14px;z-index:20;box-shadow:0 4px 14px #0004;border-radius:99px;padding:12px 18px}
 .cp2{font-size:13px;color:var(--mute);margin:10px 0}
 </style></head><body>
 <header class="top"><h1>หน้าคน <small style="color:#fff;opacity:.85">(ทดลอง)</small></h1><p>เฉพาะแอดมิน · ข้อมูลลบเองใน 90 วัน · ① ธุรกิจ ② ดวง ③ ไทย ④ ลึก ⑤ เปิดไพ่</p></header>
 <main id="app"><div class="card">กำลังโหลด…</div></main>
 <script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/consult-steps.js"></script><script src="js/person.js"></script>
-</body></html>
+<link rel="stylesheet" href="css/theme.css"></body></html>

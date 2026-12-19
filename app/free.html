@@ -2,10 +2,10 @@
 <title>ใบดวงฉบับย่อ ฟรี · เก่งและเฮงได้</title><meta name="robots" content="noindex">
 <link rel="stylesheet" href="css/app.css">
 <style>
-.pil{display:flex;gap:6px}.pil div{flex:1;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:center;padding:8px 2px;filter:blur(5px);user-select:none;font-size:22px;font-weight:600}
+.pil{display:flex;gap:6px}.pil div{flex:1;border:1px solid var(--line);border-radius:10px;background:var(--t-surface);text-align:center;padding:8px 2px;filter:blur(5px);user-select:none;font-size:22px;font-weight:600}
 .lockrow{position:relative}.lockrow .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--red)}
 .sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #0003;vertical-align:-2px;margin-right:4px}
-.pro{height:10px;border-radius:99px;background:#E6E3DF;overflow:hidden;margin:6px 0}.pro i{display:block;height:100%;width:20%;background:var(--red)}
+.pro{height:10px;border-radius:99px;background:var(--t-line);overflow:hidden;margin:6px 0}.pro i{display:block;height:100%;width:20%;background:var(--red)}
 ul.s{margin:4px 0;padding-left:20px;line-height:1.7}
 </style></head><body>
 <header class="top"><h1>ใบดวงฉบับย่อ ฟรี</h1><p>กรอกวันเกิด ได้ผลทันที · ไม่ต้องสมัคร</p></header>
@@ -86,4 +86,4 @@ function show(r, t) {
   try { var r = await sb.rpc("free_card_get", { p_token: t }); if (!r) { localStorage.removeItem(KEY); return form(); } if (LIVE && !(r.src === "live" && r.round_week === iso(curRound()))) return form(); if (r.status === "done") return show(r, t); if (r.status === "err") return fail(); wait(t); }
   catch (e) { form(); }
 })();
-</script></body></html>
+</script><link rel="stylesheet" href="css/theme.css"></body></html>

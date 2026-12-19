@@ -15,4 +15,4 @@ async function load(){
   app.querySelectorAll('[data-done]').forEach(function(b){b.onclick=async function(){await sb.upd('special_request','id=eq.'+b.dataset.done,{status:'done'});load()}})
 }
 load().catch(function(e){app.innerHTML='<div class="card">โหลดไม่ได้: '+E(e.message)+'</div>'});
-</script></body></html>
+</script><link rel="stylesheet" href="css/theme.css"></body></html>
