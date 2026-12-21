@@ -1,0 +1,27 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>กระดาษหน้าเดียว · IYH</title><meta name="robots" content="noindex"><meta name="theme-color" content="#1B2A41">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap">
+<style>
+:root{--navy:#1B2A41;--navy2:#2C4160;--ivory:#F7F1E3;--card:#FFFCF4;--line:#E3D9C0;--ink:#1B2A41;--mute:#6B6657;--ok:#2F7D4F;--warn:#B8741A;--bad:#A8322D}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.5 Kanit,sans-serif}
+header{background:var(--navy);color:var(--ivory);padding:14px 16px;position:sticky;top:0;z-index:2}
+header h1{margin:0;font-size:1.15rem;font-weight:600}header small{color:#C9C2AE;font-size:.82rem}
+main{max-width:720px;margin:0 auto;padding:12px 12px 40px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+h2{margin:0 0 8px;font-size:1.05rem;font-weight:600;color:var(--navy)}h2 i{font-style:normal;background:var(--navy);color:var(--ivory);border-radius:50%;display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;font-size:.85rem;margin-right:6px}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button{flex:1;min-height:44px;border:1px solid var(--navy);background:transparent;color:var(--navy);border-radius:10px;font:inherit;font-size:.95rem}.tabs button.on{background:var(--navy);color:var(--ivory)}
+.row{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:.92rem}.row:first-child{border-top:0}.t{min-width:46px;color:var(--mute)}.b{flex:1;min-width:0;overflow-wrap:anywhere}.b small{display:block;color:var(--mute);font-size:.8rem}
+.tag{align-self:flex-start;white-space:nowrap;border-radius:8px;padding:1px 8px;font-size:.78rem;color:#fff;background:var(--mute)}.tag.posted{background:var(--ok)}.tag.wait,.tag.input{background:var(--warn)}.tag.stuck{background:var(--bad)}.tag.making{background:var(--navy2)}
+.sum{color:var(--mute);font-size:.85rem;margin-bottom:4px}.none{color:var(--mute);padding:6px 0}
+.iss{padding:7px 0;border-top:1px solid var(--line);font-size:.92rem}.iss:first-child{border-top:0}.iss b.red{color:var(--bad)}.iss b.orange{color:var(--warn)}.iss small{display:block;color:var(--mute)}
+.ask{padding:8px 0;border-top:1px solid var(--line)}.ask:first-child{border-top:0}.ask .q{font-size:.92rem}.ask .a{font-size:.85rem;color:var(--ok);margin:2px 0 6px}
+.btn{min-height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--navy);color:var(--ivory);font:inherit;font-size:.92rem}.btn.ok{background:var(--ok)}
+.tp{padding:8px 0;border-top:1px solid var(--line)}.tp:first-of-type{border-top:0}.tp h3{margin:0;font-size:.98rem;font-weight:500}.bar{height:8px;background:var(--line);border-radius:6px;margin:6px 0;overflow:hidden}.bar span{display:block;height:100%;background:var(--ok)}
+.ck{font-size:.9rem;padding:2px 0;overflow-wrap:anywhere}.ck.d{color:var(--ok)}.ck small{color:var(--mute)}.pill{font-size:.78rem;color:var(--mute)}
+.q4{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.q4 b{display:block;font-size:1.4rem;color:var(--navy)}.q4 span{font-size:.78rem;color:var(--mute)}
+.wait,form{max-width:420px;margin:40px auto;padding:0 16px}.wait input,.wait button{width:100%;font:inherit;font-size:16px;min-height:44px;margin:4px 0}
+</style></head><body>
+<div id="app"><div class="wait" id="w">กำลังเปิดกระดาษ…</div></div>
+<script src="js/config.js"></script><script src="js/sb.js"></script><script src="js/paper.js"></script>
+<script>PAPER.boot();</script>
+</body></html>
