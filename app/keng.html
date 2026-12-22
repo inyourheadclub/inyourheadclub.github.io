@@ -165,9 +165,9 @@ function paint(logo) {
   y += 30; var foot = y;
   g.fillStyle = "#961C24"; g.fillRect(0, foot, W, 230);
   g.textAlign = "center";
-  F(600, 50); g.fillStyle = "#FFD400"; g.fillText("ดวงจีน ดวงไทย · พิมพ์ เก่ง+เฮง", W / 2, foot + 82);
+  F(600, 36); g.fillStyle = "#FFD400"; g.fillText("อยากรู้ดวงของคุณบ้าง พิมพ์ เก่ง+เฮง ที่ LINE @527dzhwo", W / 2, foot + 78, W - 100);
   F(400, 34); g.fillStyle = "#fff"; g.fillText("วิเคราะห์ดวงกับธุรกิจ ทุกอังคาร 17:15 น.", W / 2, foot + 140);
-  F(300, 28); g.fillText("In Your Head · LINE @527dzhwo", W / 2, foot + 188);
+  F(300, 28); g.fillText("In Your Head", W / 2, foot + 188);
   var out = document.createElement("canvas"); out.width = W; out.height = foot + 230; out.getContext("2d").drawImage(c, 0, 0);
   return out;
 }
