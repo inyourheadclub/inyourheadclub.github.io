@@ -1,0 +1,81 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ติดต่องาน / ปรึกษา · In Your Head</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Kanit,sans-serif;background:#F6F5F3;color:#1D1D1F;-webkit-text-size-adjust:100%}
+header{background:#961C24;color:#fff;padding:14px 18px}header h1{margin:0;font-size:21px;font-weight:600}header p{margin:0;font-weight:300;font-size:14px}
+main{max-width:520px;margin:12px auto;padding:0 14px 40px}
+.card{background:#fff;border:1px solid #E6E3DF;border-radius:14px;padding:16px}
+h2{font-size:20px;margin:6px 0 12px;font-weight:600;line-height:1.5}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #D9D5D0;border-radius:10px;min-height:48px}
+textarea{min-height:110px}
+button{display:block;width:100%;font:inherit;font-size:17px;font-weight:600;padding:13px;border:2px solid #961C24;border-radius:12px;background:#961C24;color:#fff;cursor:pointer;margin-top:10px;min-height:50px}
+.ghost{background:#fff;color:#961C24}button:disabled{opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.chips button{width:auto;margin:0;font-size:15px;font-weight:400;background:#fff;color:#1D1D1F;border-color:#E6E3DF;padding:8px 14px;min-height:44px}.chips button.on{background:#FFF0F0;border-color:#961C24}
+.prog{height:8px;background:#E6E3DF;border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:#961C24}
+.mute{color:#6E6E73;font-weight:300;font-size:13px}
+.err{color:#961C24;font-size:14px;min-height:20px;margin-top:8px}
+dt{color:#6E6E73;font-size:13px}dd{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}.chk input{width:22px;height:22px;flex:none}
+</style></head><body>
+<header><h1>In Your Head</h1><p>ติดต่องาน / ปรึกษา · ทางด่วนถึงแอดมิน</p></header>
+<main id="app"></main>
+<script src="js/config.js"></script><script src="js/sb.js"></script>
+<script>
+var app = document.getElementById("app"), E = sb.esc, P = new URLSearchParams(location.search);
+var STEPS = [
+  { k: "name", q: "ชื่อของคุณ", max: 60 },
+  { k: "biz", q: "ธุรกิจหรืองานของคุณคืออะไร", max: 200, long: 1 },
+  { k: "social", q: "ตอนนี้มีช่องโซเชียลช่องไหนบ้าง (เลือกได้หลายช่อง)", max: 200, chips: ["Facebook", "YouTube", "TikTok", "Instagram", "LINE OA", "เว็บไซต์", "ยังไม่มี"] },
+  { k: "topic", q: "อยากปรึกษาเรื่องอะไร", max: 500, long: 1 },
+  { k: "contact", q: "ให้แอดมินติดต่อกลับทางไหน (LINE ID หรือเบอร์โทร)", max: 80 }
+];
+var A = {}, picks = [], i = 0;
+function $(x) { return document.getElementById(x); }
+function socialText() {
+  var real = picks.filter(function (p) { return p !== "ยังไม่มี"; });
+  var head = picks.indexOf("ยังไม่มี") > -1 ? "ยังไม่มี" : (real.length ? real.length + " ช่อง: " + real.join(", ") : "");
+  return [head, A.socialMore].filter(Boolean).join(" · ");
+}
+function ask() {
+  var s = STEPS[i];
+  app.innerHTML = '<div class="card"><div class="mute">ข้อ ' + (i + 1) + ' จาก ' + STEPS.length + '</div><div class="prog"><i style="width:' + (i / STEPS.length * 100) + '%"></i></div><h2>' + s.q + '</h2>' +
+    (s.chips ? '<div class="chips">' + s.chips.map(function (c) { return '<button type="button" class="' + (picks.indexOf(c) > -1 ? "on" : "") + '">' + c + '</button>'; }).join("") + '</div><input type="text" id="v" maxlength="200" placeholder="ชื่อช่อง / ลิงก์ (ไม่ใส่ก็ได้)">'
+      : s.long ? '<textarea id="v" maxlength="' + s.max + '"></textarea>' : '<input type="text" id="v" maxlength="' + s.max + '">') +
+    '<button id="nx">ถัดไป</button>' + (i ? '<button class="ghost" id="bk">← ย้อนกลับ</button>' : "") + '<div class="err" id="er"></div></div>';
+  $("v").value = (s.chips ? A.socialMore : A[s.k]) || "";
+  app.querySelectorAll(".chips button").forEach(function (b) {
+    b.onclick = function () {
+      var c = b.textContent, n = picks.indexOf(c);
+      if (n > -1) picks.splice(n, 1); else if (c === "ยังไม่มี") picks = [c]; else picks = picks.filter(function (p) { return p !== "ยังไม่มี"; }).concat(c);
+      A.socialMore = $("v").value.trim(); ask();
+    };
+  });
+  var keep = function () { var v = $("v").value.trim(); if (s.chips) { A.socialMore = v; A.social = socialText(); } else A[s.k] = v; };
+  $("nx").onclick = function () { keep(); if (!A[s.k]) { $("er").textContent = s.chips ? "เลือกอย่างน้อย 1 ข้อครับ" : "กรอกข้อนี้ก่อนครับ"; return; } i++; i < STEPS.length ? ask() : review(); };
+  if (i) $("bk").onclick = function () { keep(); i--; ask(); };
+}
+function review() {
+  app.innerHTML = '<div class="card"><h2>ตรวจก่อนส่ง</h2><dl>' + STEPS.map(function (s) { return "<dt>" + s.q + "</dt><dd>" + E(A[s.k]) + "</dd>"; }).join("") + '</dl>' +
+    '<label class="chk"><input type="checkbox" id="ok"><span>ยินยอมให้เก็บข้อมูลนี้เพื่อติดต่อกลับ</span></label>' +
+    '<button id="go">ส่งถึงแอดมิน</button><button class="ghost" id="bk">← แก้คำตอบ</button><div class="err" id="er"></div></div>';
+  $("bk").onclick = function () { i = 0; ask(); };
+  $("go").onclick = async function () {
+    if (!$("ok").checked) { $("er").textContent = "ติ๊กยินยอมก่อนครับ"; return; }
+    this.disabled = true;
+    try {
+      await sb.insMin("private_apply", { name: A.name, business: A.biz, note: "อยากปรึกษา: " + A.topic + "\nโซเชียล: " + A.social + "\nติดต่อ: " + A.contact + "\nมาจาก: " + (P.get("src") || "line"), is_test: P.get("test") === "1" });
+      app.innerHTML = '<div class="card"><h2>ส่งถึงแอดมินแล้วครับ ✅</h2><p>แอดมินจะติดต่อกลับตามช่องทางที่ให้ไว้</p></div>';
+    } catch (e) { viaLine(); }
+  };
+}
+/* ส่งเข้าฐานไม่ได้ → ให้คัดลอกคำตอบไปวางในแชต LINE แอดมิน (ไม่ใส่ข้อมูลส่วนตัวในลิงก์) */
+function viaLine() {
+  var msg = "ติดต่อปรึกษา\n" + STEPS.map(function (s) { return s.q.replace(/ \(.*\)$/, "") + ": " + A[s.k]; }).join("\n");
+  app.innerHTML = '<div class="card"><h2>อีกขั้นเดียว ส่งทางแชต LINE ครับ</h2><p>1) กดปุ่มคัดลอก<br>2) เปิดแชตแอดมิน แล้ววางข้อความ กดส่ง</p><textarea id="msg" readonly></textarea><button id="cp">คัดลอกคำตอบ</button><button class="ghost" id="op">เปิดแชต LINE แอดมิน</button><div class="err" id="er"></div></div>';
+  $("msg").value = msg;
+  $("cp").onclick = async function () { try { await navigator.clipboard.writeText(msg); } catch (e) { $("msg").select(); document.execCommand("copy"); } this.textContent = "คัดลอกแล้ว ✅"; };
+  $("op").onclick = function () { location.href = "https://line.me/R/ti/p/@527dzhwo"; };
+}
+ask();
+</script></body></html>
