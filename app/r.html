@@ -382,7 +382,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 #lad .scis button.on{background:#14213D;border-color:#14213D;color:#fff}
 #lad .slots{margin:8px 0 14px}
 #lad .row{display:flex;gap:5px;margin-top:4px}
-#lad .col{flex:1;min-width:0;text-align:center}
+#lad .row{justify-content:center}#lad .col{flex:1;min-width:0;max-width:110px;text-align:center}
 #lad .slot{display:block;width:100%;height:136px;background:#FCFAF5;border:1.5px dashed #C2A354;border-radius:12px;padding:2px 1px;line-height:1.3;overflow:hidden;text-align:center}
 #lad .slot b{display:block;font-size:17px;font-weight:600}
 #lad .slot span{display:block;font-size:11.5px;font-weight:600;line-height:1.35}
@@ -413,7 +413,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 #lad .legend{font-size:13px;text-align:center;color:#3D4A66;margin:0 0 10px}
 #lad .gcard .head{top:132px;font-size:25px;font-weight:600}
 #lad .gcard .head small{font-size:14px;color:#961C24;vertical-align:middle}
-#lad .gcard .tail{top:246px;font-size:42px;font-weight:600}
+#lad .gcard .tail{top:246px;font-size:38px;font-weight:600}
 #lad .tail.r-y{color:#961C24}
 #lad .tail.r-n{color:#58647A}
 #lad .tail.r-q{color:#7E4E00}
@@ -500,7 +500,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 </style>
 
 </head><body><div id="app" style="display:none">
-<div class="hd"><div class="t"><b>ผลดวง · เก่งและเฮงได้</b><span>ผลดวงรายบุคคล · ชั้นทดลอง · In Your Head</span></div><div class="who" id="who"></div></div>
+<div class="hd"><div class="t"><b>ผลดวง · เก่งและเฮงได้</b><span>ผลดวงรายบุคคล · In Your Head</span></div><div class="who" id="who"></div></div>
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
@@ -509,6 +509,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 <script type="text/plain" id="mainjs">const CARDV='1797667871';
 
 const D=window.__D;
+(function hideWip(o){for(const k in o){const v=o[k];if(typeof v=='string')o[k]=v.replace(/ ?\(ชั้นทดลอง\)/g,'');else if(v&&typeof v=='object'){hideWip(v);if(Array.isArray(v))for(let i=v.length-1;i>=0;i--)if(v[i]==='ยังไม่มีฐานเตือนในหัวข้อนี้')v.splice(i,1);if(v.avoid==='ยังไม่มีฐานเตือนในหัวข้อนี้')v.avoid=''}}})(D);
 const P=new URLSearchParams(location.search);
 const TN=n=>String(n).replace(/\d/g,d=>'๐๑๒๓๔๕๖๗๘๙'[d]);
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -547,7 +548,7 @@ function clarity(dirs){
 function item(i){return `<div class="it"><i class="${i.tone=='+'?'p':i.tone=='-'?'n':'z'}"></i><div>${E(i.t)}<small>${E(i.so)}</small></div></div>`}
 function rowHtml(name,score,head,ans,doTx,avTx,moreHtml,ansRaw){
   return `<div class="row ${cls(score)}"><div class="k"><h3>${E(name)}</h3><div class="sc"><b>${score}</b><small>/ 5</small></div>${bar(score)}<div class="hw">${E(head)}</div></div>
-<div class="v">${ansRaw?ansRaw:(ans?`<p class="ans">${E(ans)}</p>`:'')}<div class="pt do"><em>ควรทำ</em><span>${E(doTx)}</span></div><div class="pt av"><em>ระวัง</em><span>${E(avTx)}</span></div>
+<div class="v">${ansRaw?ansRaw:(ans?`<p class="ans">${E(ans)}</p>`:'')}<div class="pt do"><em>ควรทำ</em><span>${E(doTx)}</span></div>${avTx?`<div class="pt av"><em>ระวัง</em><span>${E(avTx)}</span></div>`:''}
 ${moreHtml?`<details><summary>รายละเอียด</summary><div class="more">${moreHtml}</div></details>`:''}</div></div>`}
 function blk(t,body){return `<details><summary>${t}</summary><div class="ob">${body}</div></details>`}
 const chips=(a,c='')=>a.map(x=>`<span class="ch ${c}">${E(x)}</span>`).join('');
@@ -565,7 +566,7 @@ function tCN(){
   h+=blk('ทิศมงคล + ฮวงจุ้ย',`${o.dirs.map(d=>`<div class="it"><i class="${d.both?'p':'z'}"></i><div>${E(d.th)} ${d.both?'✓ ดีทั้งไทยและจีน':''}<small>${E(d.cn)}</small></div></div>`).join('')}${o.feng?`<div class="sm" style="margin-top:8px">${E(o.feng)}</div>`:''}`);
   h+=blk('อาชีพที่ถูกดวง',`${o.career.top.map(x=>`<div class="it"><i class="p"></i><div>${E(x)}</div></div>`).join('')}<div class="it"><i class="n"></i><div>ไม่ควรแตะ: ${E(o.career.avoid)}</div></div>`);
   h+='</div>';
-  return h+foot('ดวงจีนรายหัวข้อ = ชั้นทดลอง จนกว่าจะผ่านดวงคนอื่น 5 ดวง');
+  return h+foot('ดวงจีนรายหัวข้อ');
 }
 /* ---------- แท็บไทย ---------- */
 function tTH(){
@@ -580,7 +581,7 @@ function tTH(){
   h+=blk('เลข ๗ ฐาน',`<div class="rw">${o.cols.map(c=>`<span class="ch ${c.bad?'r':(c.level=='แรง'||c.level=='ดี')?'g':''}">ฐาน ${TN(c.i+1)} · ${c.sum}${c.name?' '+E(c.name):''}</span>`).join('')}</div><div class="sm">${E(y.ph_line||'')}</div>`);
   h+=blk('กราฟชีวิต 12 ฐาน',`<div class="rw">${o.houses.map(x=>`<span class="ch ${x.tone=='+'?'g':x.tone=='-'?'r':''}">${E(x.house)} · ${E(x.card)}</span>`).join('')}</div>`);
   h+='</div>';
-  return h+foot('ชั้นพรหมญาณรายหัวข้อ = ชั้นทดลอง · ดาวจรไทยและตัวตนจากวันเกิด = ชั้นแม่นแล้ว');
+  return h+foot('ดาวจรไทยและตัวตนจากวันเกิด = ชั้นแม่นแล้ว');
 }
 /* ---------- แท็บไพ่ ---------- */
 /* ---------- ภาพรวมไพ่ 3 ใบ (ไม่ใช้ API: ตรวจหมวดจากคำสำคัญ + แม่แบบประโยคตามตำแหน่ง + ความหมายไพ่ 67×4) ---------- */
@@ -666,8 +667,8 @@ ${lifeSens?'':`<div class="sm" style="margin-bottom:6px">ซ่อนเรื�
 <div class="tk">“${E(ageTx(p).replace('อายุ','ช่วงอายุ'))} ดวงชี้เรื่อง${E(p.name)} — ${E(p.tak)}”</div>
 <div class="bs">${p.cn?`<b>จีน</b> ${E(p.cn)}<br>`:''}${p.th?`<b>ไทย</b> ${E(p.th)}`:''}</div></div></div>`});
   if(!ps.length)h+='<div class="empty">ไม่มีจุดเด่นในช่วงนี้</div>';
-  h+=`<h3 style="margin:30px 0 6px;font-size:26px">สิ่งที่ระบบคำนวณไม่ได้ (ไม่แต่งใส่)</h3><ul style="font-size:19px;line-height:1.6;color:var(--mute);font-weight:300">${L.not_computable.map(n=>`<li><b style="color:var(--ink)">${E(n.item)}</b> — ${E(n.why)}</li>`).join('')}</ul>
-<div class="ft">ทุกจุดมาจากผลคำนวณจริง (รวมปีติดกันเป็นช่วง) · เหตุการณ์ในอดีตตรวจกับชีวิตจริงของเจ้าตัวได้ · ทุกกฎเป็นชั้นทดลอง<br>${E(M.disclaimer)}<br>${E(M.credit)}</div></div>`;
+  if(0)h+=`<h3 style="margin:30px 0 6px;font-size:26px">สิ่งที่ระบบคำนวณไม่ได้ (ไม่แต่งใส่)</h3><ul style="font-size:19px;line-height:1.6;color:var(--mute);font-weight:300">${L.not_computable.map(n=>`<li><b style="color:var(--ink)">${E(n.item)}</b> — ${E(n.why)}</li>`).join('')}</ul>
+<div class="ft">ทุกจุดมาจากผลคำนวณจริง (รวมปีติดกันเป็นช่วง) · เหตุการณ์ในอดีตตรวจกับชีวิตจริงของเจ้าตัวได้<br>${E(M.disclaimer)}<br>${E(M.credit)}</div></div>`;
   el.innerHTML=h;
   el.querySelector('#lfx').onclick=()=>{lifeOpen=false;draw()};
   el.querySelector('#lfs').onclick=()=>{lifeSens=!lifeSens;lifeLayer()};
@@ -686,11 +687,11 @@ function tSum(){
     if(rl[1])b+=`<div class="l1">${E(a.l1.replace(/^([^:]+):\s*·\s*/,'$1: '))}</div>`;
     if(rl[2]){b+=`<div class="lv"><small>② แนวทาง</small>`;
       if(a.windows.length)b+=`<b>ทำอะไร ช่วงไหน</b>`+a.windows.map(w=>`<div class="w">${lab(w.label)} <b>${E(w.when)}</b> <span class="cl ${clc(w.clarity)}">${E(w.clarity)}</span><br>${E(w.text)}</div>`).join('');
-      else b+=`<div class="sm">ยังไม่มีช่วงเวลาข้างหน้าที่เครื่องชี้ชัดในเรื่องนี้</div>`;
+      ;
       if(a.do.length)b+=`<b>ทำ</b><ul>${a.do.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`;
       if(a.avoid.length)b+=`<b>ระวัง</b><ul>${a.avoid.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`;
       if(a.remedy.length)b+=`<b>ทางแก้/เสริม</b><ul>${a.remedy.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`;
-      if(!a.do.length&&!a.avoid.length)b+=`<div class="sm">เรื่องนี้เครื่องไม่มีข้อทำ/ข้อระวังรายหัวข้อ ดูจากช่วงเวลาเป็นหลัก</div>`;
+      
       b+=`</div>`}
     if(rl[3]){b+=`<div class="lv"><small>③ ลงลึก · เหตุผลแต่ละศาสตร์ (จีน 50% · ไทย 50%)</small>`;
       if(a.score)b+=`<div>คะแนน จีน <b>${a.score.cn}</b>/5 · ไทย <b>${a.score.th}</b>/5 → รวมถ่วง ${(Math.round((a.score.cn+a.score.th)/2*10)/10)}/5</div>`;
@@ -700,7 +701,7 @@ function tSum(){
       b+=a.why.th.length?`<b>ไทย</b>`+a.why.th.map(m=>`<div class="it"><i class="${m.tone=='+'?'p':m.tone=='-'?'n':'z'}"></i><div>${E(m.t)}<small>${E(m.so)}</small></div></div>`).join(''):'';
       b+=`</div>`}
     return `<div class="rd">${b}</div>`}).join('');
-  return h+shareRow()+foot('ชั้นทดลอง · ช่วงเวลามาจากปีจร/วัยจรจีน และดาวจรไทย (เสาร์ ราหู พฤหัส) · ข้อทำ/ข้อระวังมาจากเครื่องคำนวณเดิม ไม่ใช่คำทำนายตายตัว');
+  return h+shareRow()+foot('ช่วงเวลามาจากปีจร/วัยจรจีน และดาวจรไทย (เสาร์ ราหู พฤหัส) · ข้อทำ/ข้อระวังมาจากเครื่องคำนวณเดิม ไม่ใช่คำทำนายตายตัว');
 }
 function roadBind(){document.querySelectorAll('.rdt .chip').forEach(b=>b.onclick=()=>{const k=b.dataset.l;
   if(k=='all'){const all=rl[1]&&rl[2]&&rl[3];rl=all?{1:1}:{1:1,2:1,3:1}}else{rl[k]?delete rl[k]:rl[k]=1}draw()})}
@@ -820,8 +821,8 @@ function lv1(){const t1=D.ov.t1||{},cn=t1.cn_items||[],th=t1.th_items||[],cf=t1.
    card('ชั้นนอก · ที่คนอื่นเห็นชัด',gist1((outer[0]||{}).txt),items(outer))+
    card('ชั้นกลาง · นิสัยที่ตามตัวมา',gist1((mid[0]||{}).txt),items(mid))+
    card('ชั้นลึกสุด · ที่ซ่อนอยู่ในใจ',gist1((deep[0]||{}).txt),items(deep)+hid)+
-   card('จุดที่ 2 ศาสตร์เห็นไม่ตรงกัน','เทียบไทย–จีนทีละเรื่อง',`<table><tr><th>เรื่อง</th><th>ไทย</th><th>จีน</th><th>ระบบตัดสิน</th></tr>${rows}</table><p class="mid">戊癸合 (รวมเป็นไฟในเดือนไฟ) เป็นหมายเหตุ "บางสำนัก" ยังไม่ได้นำไปคิดคะแนน</p>`)+
-   card('บันไดดวง 4 ด้าน · เปิดไพ่ลุ้น','เงิน งาน รัก สุขภาพ · จีนและไทย',`<div id="lad">${ladInner()}</div>`)+
+   card('จุดที่ 2 ศาสตร์เห็นไม่ตรงกัน','เทียบไทย–จีนทีละเรื่อง',`<table><tr><th>เรื่อง</th><th>ไทย</th><th>จีน</th><th>ระบบตัดสิน</th></tr>${rows}</table><p class="mid">戊癸合 (รวมเป็นไฟในเดือนไฟ) เป็นหมายเหตุ "บางสำนัก"</p>`)+
+   (ladAreas().length?card('บันไดดวง · เปิดไพ่ลุ้น',ladAreas().map(a=>a.name).join(' ')+' · '+['cn','th'].filter(s=>ladAreas().some(a=>ladLs(a,s).length)).map(s=>ladSciName[s]).join('และ'),`<div id="lad">${ladInner()}</div>`):'')+
    askBtn('ถามดวงพิเศษ','ov')}
 
 /* ---- 2 ปีนี้ (+ย้อนเช็กปีที่แล้ว) ---- */
@@ -892,7 +893,7 @@ function lv5(){if(!G)return '';const g=G.goals[goalSel]||G.goals.money,act=GACT[
    ขั้นที่เครื่องมีสูตรจากดวงจริง = ผ่าน/ไม่ผ่านตามเกณฑ์ในใบส่งต่อ · ขั้นที่ยังไม่มีสูตร = "รอสูตร" ไม่เดา ไม่นับผ่าน/ไม่ผ่าน
    ข้อมูลในไฟล์นี้มีแค่ชื่อขั้น คำตามตำรา เกณฑ์ ไม่มีผลดวงของใคร ผลคิดสดในเครื่องจากดวงที่เปิดอยู่ */
 const LAD={"areas":[{"key":"M","name":"การเงิน","tiers":["พอมี","รวยได้","เศรษฐี","มหาเศรษฐี","อภิมหาเศรษฐี"],"cn":[{"t":"ประตูทรัพย์เบิกฟ้า","check":"มีธาตุทรัพย์ใน 8 ตัว นับธาตุซ่อนด้วย","say":"ข้อแรก ดวงต้องมีช่องรับเงินก่อน","hz":"财星","py":"cái xīng","nick":"ประตูทรัพย์เบิกฟ้า","term":"ดาวทรัพย์","read":"ไฉซิง","snd":"จีนกลาง","kind":"T","bn":["ประตูทรัพย์","เบิกฟ้า"],"br":["ไฉซิง"],"good":"มีช่องรับเงิน","miss":"ประตูทรัพย์เบิกฝ้า","src":"อ.กุ้ง ฐาปน"},{"t":"บ่ามังกรแบกทอง","check":"ดิถีแข็งพอ หรือมีตัวหนุน และไม่ถูกเพื่อนแย่งทรัพย์","say":"มีเงินเข้า ต้องมีแรงพอจะถือไว้","hz":"身旺任财","py":"shēn wàng rèn cái","nick":"บ่ามังกรแบกทอง","term":"ตัวแข็งรับทรัพย์","read":"เซินวั่งเริ่นไฉ","snd":"จีนกลาง","kind":"T","bn":["บ่ามังกร","แบกทอง"],"br":["เซินวั่ง","เริ่นไฉ"],"good":"แรงพอถือเงินก้อนใหญ่","miss":"บ่ามังกรแบกท้อง","src":"ตำรา 财多身弱"},{"t":"หัตถ์เนรมิตทอง","check":"มีธาตุผลงานส่งต่อเป็นธาตุทรัพย์ (ต้องผ่านข้อ 1)","say":"ไม่ได้รอโชค ฝีมือสร้างเงินเองได้","hz":"食伤生财","py":"shí shāng shēng cái","nick":"หัตถ์เนรมิตทอง","term":"ฝีมือก่อเกิดทรัพย์","read":"สือซางเซิงไฉ","snd":"จีนกลาง","kind":"T","bn":["หัตถ์","เนรมิตทอง"],"br":["สือซาง","เซิงไฉ"],"good":"ฝีมือสร้างเงินได้","miss":"หัตถ์เนรมิตทอด","src":"ตำราสิบเทพ"},{"t":"ขุมคลังมหาสมบัติ","check":"มีกิ่งคลังของดิถี และมีกุญแจ (ชง) เปิด","say":"มีคลังคือมีที่เก็บ เงินไม่ไหลผ่านเฉยๆ","hz":"财库","py":"cái kù","nick":"ขุมคลังมหาสมบัติ","term":"คลังทรัพย์","read":"ไฉ่โข่ว","snd":"แต้จิ๋ว","kind":"T","bn":["ขุมคลัง","มหาสมบัติ"],"br":["ไฉ่โข่ว"],"good":"มีที่เก็บเงิน","miss":"ขุมคลังมหาสมุทร","src":"อ.กุ้ง ฐาปน EP9, EP46"},{"t":"ฟ้าเบิกคลังหลวง","check":"วัยจรหรือปีจรพาคลัง/ธาตุช่วยมาถึง","say":"ของมีครบ ยังต้องรอเวลาที่ใช่","hz":"大运开库","py":"dà yùn kāi kù","nick":"ฟ้าเบิกคลังหลวง","term":"วัยจรเปิดคลัง","read":"ต้าอวิ้นไคคู่","snd":"จีนกลาง","kind":"T","bn":["ฟ้าเบิก","คลังหลวง"],"br":["ต้าอวิ้น","ไคคู่"],"good":"อยู่ในช่วงคลังเปิด","miss":"ฟ้าเบิกคลังหลวม","src":"อ.กุ้ง ฐาปน ถนนชีวิต"}],"th":[{"t":"ถุงเงินทิพย์","check":"มีดาวในภพกดุมภะ หรือเจ้าเรือนกดุมภะไม่เป็นประ นิจ","say":"ไทยเริ่มที่ช่องเก็บเงินก่อน","hz":"","py":"","nick":"ถุงเงินทิพย์","term":"ภพกดุมภะดี","read":"","snd":"","kind":"T","bn":["ถุงเงิน","ทิพย์"],"br":[],"good":"ช่องเก็บเงินดี","miss":"ถุงเงินติ๊บ","src":"ภพ 12 (ม.บูรพา)"},{"t":"ขุนคลังเกรียงไกร","check":"เจ้าเรือนกดุมภะอยู่ภพดี ไม่ใช่อริ มรณะ วินาศ","say":"ดาวคุมเงินต้องอยู่ที่ดี เงินจึงไม่รั่ว","hz":"","py":"","nick":"ขุนคลังเกรียงไกร","term":"เจ้าเรือนกดุมภะเข้มแข็ง","read":"","snd":"","kind":"T","bn":["ขุนคลัง","เกรียงไกร"],"br":[],"good":"ดาวคุมเงินอยู่ที่ดี","miss":"ขุนคลังเกรียงไก่","src":"การจัดของเรา จากความหมายภพ"},{"t":"ประตูเศรษฐีเปิด","check":"เจ้าเรือนภพ 1, 2, 11 สลับเรือนกัน","say":"เกณฑ์เศรษฐีของครูไทย","hz":"","py":"","nick":"ประตูเศรษฐีเปิด","term":"ธนะโยค (อ.เชียร)","read":"","snd":"","kind":"T","bn":["ประตู","เศรษฐีเปิด"],"br":[],"good":"เข้าเกณฑ์เศรษฐีของครูไทย","miss":"ประตูเศรษฐีเป็ด","src":"อ.เชียร บางบอน"},{"t":"มงกุฎมหาเศรษฐี","check":"เจ้าเรือนภพ 1, 2, 5, 7, 9, 11 สลับเรือนกัน","say":"เกณฑ์เดียวกัน แต่เข้มกว่ามาก","hz":"","py":"","nick":"มงกุฎมหาเศรษฐี","term":"ธนะโยค (อ.เอื้อน)","read":"","snd":"","kind":"T","bn":["มงกุฎ","มหาเศรษฐี"],"br":[],"good":"เข้าเกณฑ์เศรษฐีชั้นเข้ม","miss":"มงกุฎมหาเศรษฐกิจ","src":"อ.เอื้อน มนเทียรทอง"},{"t":"พฤหัสประทานทรัพย์","check":"พฤหัสจรเข้าหรือเล็งภพกดุมภะ ลาภะ","say":"พื้นดีแล้ว ดูว่าฟ้าส่งเมื่อไร","hz":"","py":"","nick":"พฤหัสประทานทรัพย์","term":"พฤหัสจรหนุนกดุมภะ ลาภะ","read":"","snd":"","kind":"T","bn":["พฤหัส","ประทานทรัพย์"],"br":[],"good":"ดาวใหญ่จรหนุนเรื่องเงิน","miss":"พฤหัสประทานซุป","src":"การจัดของเรา"}]},{"key":"W","name":"การงาน","tiers":["มีทางชัด","ก้าวหน้า","หัวหน้า","ผู้บริหาร","ผู้นำแถวหน้า"],"cn":[{"t":"ธงชัยประจำตัว","check":"มีดาวตำแหน่ง (官杀) หรือดาวฝีมือ (食伤)","say":"รู้ก่อนว่าตัวเองสายไหน","hz":"官星 食伤","py":"guān xīng · shí shāng","nick":"ธงชัยประจำตัว","term":"ดาวตำแหน่ง ดาวฝีมือ","read":"กวนซิง สือซาง","snd":"จีนกลาง","kind":"T","bn":["ธงชัย","ประจำตัว"],"br":["กวนซิง","สือซาง"],"good":"มีสายงานชัด","miss":"ธงชัยประจำตั๋ว","src":"ตำราสิบเทพ"},{"t":"เทพอุปถัมภ์หนุนหลัง","check":"มี 天乙贵人 หรือดาวอุปถัมภ์ 印","say":"มีผู้ใหญ่ ครู หรือความรู้หนุน","hz":"天乙贵人","py":"tiān yǐ guì rén","nick":"เทพอุปถัมภ์หนุนหลัง","term":"ผู้ใหญ่อุปถัมภ์","read":"เทียนอี่กุ้ยหยิน","snd":"เสียงติดปาก","kind":"T","bn":["เทพอุปถัมภ์","หนุนหลัง"],"br":["เทียนอี่","กุ้ยหยิน"],"good":"มีผู้ใหญ่หนุน","miss":"เทพอุปถัมภ์หนุนลัง","src":"ตาราง 天乙贵人"},{"t":"ตราหยกคู่บารมี","check":"官 กับ 印 ส่งถึงกัน (印 ต้องโผล่บนก้านหรือมีรากแรง)","say":"จะเป็นหัวหน้าได้นาน ต้องมีฐานรับแรงกด","hz":"官印相生","py":"guān yìn xiāng shēng","nick":"ตราหยกคู่บารมี","term":"ตำแหน่งกับความรู้หนุนกัน","read":"กวนอิ้นเซียงเซิง","snd":"จีนกลาง","kind":"T","bn":["ตราหยก","คู่บารมี"],"br":["กวนอิ้น","เซียงเซิง"],"good":"รับตำแหน่งได้นาน","miss":"ตราหยกคู่บะหมี่","src":"ตำรา 格局"},{"t":"ดวงแม่ทัพใหญ่","check":"โครงจากกิ่งเดือนครบ ไม่ถูกทำลาย","say":"ชั้นสูง ดูทั้งดวงว่าทำงานเป็นทีมไหม","hz":"成格","py":"chéng gé","nick":"ดวงแม่ทัพใหญ่","term":"โครงดวงสำเร็จ","read":"เฉิงเก๋อ","snd":"จีนกลาง","kind":"T","bn":["ดวง","แม่ทัพใหญ่"],"br":["เฉิงเก๋อ"],"good":"โครงดวงรับงานใหญ่ได้","miss":"ดวงแม่ทัพยาย","src":"สำนักจื่อผิง 子平真诠"},{"t":"มังกรทะยานฟ้า","check":"วัยจรพาธาตุช่วยมา","say":"คนเก่งถูกเวลา จึงขึ้นแถวหน้า","hz":"用神得运","py":"yòng shén dé yùn","nick":"มังกรทะยานฟ้า","term":"ธาตุช่วยได้จังหวะ","read":"ย่งเสินเต๋ออวิ้น","snd":"จีนกลาง","kind":"T","bn":["มังกร","ทะยานฟ้า"],"br":["ย่งเสิน","เต๋ออวิ้น"],"good":"อยู่ในจังหวะขึ้นแถวหน้า","miss":"มังกรทะยานฟูก","src":"วัยจรสูตรมาตรฐาน"}],"th":[{"t":"ลานประลองเปิด","check":"มีดาวในภพกัมมะ หรือเจ้าเรือนกัมมะไม่เป็นประ นิจ","say":"ดูช่องงานก่อนว่ามีดาวทำงานไหม","hz":"","py":"","nick":"ลานประลองเปิด","term":"ภพกัมมะดี","read":"","snd":"","kind":"T","bn":["ลานประลอง","เปิด"],"br":[],"good":"ช่องงานมีดาวหนุน","miss":"ลานประลองเปิ่น","src":"ภพ 12 (ม.บูรพา)"},{"t":"แม่ทัพนั่งเมือง","check":"เจ้าเรือนกัมมะไม่อยู่ อริ มรณะ วินาศ","say":"ดาวคุมงานอยู่ที่ดี งานจึงโต","hz":"","py":"","nick":"แม่ทัพนั่งเมือง","term":"เจ้าเรือนกัมมะอยู่ที่ดี","read":"","snd":"","kind":"T","bn":["แม่ทัพ","นั่งเมือง"],"br":[],"good":"ดาวคุมงานอยู่ที่ดี","miss":"แม่ทัพนั่งเมื่อย","src":"การจัดของเรา จากความหมายภพ"},{"t":"ยศศักดิ์ประดับบ่า","check":"ดาวตามเกณฑ์ราศีลัคน์อยู่ภพที่กำหนด","say":"เกณฑ์ยศ ตำแหน่ง ความก้าวหน้า","hz":"","py":"","nick":"ยศศักดิ์ประดับบ่า","term":"องค์เกณฑ์","read":"","snd":"","kind":"T","bn":["ยศศักดิ์","ประดับบ่า"],"br":[],"good":"เข้าเกณฑ์ยศตำแหน่ง","miss":"ยศศักดิ์ประดับบ๊วย","src":"องค์เกณฑ์ ตำราไทย"},{"t":"ครูใหญ่เบิกทาง","check":"พฤหัสจรเข้าหรือเล็งภพกัมมะ","say":"ช่วงเปิดรับตำแหน่งหรืองานใหม่","hz":"","py":"","nick":"ครูใหญ่เบิกทาง","term":"พฤหัสจรหนุนกัมมะ","read":"","snd":"","kind":"T","bn":["ครูใหญ่","เบิกทาง"],"br":[],"good":"อยู่ในช่วงเปิดรับงานใหม่","miss":"ครูใหญ่เบิกถัง","src":"การจัดของเรา"}]},{"key":"L","name":"ความรัก","tiers":["มีคู่ได้","คู่อยู่ได้","คู่หวาน","คู่ยืนยาว","คู่บารมี"],"cn":[{"t":"ด้ายแดงผูกชะตา","check":"ชายดูธาตุทรัพย์ หญิงดูธาตุอำนาจ","say":"มีดาวคู่ก่อน จึงพูดเรื่องคู่ต่อ","hz":"配偶星","py":"pèi ǒu xīng","nick":"ด้ายแดงผูกชะตา","term":"ดาวคู่ครอง","read":"เพ่ยโอ่วซิง","snd":"จีนกลาง","kind":"T","bn":["ด้ายแดง","ผูกชะตา"],"br":["เพ่ยโอ่ว","ซิง"],"good":"มีดาวคู่","miss":"ด้ายแดงผูกชะลอม","src":"ตำราคู่ครอง"},{"t":"เรือนหอศิลามั่น","check":"กิ่งวันไม่ถูกชง เฮ้ง ไห่","say":"บ้านคู่นิ่ง คู่จึงอยู่ได้","hz":"夫妻宫","py":"fū qī gōng","nick":"เรือนหอศิลามั่น","term":"วังคู่ครอง","read":"ฟูชีกง","snd":"จีนกลาง","kind":"T","bn":["เรือนหอ","ศิลามั่น"],"br":["ฟูชีกง"],"good":"บ้านคู่นิ่ง","miss":"เรือนหอศิลามึน","src":"ตำราวังคู่"},{"t":"บุปผาสวรรค์บาน","check":"มี 桃花 หรือ 红鸾 ในดวง","say":"เสน่ห์และเกณฑ์แต่งงาน","hz":"桃花 红鸾","py":"táo huā · hóng luán","nick":"บุปผาสวรรค์บาน","term":"ดอกท้อ หงส์แดง","read":"เถาฮวา หงหลวน","snd":"จีนกลาง","kind":"T","bn":["บุปผา","สวรรค์บาน"],"br":["เถาฮวา","หงหลวน"],"good":"มีดาวเสน่ห์และเกณฑ์แต่งงาน","miss":"บุปผาสวรรค์บวม","src":"masterseanchan"},{"t":"คู่บารมีร้อยปี","check":"ไม่มี 孤辰 寡宿","say":"มีดาวนี้ไม่ได้แปลว่าไร้คู่ แปลว่าต้องตั้งใจใช้เวลาร่วมกัน","hz":"白头偕老","py":"bái tóu xié lǎo","nick":"คู่บารมีร้อยปี","term":"พ้นดาวเดียวดาย","read":"ไป๋โถวเสียเหล่า","snd":"จีนกลาง","kind":"O","bn":["คู่บารมี","ร้อยปี"],"br":["ไป๋โถว","เสียเหล่า"],"good":"ไม่มีดาวเดียวดาย","miss":"คู่บารมีร้อยปู","src":"uptogo.com.tw"},{"t":"ฟ้าลิขิตบุพเพ","check":"วัยจร ปีจร แตะดาวคู่หรือบ้านคู่","say":"ช่วงที่เรื่องคู่ขยับ","hz":"良缘天定","py":"liáng yuán tiān dìng","nick":"ฟ้าลิขิตบุพเพ","term":"จังหวะคู่เข้า","read":"เหลียงหยวนเทียนติ้ง","snd":"จีนกลาง","kind":"O","bn":["ฟ้าลิขิต","บุพเพ"],"br":["เหลียงหยวน","เทียนติ้ง"],"good":"อยู่ในช่วงเรื่องคู่ขยับ","miss":"ฟ้าลิขิตบุฟเฟต์","src":"ตำราคู่ประสาน"}],"th":[{"t":"ศุกร์ฉายเสน่ห์","check":"ดาวศุกร์ไม่เป็นประ นิจ ไม่อยู่ภพร้าย","say":"ศุกร์คือดาวความรัก","hz":"","py":"","nick":"ศุกร์ฉายเสน่ห์","term":"ดาวศุกร์ไม่เสีย","read":"","snd":"","kind":"T","bn":["ศุกร์ฉาย","เสน่ห์"],"br":[],"good":"ดาวความรักไม่เสีย","miss":"ศุกร์ฉายเสนอ","src":"ดาวศุกร์ (ไทยรัฐ 2954149)"},{"t":"เรือนหอตั้งมั่น","check":"เจ้าเรือนปัตนิไม่อยู่ อริ มรณะ วินาศ","say":"ดาวคุมช่องคู่ต้องอยู่ที่ดี","hz":"","py":"","nick":"เรือนหอตั้งมั่น","term":"เจ้าเรือนปัตนิดี","read":"","snd":"","kind":"T","bn":["เรือนหอ","ตั้งมั่น"],"br":[],"good":"ดาวคุมช่องคู่อยู่ที่ดี","miss":"เรือนหอตั้งหม้อ","src":"ภพ 12 (ม.บูรพา)"},{"t":"ฟ้ารักไร้เมฆ","check":"เสาร์ อังคาร ราหู ไม่กุมหรือเล็ง ลัคน์-ปัตนิ","say":"ไม่มีตัวกดให้ช้าหรือห่าง","hz":"","py":"","nick":"ฟ้ารักไร้เมฆ","term":"ปลอดบาปเคราะห์","read":"","snd":"","kind":"T","bn":["ฟ้ารัก","ไร้เมฆ"],"br":[],"good":"ไม่มีดาวกดเรื่องคู่","miss":"ฟ้ารักไร้แมว","src":"ดาวเสาร์กับการแต่งช้า (ไทยรัฐ)"},{"t":"พฤหัสประทานคู่","check":"พฤหัสจรเข้าหรือเล็งภพปัตนิ","say":"ปีที่เกณฑ์คู่เปิด","hz":"","py":"","nick":"พฤหัสประทานคู่","term":"พฤหัสจรเข้าปัตนิ","read":"","snd":"","kind":"T","bn":["พฤหัส","ประทานคู่"],"br":[],"good":"อยู่ในปีเกณฑ์คู่เปิด","miss":"พฤหัสประทานคูปอง","src":"การจัดของเรา"}]},{"key":"H","name":"สุขภาพ","tiers":["พื้นครบ","สมดุล","แข็งแรง","ช่วงนี้โปร่ง"],"cn":[{"t":"เบญจธาตุครบองค์","check":"มีครบ ไม้ ไฟ ดิน ทอง น้ำ","say":"ดูก่อนว่าขาดธาตุไหน","hz":"五行俱全","py":"wǔ xíng jù quán","nick":"เบญจธาตุครบองค์","term":"ห้าธาตุครบ","read":"อู่สิงจวี้เฉวียน","snd":"จีนกลาง","kind":"T","bn":["เบญจธาตุ","ครบองค์"],"br":["อู่สิง","จวี้เฉวียน"],"good":"ธาตุครบห้า","miss":"เบญจธาตุครบโอ่ง","src":"ตำรา 五行"},{"t":"ดุลฟ้าดิน","check":"ไม่มีธาตุใดหนักเกินมาก","say":"ธาตุเกินคือจุดที่ควรดูแล ไม่ใช่คำวินิจฉัยโรค","hz":"五行中和","py":"wǔ xíng zhōng hé","nick":"ดุลฟ้าดิน","term":"ธาตุกลมกลืน","read":"อู่สิงจงเหอ","snd":"จีนกลาง","kind":"T","bn":["ดุล","ฟ้าดิน"],"br":["อู่สิง","จงเหอ"],"good":"ธาตุไม่หนักเกิน","miss":"ดุลฟ้าดิ้น","src":"แพทย์แผนจีน: ธาตุกับอวัยวะ"},{"t":"เกราะเพชรคุ้มกาย","check":"ไม่มีชงหรือเฮ้งในดวง","say":"ไม่มีแรงชนกันในตัว","hz":"金身无损","py":"jīn shēn wú sǔn","nick":"เกราะเพชรคุ้มกาย","term":"ไร้เฮ้ง ไร้ชง","read":"จินเซินอู๋สุ่น","snd":"จีนกลาง","kind":"O","bn":["เกราะเพชร","คุ้มกาย"],"br":["จินเซิน","อู๋สุ่น"],"good":"ไม่มีแรงชนกันในดวง","miss":"เกราะเพชรคุ้มไก่","src":"ตำรา 刑冲合害"},{"t":"ฤดูฟ้าใส","check":"วัยจร ปีจร ไม่เติมธาตุเกินหรือชง","say":"ช่วงนี้ควรตรวจสุขภาพประจำปี","hz":"岁运安泰","py":"suì yùn ān tài","nick":"ฤดูฟ้าใส","term":"ปีจรสงบ","read":"ซุ่ยอวิ้นอันไท่","snd":"จีนกลาง","kind":"O","bn":["ฤดู","ฟ้าใส"],"br":["ซุ่ยอวิ้น","อันไท่"],"good":"ปีจรช่วงนี้สงบ","miss":"ฤดูฟ้าไส้กรอก","src":"วัยจรสูตรมาตรฐาน"}],"th":[{"t":"เสาหลักมั่นคง","check":"ตนุลัคน์ไม่อยู่ อริ มรณะ วินาศ","say":"ดาวแทนตัวต้องอยู่ที่ดี","hz":"","py":"","nick":"เสาหลักมั่นคง","term":"ตนุลัคน์ดี","read":"","snd":"","kind":"T","bn":["เสาหลัก","มั่นคง"],"br":[],"good":"ดาวแทนตัวอยู่ที่ดี","miss":"เสาหลักมั่นคอย","src":"ภพ 12 (ม.บูรพา)"},{"t":"เกราะแก้วคุ้มลัคน์","check":"ไม่มีบาปเคราะห์กุมหรือเล็งลัคน์","say":"ตัวไม่ถูกดาวหนักทับ","hz":"","py":"","nick":"เกราะแก้วคุ้มลัคน์","term":"ลัคนาปลอดบาปเคราะห์","read":"","snd":"","kind":"T","bn":["เกราะแก้ว","คุ้มลัคน์"],"br":[],"good":"ลัคนาไม่ถูกดาวหนักทับ","miss":"เกราะแก้วคุ้มลาบ","src":"ตำราดาวบาปเคราะห์"},{"t":"ประตูโรคลงกลอน","check":"ภพอริไม่มีบาปเคราะห์","say":"ช่องโรคไม่มีตัวกวน","hz":"","py":"","nick":"ประตูโรคลงกลอน","term":"ภพอริสงบ","read":"","snd":"","kind":"T","bn":["ประตูโรค","ลงกลอน"],"br":[],"good":"ช่องโรคไม่มีตัวกวน","miss":"ประตูโรคลงกลอง","src":"ภพ 12 (ม.บูรพา)"},{"t":"ฟ้าโปร่งคุ้มดวง","check":"ไม่มีบาปเคราะห์จรทับลัคน์","say":"พักให้พอ และตรวจตามนัด","hz":"","py":"","nick":"ฟ้าโปร่งคุ้มดวง","term":"ดาวจรไม่ทับลัคน์","read":"","snd":"","kind":"T","bn":["ฟ้าโปร่ง","คุ้มดวง"],"br":[],"good":"ไม่มีดาวจรทับตัว","miss":"ฟ้าโปร่งคุ้มด้วง","src":"การจัดของเรา"}]}],"box":{"M":{"cn":[["ดาวทรัพย์","ไฉซิง"],["ตัวแข็ง","เซินวั่ง"],["ฝีมือ","สือซาง"],["คลังทรัพย์","ไฉ่โข่ว"],["เปิดคลัง","ไคคู่"]],"th":[["ถุงเงิน","กดุมภะ"],["ขุนคลัง","กดุมภะ"],["ประตู","ธนะโยค"],["มงกุฎ","ธนะโยค"],["ประทาน","พฤหัส"]]},"W":{"cn":[["ธงชัย","กวนซิง"],["อุปถัมภ์","กุ้ยหยิน"],["ตราหยก","กวนอิ้น"],["แม่ทัพ","เฉิงเก๋อ"],["มังกร","ย่งเสิน"]],"th":[["ลานประลอง","กัมมะ"],["แม่ทัพ","กัมมะ"],["ยศศักดิ์","องค์เกณฑ์"],["เบิกทาง","พฤหัส"]]},"L":{"cn":[["ด้ายแดง","เพ่ยโอ่ว"],["เรือนหอ","ฟูชีกง"],["บุปผา","หงหลวน"],["ร้อยปี","ไป๋โถว"],["บุพเพ","เหลียงหยวน"]],"th":[["เสน่ห์","ศุกร์"],["เรือนหอ","ปัตนิ"],["ไร้เมฆ","บาปเคราะห์"],["ประทานคู่","พฤหัส"]]},"H":{"cn":[["เบญจธาตุ","อู่สิง"],["ดุลฟ้าดิน","จงเหอ"],["เกราะเพชร","จินเซิน"],["ฟ้าใส","อันไท่"]],"th":[["เสาหลัก","ตนุลัคน์"],["เกราะแก้ว","ลัคนา"],["ลงกลอน","ภพอริ"],["ฟ้าโปร่ง","ดาวจร"]]}}};
-const LAD_RES={y:['มี','ผ่าน'],n:['ยังไม่มี','ยังไม่ผ่าน'],u:['รอสูตร','ยังไม่มีสูตร']};
+const LAD_RES={y:['มี','ผ่าน'],n:['ไม่เข้าเกณฑ์','ไม่เข้าเกณฑ์']};
 const LAD_TBR={'อภิมหาเศรษฐี':'อภิมหา<br>เศรษฐี','มหาเศรษฐี':'มหา<br>เศรษฐี','ผู้นำแถวหน้า':'ผู้นำ<br>แถวหน้า','ช่วงนี้โปร่ง':'ช่วงนี้<br>โปร่ง'};
 const LAD_EL={'甲':'ไม้','乙':'ไม้','丙':'ไฟ','丁':'ไฟ','戊':'ดิน','己':'ดิน','庚':'ทอง','辛':'ทอง','壬':'น้ำ','癸':'น้ำ'};
 const LAD_HID={'子':'癸','丑':'己癸辛','寅':'甲丙戊','卯':'乙','辰':'戊乙癸','巳':'丙戊庚','午':'丁己','未':'己丁乙','申':'庚壬戊','酉':'辛','戌':'戊辛丁','亥':'壬甲'};
@@ -916,7 +917,7 @@ function ladCalc(){if(LAD_C)return LAD_C;
       const sx=M.sex,nw=cnt(wealth),no=cnt(off);
       out.L.cn[0]=sx=='ชาย'?dec(nw,`ดวงชายดูธาตุทรัพย์ (${wealth}) พบ ${nw} ตัว`,`ดวงชายดูธาตุทรัพย์ (${wealth}) ไม่พบในดวง`)
         :sx=='หญิง'?dec(no,`ดวงหญิงดูธาตุอำนาจ (${off}) พบ ${no} ตัว`,`ดวงหญิงดูธาตุอำนาจ (${off}) ไม่พบในดวง`)
-        :(nw>0&&no>0?{r:'y',why:'ยังไม่ทราบเพศ แต่ทั้งธาตุทรัพย์และธาตุอำนาจมีในดวง จึงผ่านไม่ว่าเพศไหน'}:{r:'u',why:'ยังไม่ทราบเพศ จึงยังเลือกธาตุคู่ครองไม่ได้'});
+        :(nw>0&&no>0?{r:'y',why:'ผ่านทั้งเกณฑ์ชายและหญิง เพราะมีทั้งธาตุทรัพย์และธาตุอำนาจในดวง'}:{r:'u',why:'ยังไม่ทราบเพศ จึงยังเลือกธาตุคู่ครองไม่ได้'});
       const miss=['ไม้','ไฟ','ดิน','ทอง','น้ำ'].filter(e=>!els.includes(e));
       out.H.cn[0]=miss.length?(full?{r:'n',why:'ขาดธาตุ '+miss.join(' ')}:{r:'u',why:'ขาดธาตุ '+miss.join(' ')+nA}):{r:'y',why:'ครบทั้ง 5 ธาตุในเสาดวง'};
     }
@@ -936,21 +937,22 @@ function ladCalc(){if(LAD_C)return LAD_C;
     }
   }catch(e){}
   return LAD_C=out}
-const ladLs=(a,s)=>{const rs=ladCalc()[a.key][s];return a[s].map((x,i)=>Object.assign({},x,rs[i]))};
-const ladRank=ls=>{let n=0;while(n<ls.length&&ls[n].r=='y')n++;return n};
+/* โชว์เฉพาะข้อที่คำนวณได้จริง · ข้อที่ไม่มีสูตร (r=='u') ไม่แสดงที่ไหนเลย · k = ตำแหน่งขั้นเดิม ใช้จับชื่อขั้น · มีสูตรเพิ่มเมื่อไร ข้อจะโผล่เอง */
+const ladLs=(a,s)=>{const rs=ladCalc()[a.key][s];return a[s].map((x,k)=>Object.assign({},x,rs[k],{k})).filter(x=>x.r!='u')};
+const ladSciName={cn:'จีน',th:'ไทย'};
+const ladScis=a=>['cn','th'].filter(s=>ladLs(a,s).length),ladAreas=()=>LAD.areas.filter(a=>ladScis(a).length);
 let LS={a:0,sci:'cn',i:0,p:0,done:{},book:false,mute:false,pun:true,view:'play'};
-const ladArea=()=>LAD.areas[LS.a],ladLv=()=>ladLs(ladArea(),LS.sci),ladKey=()=>ladArea().key+'-'+LS.sci,ladOp=()=>LS.done[ladKey()]||{};
-function ladPicker(){return `<div class="areas">${LAD.areas.map((a,k)=>`<button type="button" class="${k==LS.a?'on':''}" data-ld="area:${k}">${E(a.name)}</button>`).join('')}</div><div class="scis">${[['cn','จีน'],['th','ไทย']].map(s=>`<button type="button" class="${s[0]==LS.sci?'on':''}" data-ld="sci:${s[0]}">ดวง${s[1]}</button>`).join('')}</div>`}
+function ladFix(){const as=ladAreas();if(!as.length)return false;if(!as[LS.a])LS.a=0;const sc=ladScis(as[LS.a]);if(!sc.includes(LS.sci))LS.sci=sc[0];if(LS.i>=ladLs(as[LS.a],LS.sci).length)LS.i=0;return true}
+const ladArea=()=>ladAreas()[LS.a],ladLv=()=>ladLs(ladArea(),LS.sci),ladKey=()=>ladArea().key+'-'+LS.sci,ladOp=()=>LS.done[ladKey()]||{};
+function ladPicker(){return `<div class="areas">${ladAreas().map((a,k)=>`<button type="button" class="${k==LS.a?'on':''}" data-ld="area:${k}">${E(a.name)}</button>`).join('')}</div><div class="scis">${ladScis(ladArea()).map(s=>`<button type="button" class="${s==LS.sci?'on':''}" data-ld="sci:${s}">ดวง${ladSciName[s]}</button>`).join('')}</div>`}
 function ladSlots(){const a=ladArea(),ls=ladLv(),done=ladOp();let c='';
-  for(let k=0;k<5;k++){const x=ls[k],tier=a.tiers[k]?(LAD_TBR[a.tiers[k]]||E(a.tiers[k])):'';
-    if(!x){c+=`<div class="col"><div class="slot none"><b>${k+1}</b><span>ไม่มี<br>ขั้นนี้</span></div><div class="tier off">${tier}</div></div>`;continue}
-    const cls='slot'+(done[k]?' r-'+done[k]:'')+(k==LS.i?' now':'');
-    const low=LS.sci=='cn'?`<i>${E(x.hz)}</i><em>${x.br.map(E).join('<br>')}</em>`:`<em class="th">◆ ${E(LAD.box[a.key].th[k][1])}</em>`;
-    c+=`<div class="col"><button type="button" class="${cls}" data-ld="go:${k}"><b>${k+1}</b><span>${x.bn.map(E).join('<br>')}</span>${low}</button><div class="tier">${tier}</div></div>`}
+  ls.forEach((x,i)=>{const tier=LAD_TBR[a.tiers[x.k]]||E(a.tiers[x.k]),cls='slot'+(done[i]?' r-'+done[i]:'')+(i==LS.i?' now':'');
+    const low=LS.sci=='cn'?`<i>${E(x.hz)}</i><em>${x.br.map(E).join('<br>')}</em>`:`<em class="th">◆ ${E(LAD.box[a.key].th[x.k][1])}</em>`;
+    c+=`<div class="col"><button type="button" class="${cls}" data-ld="go:${i}"><b>${i+1}</b><span>${x.bn.map(E).join('<br>')}</span>${low}</button><div class="tier">${tier}</div></div>`});
   return `<div class="slots"><span class="slotnote">ชื่อไทยในปุ่ม = ☆ ฉายาที่เราตั้ง</span><div class="row">${c}</div></div>`}
 const LAD_SECS=8;
 function ladCard(){const x=ladLv()[LS.i],a=ladArea(),dn=LS.p>=1,name=(LS.pun&&x.r=='n')?x.miss:x.nick;
-  return `<div class="ask">ขั้น ${LS.i+1} · ${E(a.tiers[LS.i])}</div>
+  return `<div class="ask">ข้อ ${LS.i+1} จาก ${ladLv().length} · ${E(a.tiers[x.k])}</div>
 <button type="button" id="ladcard" class="gcard${dn?' r-'+x.r:''}" aria-label="แตะหรือกดค้างเพื่อเปิดไพ่">
 <span class="hint${x.hz?'':' th'}">${E(x.hz||'ดวงไทย')}</span><span class="py">${E(x.py||'')}</span>
 <span class="read">${x.read?E((x.kind=='T'?'◆ ':'☆ ')+x.read):''}</span><span class="head"><small>☆</small> ${E(name)}</span><span class="term">◆ ${E(x.term)}</span>
@@ -959,36 +961,30 @@ ${dn?'':`<span class="cover" id="ladcov" style="width:${((1-LS.p)*100).toFixed(1
 <div class="bar"><div id="ladfill" style="width:${(LS.p*100).toFixed(1)}%"></div></div>
 <div class="count"><span id="ladsecs">${(LS.p*LAD_SECS).toFixed(1)}</span> / ${LAD_SECS.toFixed(1)} วินาที<button type="button" class="mini" data-ld="mute">${LS.mute?'เสียง: ปิด':'เสียง: เปิด'}</button><button type="button" class="mini" data-ld="pun">${LS.pun?'คำแซว: เปิด':'คำแซว: ปิด'}</button></div>`}
 function ladResult(){const ls=ladLv(),x=ls[LS.i];if(LS.p<1)return `<div class="panel wait">เปิดให้สุดก่อน คำอ่านจะเปิดตาม</div>`;
-  const above=x.r=='y'&&LS.i>ladRank(ls),nxt=LS.i<ls.length-1;
-  return `<div class="panel open r-${x.r}"><h3>${LAD_RES[x.r][1]}${above?' · ของรอฐาน':''}</h3><p class="big">${E(x.why)}</p>${x.r=='u'?'':`<p>${E(x.say)}</p>`}
-${above?`<p class="warn">ยังไม่นับขั้น เพราะข้อ ${ladRank(ls)+1} ${ls[ladRank(ls)].r=='u'?'ยังไม่มีสูตร':'ยังไม่ผ่าน'}</p>`:''}
-<div class="btns">${nxt?`<button type="button" class="red" data-ld="go:${LS.i+1}">ลุ้นขั้นถัดไป ›</button>`:''}<button type="button" class="out" data-ld="reset">เล่นด้านนี้ใหม่</button></div></div>`}
-function ladBook(){const x=ladLv()[LS.i],a=ladArea();
+  const nxt=LS.i<ls.length-1;
+  return `<div class="panel open r-${x.r}"><h3>${LAD_RES[x.r][1]}</h3><p class="big">${E(x.why)}</p><p>${E(x.say)}</p>
+<div class="btns">${nxt?`<button type="button" class="red" data-ld="go:${LS.i+1}">ลุ้นข้อถัดไป ›</button>`:''}<button type="button" class="out" data-ld="reset">เล่นด้านนี้ใหม่</button></div></div>`}
+function ladBook(){const x=ladLv()[LS.i];
   const rows=[['ตรวจอะไร',x.check],['คำในตำรา',x.term+(x.hz&&x.kind=='T'?' · '+x.hz+' · '+x.py+' · อ่าน '+x.read+' ('+x.snd+')':'')],['ฉายาที่เราตั้ง',x.nick+(x.hz&&x.kind=='O'?' · '+x.hz+' · '+x.py+' · อ่าน '+x.read:'')],['ผลดวงนี้',x.why],['ที่มา',x.src||'-']];
-  return dr(`<button type="button" class="bookbtn" data-ld="book">ตำรา ${a.key}${LS.i+1} (ที่มาของแต่ละคำ) ${LS.book?'▴':'▾'}</button>`+(LS.book?`<div class="book">${rows.map(r=>`<div class="lbk"><b>${r[0]}</b><span>${E(r[1])}</span></div>`).join('')}</div>`:''),'ตำรา · เห็นเฉพาะแอดมิน')}
-function ladAgree(a){const cl=ladLs(a,'cn'),tl=ladLs(a,'th'),c=ladRank(cl),t=ladRank(tl),m=Math.min(c,t),cu=!!cl[c]&&cl[c].r=='u',tu=!!tl[t]&&tl[t].r=='u';
-  const atLeast=(cu&&c<=t)||(tu&&t<=c);
-  return {c,t,m,cu,tu,cl,tl,tier:m?a.tiers[m-1]:'—',head:m?'ตรงกันถึงขั้น '+m+(atLeast?' (อย่างน้อย)':''):(cu||tu?'ยังบอกขั้นไม่ได้ · รอสูตร':'ยังไม่มีขั้นที่ตรงกัน')}}
-function ladCells(g,s){const ls=s=='cn'?g.cl:g.tl,r=ladRank(ls);let o=`<div class="sr"><b>${s=='cn'?'จีน':'ไทย'}</b>`;
-  for(let k=0;k<5;k++){const x=ls[k];const cls=!x?'x':x.r=='y'?(k<r?'y':'w'):x.r;const mk={x:'ไม่มี',y:'✓',w:'✓',n:'–',u:'รอ'}[cls];o+=`<i class="${cls}${k<g.m?' ag':''}">${mk}</i>`}return o+'</div>'}
-function ladSummary(){const gs=LAD.areas.map(a=>ladAgree(a));let known=0,all=0;gs.forEach(g=>[g.cl,g.tl].forEach(l=>l.forEach(x=>{all++;if(x.r!='u')known++})));
-  const tile=(a,g)=>`<div class="tile"><span>${E(a.name)}</span><b>${E(g.tier)}</b><em>${g.m?'ตรงกันถึงขั้น '+g.m:'ยังไม่ตรงกัน'}</em><small>จีน ขั้น ${g.c}${g.cu?'+':''} · ไทย ขั้น ${g.t}${g.tu?'+':''}</small></div>`;
-  let h=`<div class="stitle">ภาพรวม 4 ด้าน</div><div class="tiles"><div class="tr">${tile(LAD.areas[0],gs[0])}${tile(LAD.areas[1],gs[1])}</div><div class="tr">${tile(LAD.areas[2],gs[2])}${tile(LAD.areas[3],gs[3])}</div></div>
-<div class="how"><b>อ่านยังไง</b><p><b>ตรงกันถึงขั้น</b> = ทั้งจีนและไทยผ่านอย่างน้อยขั้นนั้น (แต่ละศาสตร์ใช้เกณฑ์ของตัวเอง)</p>
-<div class="key"><span><i class="y ag">✓</i>ตรงกันสองศาสตร์</span><span><i class="y">✓</i>ผ่าน นับขั้น</span><span><i class="w">✓</i>มีแล้ว รอขั้นล่าง</span><span><i class="n">–</i>ยังไม่มี</span><span><i class="u">รอ</i>ยังไม่มีสูตร</span><span><i class="x">ไม่มี</i>ไม่มีขั้นนี้</span></div>
-<p class="small">เครื่องคำนวณจากดวงจริงได้ ${known} จาก ${all} ขั้น · ขั้นที่ขึ้น "รอ" ยังไม่มีสูตร ไม่นับว่าผ่านหรือไม่ผ่าน · "ขั้น 2+" = ขั้นถัดไปยังไม่มีสูตร จึงอาจสูงกว่านี้</p></div>`;
-  h+=LAD.areas.map((a,k)=>{const g=gs[k];const good=ls=>ls.filter(x=>x.r=='y').slice(-2).map(x=>x.good);
-    const nx=(ls,r,nm)=>{const x=ls[r];return x?`<p class="nx"><b>${nm}</b> ${r+1} · ☆ ${E(x.nick)}<span>${E(x.good)}${x.r=='u'?' (ยังไม่มีสูตร)':''}</span></p>`:`<p class="nx"><b>${nm}</b> ครบทุกขั้นแล้ว</p>`};
-    return `<div class="abox"><b class="an">${E(a.name)}</b><h3>${E(g.head)}${g.m?' · '+E(g.tier):''}</h3>
-<div class="sr shd"><b></b><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>${ladCells(g,'cn')}${ladCells(g,'th')}
-<div class="good"><b>จุดดี</b> ${good(g.cl).concat(good(g.tl)).map(E).join(' · ')||'ยังไม่มีขั้นที่ผ่านแน่ชัด'}</div>
-<div class="todo"><b>ขั้นต่อไป</b>${nx(g.cl,g.c,'จีน')}${nx(g.tl,g.t,'ไทย')}</div>${a.key=='H'?'<p class="small">เป็นการตีความตามตำรา ไม่ใช่การวินิจฉัยโรค</p>':''}</div>`}).join('');
+  return `<button type="button" class="bookbtn" data-ld="book">ตำรา (ที่มาของแต่ละคำ) ${LS.book?'▴':'▾'}</button>`+(LS.book?`<div class="book">${rows.map(r=>`<div class="lbk"><b>${r[0]}</b><span>${E(r[1])}</span></div>`).join('')}</div>`:'')}
+/* สรุป: นับเฉพาะข้อที่คำนวณได้ บอกเป็น "ผ่านกี่ข้อ" ไม่อ้างว่าถึงระดับไหนข้ามข้อที่ไม่ได้ตรวจ · ตรงกันสองศาสตร์ = ชื่อขั้นเดียวกันผ่านทั้งจีนและไทย */
+function ladAgree(a){const cl=ladLs(a,'cn'),tl=ladLs(a,'th'),all=cl.concat(tl),pass=all.filter(x=>x.r=='y');
+  const both=cl.filter(c=>c.r=='y'&&tl.some(t=>t.k==c.k&&t.r=='y')).map(c=>a.tiers[c.k]);
+  return {cl,tl,n:all.length,pass:pass.length,both}}
+function ladRows(a,ls,nm){return ls.map(x=>`<p class="nx"><b>${nm} · ${E(a.tiers[x.k])}</b> ${x.r=='y'?'✓ ผ่าน':'✕ ไม่เข้าเกณฑ์'}<span>☆ ${E(x.nick)} · ${E(x.good)}</span></p>`).join('')}
+function ladSummary(){const as=ladAreas();if(!as.length)return '';
+  const tile=a=>{const g=ladAgree(a);return `<div class="tile"><span>${E(a.name)}</span><b>ผ่าน ${g.pass} ข้อ</b><em>จากที่ตรวจ ${g.n} ข้อ</em>${g.both.length?`<small>ตรงกันสองศาสตร์: ${g.both.map(E).join(' · ')}</small>`:''}</div>`};
+  let h=`<div class="stitle">ภาพรวม ${as.length} ด้าน</div><div class="tiles">`;
+  for(let i=0;i<as.length;i+=2)h+=`<div class="tr">${as.slice(i,i+2).map(tile).join('')}</div>`;
+  h+='</div>';
+  h+=as.map(a=>{const g=ladAgree(a);
+    return `<div class="abox"><b class="an">${E(a.name)}</b><h3>ผ่าน ${g.pass} จาก ${g.n} ข้อ</h3>${ladRows(a,g.cl,'จีน')}${ladRows(a,g.tl,'ไทย')}${a.key=='H'?'<p class="small">เป็นการตีความตามตำรา ไม่ใช่การวินิจฉัยโรค</p>':''}</div>`}).join('');
   return h}
-function ladInner(){if(printAll)return ladSummary();
+function ladInner(){if(!ladFix())return '';if(printAll)return ladSummary();
   const tabs=`<div class="ltabs"><button type="button" class="${LS.view=='play'?'on':''}" data-ld="view:play">เปิดไพ่</button><button type="button" class="${LS.view=='sum'?'on':''}" data-ld="view:sum">สรุปผล</button></div>`;
   if(LS.view=='sum')return tabs+ladSummary();
-  const ls=ladLv(),n=Object.keys(ladOp()).length,tot=n>=ls.length?(()=>{const w=[];ls.forEach((x,k)=>{if(k>ladRank(ls)&&x.r=='y')w.push(k+1)});const r=ladRank(ls),u=ls[r]&&ls[r].r=='u';
-    return `<div class="panel sum"><h3>${E(ladArea().name)}ดวง${LS.sci=='cn'?'จีน':'ไทย'}: ${r?'ขั้น '+r+' '+E(ladArea().tiers[r-1])+(u?' (อย่างน้อย)':''):(u?'ยังบอกขั้นไม่ได้ · รอสูตร':'ยังไม่เข้าขั้น')}</h3><p>${w.length?'ของรอฐาน: ข้อ '+w.join(', '):'ไม่มีของรอฐาน'}</p><p class="small">นับเฉพาะข้อที่ผ่านต่อเนื่องจากข้อ 1${u?' · ข้อ '+(r+1)+' ยังไม่มีสูตร':''}</p><div class="btns"><button type="button" class="red" data-ld="view:sum">ดูสรุปผล 4 ด้าน ›</button></div></div>`})():'';
+  const ls=ladLv(),n=Object.keys(ladOp()).length,pass=ls.filter(x=>x.r=='y');
+  const tot=n>=ls.length?`<div class="panel sum"><h3>${E(ladArea().name)}ดวง${ladSciName[LS.sci]}: ผ่าน ${pass.length} จาก ${ls.length} ข้อ</h3>${pass.length?`<p>${pass.map(x=>E(ladArea().tiers[x.k])).join(' · ')}</p>`:''}<div class="btns"><button type="button" class="red" data-ld="view:sum">ดูสรุปผลทุกด้าน ›</button></div></div>`:'';
   return tabs+`<p class="legend">☆ ฉายาที่เราตั้ง · ◆ ศัพท์หรือเกณฑ์ตามตำรา</p>`+ladPicker()+ladSlots()+ladCard()+ladResult()+tot+ladBook()}
 function ladDraw(){const el=document.getElementById('lad');if(el)el.innerHTML=ladInner()}
 /* ---- ท่าเปิดไพ่: แตะ 1/8 ต่อครั้ง หรือกดค้างบีบไพ่ ---- */
@@ -1024,7 +1020,7 @@ function tLV(){if(!G)return `<div class="v2 v3"><div class="bx">ข้อมู�
   if(printAll)body=body.replace(/<details(?=[\s>])/g,'<details open');   // พิมพ์/ทำไฟล์/?all=1 = การ์ดพับต้องกางตั้งแต่ตอนวาด
   body=body||`<p class="mid" style="text-align:center">แตะเลขด้านบนเพื่อเปิดทีละเรื่อง</p>`;
   const deep=`<details class="kcd deep" style="margin-top:22px"><summary><span class="cs"><b>เนื้อลึกจีน / ไทย (ของเดิม)</b><span>ตำราเต็มก่อนสรุปเป็นเลเวล</span></span><i class="chv"></i></summary><div class="cb">${tCN()}${tTH()}</div></details>`;
-  return `<div class="v2 v3">${duangChart()}<div class="hd3"><h1>คุณ${E(M.nick)}</h1><span class="adm">แอดมิน</span></div>${birthLine()}${nav}${body}${deep}${printBtns()}${typeof foot=='function'?foot('ใบดวง 5 เลเวล · พรีวิว'):''}${askBox?askForm():''}</div>`}
+  return `<div class="v2 v3">${duangChart()}<div class="hd3"><h1>คุณ${E(M.nick)}</h1></div>${birthLine()}${nav}${body}${deep}${printBtns()}${typeof foot=='function'?foot('ใบดวง 5 เลเวล'):''}${askBox?askForm():''}</div>`}
 
 /* ---- แท็บทิศทาง ---- */
 function tDir(){if(!G)return '';const rows0=G.compass.rows,by={};rows0.forEach(r=>by[r.d]=r);
@@ -1037,7 +1033,7 @@ function tDir(){if(!G)return '';const rows0=G.compass.rows,by={};rows0.forEach(r
   const yb=Object.entries(yd.bad).map(([d,w])=>`<div class="ln"><b>${E((by[d]||{}).th||d)}</b><div>${w.map(E).join(' · ')}<em>${yd.no_reno.includes(d)?'ห้ามซ่อม/ตอกเจาะ ปีนี้':'ระวัง'}</em></div></div>`).join('');
   return `<div class="v2 v3"><div class="top"><b class="kn" style="font-size:20px">ทิศทาง · ${E(M.nick)}</b></div>${birthLine()}${askBtn('ถามทิศพิเศษ','dir')}${goalChips('dir')}${sexSel}${body}
   <div class="bx"><small>ทิศเลี่ยงปีนี้ ปีจีน ${E(yd.gz)} (${yd.year}) · ${E(yd.starts)}</small>${yb}</div>
-  <div class="why">ตรง 2 ศาสตร์ = ชัดมาก · ฝั่งเดียว = ชัด / ค่อนข้างชัด · ขัดกัน = เปิดไพ่ · ${E(G.compass.how)}</div>${askBtn('ถามทิศพิเศษ','dir')}${typeof foot=='function'?foot('ทิศทาง · ชั้นทดลอง'):''}${askBox?askForm():''}</div>`}
+  <div class="why">ตรง 2 ศาสตร์ = ชัดมาก · ฝั่งเดียว = ชัด / ค่อนข้างชัด · ขัดกัน = เปิดไพ่ · ${E(G.compass.how)}</div>${askBtn('ถามทิศพิเศษ','dir')}${typeof foot=='function'?foot('ทิศทาง'):''}${askBox?askForm():''}</div>`}
 /* ===== ปฏิทินฤกษ์ยาม ทรง iPhone · คำนวณในเครื่องเฉพาะเดือนที่เปิด (พอร์ตจาก days_calc.py · ตัวตรวจ test_cal_parity เทียบผลกับ Python ทุกวัน) ===== */
 function fmtD(iso){const d=new Date(iso+'T00:00:00');return ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'][d.getDay()]+' '+d.getDate()+' '+['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][d.getMonth()]}
 const todayISO=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
@@ -1123,7 +1119,7 @@ function tDay(){if(!DY||!DY.birth)return `<div class="v2 v3"><div class="bx">ย
   if(!calReady){loadCal()}
   const acts=Object.entries(DY.acts).map(([k,v])=>`<button class="cp ${k==dayAct?'on':''}" data-act="${k}">${E(v)}</button>`).join('');
   const head0=`<div class="hd3"><h1>ฤกษ์ยาม</h1><span class="adm">แอดมิน</span></div>${birthLine()}${askBtn('ถามฤกษ์พิเศษ · 3 ศาสตร์ตรงกัน','day')}<div class="chips hs">${acts}</div>`;
-  const foot0=`<div class="why">${E(DY.closed_note)} · ไทย: กาลโยคตาม จ.ศ. + ยามอัฏฐกาล · จีน: 建除 + ชนปีเกิด/วันเกิด + 六合/三合 · วัดท่าซุง: ตามภาพปฏิทินวัด ไม่คิดเอง<br>กฎวัน: เสาร์ไม่ทำงานมงคล (ยกเว้นพุทธาภิเษก) · พฤหัสไม่แต่งงาน · อาทิตย์ไม่ขึ้นบ้านใหม่ · วัด+ไทย+จีนผ่าน = ตรง 3 ศาสตร์ · วัดให้แต่ขัด = เปิดไพ่ · วัดห้ามแต่ไทยจีนผ่าน = เลี่ยงงานมงคล</div>${typeof foot=='function'?foot('ฤกษ์ยาม · พรีวิว'):''}${askBox?askForm():''}`;
+  const foot0=`<div class="why">${E(DY.closed_note)} · ไทย: กาลโยคตาม จ.ศ. + ยามอัฏฐกาล · จีน: 建除 + ชนปีเกิด/วันเกิด + 六合/三合 · วัดท่าซุง: ตามภาพปฏิทินวัด ไม่คิดเอง<br>กฎวัน: เสาร์ไม่ทำงานมงคล (ยกเว้นพุทธาภิเษก) · พฤหัสไม่แต่งงาน · อาทิตย์ไม่ขึ้นบ้านใหม่ · วัด+ไทย+จีนผ่าน = ตรง 3 ศาสตร์ · วัดให้แต่ขัด = เปิดไพ่ · วัดห้ามแต่ไทยจีนผ่าน = เลี่ยงงานมงคล</div>${typeof foot=='function'?foot('ฤกษ์ยาม'):''}${askBox?askForm():''}`;
   if(!calReady)return `<div class="v2 v3">${head0}<div class="bx" style="text-align:center">${E(calLoadErr||'กำลังโหลดตัวคำนวณปฏิทิน…')}</div>${foot0}</div>`;
   const tdy=todayISO(),be=calY+543;
   if(calMode=='y'){
