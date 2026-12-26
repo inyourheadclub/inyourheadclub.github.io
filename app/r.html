@@ -515,7 +515,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1798300001";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1798300002";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
 <script type="text/plain" id="mainjs">const CARDV='1797667871';
 
@@ -860,7 +860,7 @@ function lv2(){const sc=(C.score||{});
 function lv3(){const past=PTS.filter(p=>p.be0<=NOW);
   const ST=[['วัยเด็ก (0–12)',p=>p.age0<=12],['วัยรุ่น (13–20)',p=>p.age0>12&&p.age0<=20],['วัยทำงาน (21 ขึ้นไป)',p=>p.age0>20&&p.be1<NOW-5],['ตอนนี้ ±5 ปี',p=>p.age0>20&&p.be1>=NOW-5]];
   const wow=past.filter(p=>!p.sens&&p.label=='ทั้งคู่ตรงกัน'&&p.clarity=='ชัดมาก').slice(0,3);
-  const hero=wow.length?`<div class="hero"><b>ทักแล้วคนอึ้ง</b>${wow.map(p=>`<div class="kit"><span class="ktg">${E(p.be0)}</span><div>${E(p.tak||p.name)}<small>${E(p.name)} · จีน+ไทยชี้ตรงกัน</small></div></div>`).join('')}</div>`:'';
+  const hero=wow.length?`<div class="hero"><b>ดวงแอบกระซิบ</b>${wow.map(p=>`<div class="kit"><span class="ktg">${E(p.be0)}</span><div>${E(p.tak||p.name)}<small>${E(p.name)} · จีน+ไทยชี้ตรงกัน</small></div></div>`).join('')}</div>`:'';
   const groups=ST.map(([nm,f])=>{const a=past.filter(f);return a.length?`<div class="kstg"><h3>${nm}</h3><div class="ktl">${a.filter(p=>!p.sens).map(evCard).join('')}</div>${sensList(a)}</div>`:''}).join('');
   const fc=PTS.filter(p=>p.topic=='child').sort((a,b)=>a.be0-b.be0)[0],fl=PTS.filter(p=>p.topic=='love').sort((a,b)=>a.be0-b.be0)[0];
   const note=fc&&fl&&fc.be0<fl.be0?dr(`<p>เรื่องลูก/ลูกศิษย์ขยับ (${E(yrTxt(fc))}) ก่อนเรื่องคู่ขยับ (${E(yrTxt(fl))}) · เป็นตัวชี้อ่อน ไม่ใช่การยืนยัน</p>`,'ลำดับเรื่องคู่-ลูก · ท่านพี่เลือกคำพูดเองก่อนทัก'):'';
