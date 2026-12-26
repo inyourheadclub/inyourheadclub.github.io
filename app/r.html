@@ -320,6 +320,17 @@ main:has(.v2){padding:8px 6px 40px!important}
 .v3 summary:before,.v3 details[open]>summary:before{content:none!important}
 .v3 .kdr .ev::before{display:none}.v3 .kdr .ev{margin:8px 0}
 .v3 .ny-g{color:#1E7A4C;font-weight:600}.v3 .ny-w{color:#9A5A06;font-weight:600}
+/* เนื้อลึก (ของเดิม): สไตล์เดิมทำไว้สำหรับเวที 1080px (.row คอลัมน์ซ้าย 400px) แต่กล่อง .v3 กว้างแค่ 680px → ใช้ผังคอลัมน์เดียวทุกขนาดจอ */
+.v3 .deep .intro{font-size:15px}
+.v3 .deep .row{grid-template-columns:minmax(0,1fr);gap:12px;padding:22px 0}
+.v3 .deep .row .k{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 16px}.v3 .deep .row .k h3{font-size:30px;flex:1 1 100%}
+.v3 .deep .sc b{font-size:44px}.v3 .deep .sc small{font-size:17px}.v3 .deep .hw{font-size:19px}.v3 .deep .bar{max-width:160px;flex:1 1 100%}.v3 .deep .bar i{height:10px}
+.v3 .deep .pt{font-size:17px;gap:10px;margin:8px 0}.v3 .deep .pt em{flex-basis:76px;font-size:14px;padding:3px 0;border-radius:9px}
+.v3 .deep .cb summary{font-size:17px;color:var(--r);padding:10px 0}.v3 .deep .it{font-size:16px}.v3 .deep .it small{font-size:14px}.v3 .deep .lvh{font-size:15px}.v3 .deep .more .sm{font-size:16px!important}
+.v3 .deep h2.ot{font-size:24px;margin-top:36px}.v3 .deep .blur{font-size:15px}.v3 .deep .ots{grid-template-columns:minmax(0,1fr);gap:12px}.v3 .deep .ots details{padding:4px 18px}.v3 .deep .ob{font-size:16px}.v3 .deep .ob .ch{font-size:16px;padding:4px 11px}
+.v3 .deep .pil b{font-size:30px}.v3 .deep .pil span{font-size:13px}.v3 .deep .sm{font-size:14px}.v3 .deep .ft{font-size:13px}
+.v3 .deep .more .lvh{display:block;background:none;border:0;border-radius:0;padding:0;margin:12px 0 2px;cursor:default}
+@media (max-width:420px){.v3 .deep .thc .lg:after{position:static;display:block;content:"ลัคนา"}}
 
 
 .thc{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(92px,auto);gap:0;border:3px solid #961C24;border-radius:12px;background:var(--t-surface);margin:10px 0;overflow:hidden}
@@ -504,7 +515,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1798300000";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1798300001";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
 <script type="text/plain" id="mainjs">const CARDV='1797667871';
 
