@@ -1,0 +1,25 @@
+<!doctype html><html lang=th><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta name=robots content="noindex,nofollow"><meta name=referrer content=no-referrer><title>คีย์แพดไลฟ์บอล</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&display=swap" rel=stylesheet>
+<style>body{font-family:'Mitr',sans-serif;margin:0;background:#111;color:#fff;text-align:center}.top{background:#961C24;padding:14px 16px;font-size:20px;font-weight:600;border-bottom:3px solid #FFD400}
+.w{max-width:420px;margin:0 auto;padding:48px 20px;line-height:1.7}button{font:inherit;font-size:17px;padding:14px 26px;border-radius:12px;border:0;background:#FFD400;color:#111;margin-top:20px}</style></head><body>
+<div class=top>คีย์แพดไลฟ์บอล</div>
+<div class=w><div id=msg>กำลังเชื่อมต่อคอม…</div><button id=again hidden onclick="go()">ลองใหม่</button></div>
+<script>
+const $=id=>document.getElementById(id);
+const un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+function say(t,retry){$('msg').textContent=t;$('again').hidden=!retry}
+let timer;
+async function go(){clearTimeout(timer);say('กำลังเชื่อมต่อคอม…');
+  const h=location.hash.slice(1);if(!h)return say('ลิงก์ไม่ครบ · เปิดจากข้อความที่ปักหมุดใน Telegram');
+  let url;
+  try{const d=await(await fetch('pad-data.json?t='+Date.now(),{cache:'no-store'})).json();
+    const key=await crypto.subtle.importKey('raw',un(h),'AES-GCM',false,['decrypt']);
+    url=new URL(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(d.iv)},key,un(d.ct))))}
+  catch(e){return say('เปิดไม่ได้ · ลิงก์ไม่ถูกต้อง หรือเน็ตหลุด',true)}
+  const probe=new Image(),fail=()=>{probe.onload=probe.onerror=null;say('ยังติดต่อคอมไม่ได้ (คอมปิดอยู่ หรือเพิ่งเปิด) · ลองใหม่ให้เองทุก 10 วิ',true);timer=setTimeout(go,10000)};
+  const wait=setTimeout(fail,8000);
+  probe.onload=()=>{clearTimeout(wait);location.replace(url.href)};probe.onerror=()=>{clearTimeout(wait);fail()};
+  probe.src=url.origin+'/logo.png?t='+Date.now()}
+addEventListener('pageshow',go);addEventListener('hashchange',go);
+</script></body></html>
