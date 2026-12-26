@@ -515,7 +515,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1798300002";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1798300003";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
 <script type="text/plain" id="mainjs">const CARDV='1797667871';
 
@@ -1023,7 +1023,7 @@ function ladCalc(){if(LAD_C)return LAD_C;
       const ls=[...new Set([1,2,11].map(lordOf))],swap=[];
       ls.forEach((a,i)=>ls.slice(i+1).forEach(b=>{if(sign(a)>=0&&sign(b)>=0&&LAD_RUL[LAD_SG[sign(a)]]==b&&LAD_RUL[LAD_SG[sign(b)]]==a)swap.push(a+' กับ '+b)}));
       out.M.th[2]=res(swap.length,`${swap[0]} สลับเรือนกัน`,'เจ้าเรือนตนุ กดุมภะ ลาภะ ไม่สลับเรือนกัน');
-      out.M.th[4]=jup([2,11],'กดุมภะ ลาภะ');
+      /* ขั้น 5 การเงินไทยซ่อนไว้ (26 ธ.ค. 69): ผ่านทุกดวงในช่วงนี้ แยกคนไม่ได้ คง U ไว้จนกว่าจะมีเกณฑ์ใหม่ */
       out.W.th[0]=occ(10,'กัมมะ');
       out.W.th[1]=lord(10,'กัมมะ');
       const g=[0,1,4].includes(li)?[['อาทิตย์','จันทร์','อังคาร','พฤหัสบดี'],10]:[2,5,6,8,10].includes(li)?[['อาทิตย์','พฤหัสบดี','เสาร์'],1]:[3,9,11].includes(li)?[['จันทร์','พุธ','พฤหัสบดี','ศุกร์'],4]:[['อังคาร','ราหู'],7];
