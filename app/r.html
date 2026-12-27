@@ -515,7 +515,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1798300003";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1798300004";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
 <script type="text/plain" id="mainjs">const CARDV='1797667871';
 
@@ -525,7 +525,7 @@ const P=new URLSearchParams(location.search);
 const TN=n=>String(n).replace(/\d/g,d=>'๐๑๒๓๔๕๖๗๘๙'[d]);
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TABS=[['wz','WZ'],['ov','ภาพรวม'],['dir','ทิศทาง'],['day','ฤกษ์ยาม'],['card','เปิดไพ่ 3 ใบ']];   // 17 ธ.ค. 69: ดวงจีน/ดวงไทย/แผนที่นำทาง ย้ายเข้ากล่องในภาพรวม (ฟังก์ชันเดิมยังอยู่)
-let tab=P.get('tab')||'wz', picks=(P.get('cards')||'').split(/[ ,]+/).map(Number).filter(n=>n>=1&&n<=67).slice(0,3).map(n=>n-1), cerr='';
+let tab=P.get('tab')||'ov', picks=(P.get('cards')||'').split(/[ ,]+/).map(Number).filter(n=>n>=1&&n<=67).slice(0,3).map(n=>n-1), cerr='';
 if(new Set(picks).size<picks.length)picks=[];
 const TOP=D.topics, M=D.meta;
 const cls=s=>s>=3.5?'g':s<=2.5?'o':'m';
@@ -1465,6 +1465,8 @@ function faces(){document.querySelectorAll('.face').forEach(el=>{if(el.firstChil
 
 let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;small=false;draw()});if(P.get('hide')=='1')hideT=true;
 draw();
+/* เปิดหน้ามาให้เห็นบันไดดวงเลย (27 ธ.ค. 69) · ลิงก์ที่ระบุแท็บ/พิมพ์ ไม่เลื่อน */
+if(!P.get('tab')&&!P.get('print')&&!P.get('all')){const L=document.getElementById('lad'),d=L&&L.closest('details');if(d){d.open=true;d.scrollIntoView()}}
 if(P.get('h'))setTimeout(()=>document.body.setAttribute('data-h',document.documentElement.scrollHeight),600);
 </script>
 <script>function pickSelf(me,rows){let c=rows.filter(x=>me.birth_date&&x.birth_date===me.birth_date);if(c.length>1&&me.birth_time)c=c.filter(x=>x.birth_time===me.birth_time);return c.length===1?c[0].id:null}</script>

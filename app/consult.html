@@ -49,11 +49,14 @@ function rowsHtml() {
   var h = LIST.length ? "" : '<p class="mute">ยังไม่มีใครในรายการ</p>';
   LIST.forEach(function (p) {
     var st = !p.consent_at ? ["warn", "รอเจ้าตัวกรอก/ยินยอม"] : p.status === "done" ? ["ok", "พร้อม"] : p.status === "err" ? ["bad", "คำนวณไม่ได้"] : ["warn", "กำลังคำนวณ"];
-    h += '<div class="tier tap" data-id="' + p.id + '" style="cursor:pointer"><b>' + E(p.name) + "</b>" + (p.is_test ? ' <span class="test">🧪</span>' : "") + ' <span class="pill ' + st[0] + '">' + st[1] + "</span><br><small>ลบเองวันที่ " + dtf(p.purge_at) + "</small></div>";
+    h += '<div class="tier tap" data-id="' + p.id + '" style="cursor:pointer"><b>' + E(p.name) + "</b>" + (p.is_test ? ' <span class="test">🧪</span>' : "") + ' <span class="pill ' + st[0] + '">' + st[1] + "</span> <button type=\"button\" class=\"ghost sm\" data-mng=\"" + p.id + "\" style=\"float:right\">จัดการ</button><br><small>ลบเองวันที่ " + dtf(p.purge_at) + "</small></div>";
   });
   return h;
 }
-function bindRows() { document.querySelectorAll("[data-id]").forEach(function (b) { b.onclick = function () { openPerson(b.dataset.id); }; }); }
+function bindRows() { document.querySelectorAll("[data-id]").forEach(function (b) { b.onclick = function () { goPerson(b.dataset.id); }; });
+  document.querySelectorAll("[data-mng]").forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); openPerson(b.dataset.mng); }; }); }
+/* แตะชื่อ = เข้าหน้าผลดวงใหม่เลย (27 ธ.ค. 69) · ยังคำนวณไม่เสร็จ/รอยินยอม = หน้าจัดการเหมือนเดิม */
+function goPerson(id) { var p = LIST.filter(function (x) { return x.id === id; })[0]; if (p && p.consent_at && p.status === "done") location.href = "r.html?id=" + id; else openPerson(id); }
 /* รีเฟรชรายชื่อเองทุก 4 วิ ขณะมีคนที่ยังคำนวณอยู่ (ไม่ล้างฟอร์มที่กำลังกรอก) */
 var POLL = null;
 function startPoll() {
@@ -81,7 +84,7 @@ async function addBox() {
       var n = $("an").value.trim(), d = $("ad").value, t = $("at").value;
       if (!n || !d) return say("กรอกชื่อและวันเกิดก่อน", "err"); if (!$("ag").value) return say("เลือกเพศก่อน (ใช้คำนวณทิศ/กัวจีน)", "err"); if (!$("ac").checked) return say("ต้องติ๊กว่าเจ้าตัวยินยอมก่อน", "err");
       var g = $("ag").value, same = SEL || LIST.filter(function (x) { return x.birth_date && x.name.trim().toLowerCase() === n.toLowerCase() && String(x.birth_date).slice(0, 10) === d && String(x.birth_time || "").slice(0, 5) === t && (x.gender || "m") === g; })[0];
-      if (same && String(same.birth_date).slice(0, 10) === d && String(same.birth_time || "").slice(0, 5) === t && (same.gender || "m") === g) { MODE = null; await openPerson(same.id); say("ใช้ผลเดิมของคนนี้ (ไม่ต้องคำนวณใหม่)", "ok"); return; }
+      if (same && String(same.birth_date).slice(0, 10) === d && String(same.birth_time || "").slice(0, 5) === t && (same.gender || "m") === g) { MODE = null; await goPerson(same.id); say("ใช้ผลเดิมของคนนี้ (ไม่ต้องคำนวณใหม่)", "ok"); return; }
       if (same) { try { var up0 = { name: n, birth_date: d, birth_time: t || null, know_time: !!t, gender: g, status: "new", data: null }; await BP.send(function () { return sb.upd("consult_person", "id=eq." + same.id, Object.assign({ birth_place: BP.read("bp") }, up0)); }, function () { return sb.upd("consult_person", "id=eq." + same.id, up0); }); MODE = null; await loadList(); drawList(); say("แก้วันเวลาเกิดแล้ว · กำลังคำนวณใหม่ (หน้านี้อัปเดตเอง)", "ok"); } catch (e) { say(e.message, "err"); } return; }
       try { var in0 = { name: n, birth_date: d, birth_time: t || null, know_time: !!t, gender: $("ag").value, consent_at: new Date().toISOString(), consent_by: "present_verbal" }; await BP.send(function () { return sb.ins("consult_person", Object.assign({ birth_place: BP.read("bp") }, in0)); }, function () { return sb.ins("consult_person", in0); }); MODE = null; await loadList(); drawList(); say("เพิ่มแล้ว · กำลังคำนวณ (หน้านี้อัปเดตเอง ปกติไม่เกิน 2 นาที)", "ok"); } catch (e) { say(e.message, "err"); }
     };
@@ -116,19 +119,19 @@ async function addBox() {
 async function openPerson(id) {
   P = (await sb.q("consult_person", "id=eq." + id))[0]; if (!P) return;
   if (!P.steps_open) P.steps_open = {};
-  TAB = P.steps_open.order === "duang" ? "duang" : "biz";
+  TAB = "biz";   // แท็บดวงแบบเก่าเลิกใช้ (27 ธ.ค. 69) · ดูดวงที่ r.html
   drawPerson();
 }
 function so(k) { return Math.max(1, Math.min(ST[k].length, +(P.steps_open && P.steps_open[k]) || 1)); }
 async function saveOpen() { try { await sb.upd("consult_person", "id=eq." + P.id, { steps_open: P.steps_open }); } catch (e) { say(e.message, "err"); } }
 function drawPerson() {
-  var first = P.steps_open.order === "duang" ? "duang" : "biz", tabs = first === "duang" ? [["duang", "ดวง"], ["biz", "ธุรกิจ"], ["win", "จุดชนะ"]] : [["biz", "ธุรกิจ"], ["duang", "ดวง"], ["win", "จุดชนะ"]];
+  var tabs = [["biz", "ธุรกิจ"], ["win", "จุดชนะ"]];
   var h = '<div id="gm"></div><button class="ghost sm" id="bk">← กลับรายชื่อ</button><div class="card" style="margin-top:10px"><h2>' + E(P.name) + (P.is_test ? ' <span class="test">🧪</span>' : "") + "</h2><small>เกิด " + dtf(P.birth_date) + (P.birth_time ? " เวลา " + E(String(P.birth_time).slice(0, 5)) : " (ไม่ทราบเวลา)") + " · ยินยอม: " + E({ present_verbal: "ต่อหน้า", self_link: "ผ่านลิงก์", member_slot: "ช่องดวงสมาชิก" }[P.consent_by] || "-") + " · ลบเองวันที่ " + dtf(P.purge_at) + "</small>" +
-    '<div class="row" style="margin-top:8px"><a class="btn sm" href="r.html?id=' + P.id + '">เปิดหน้าผลดวงใหม่</a><a class="btn ghost sm" href="p.html?id=' + P.id + '">เปิดหน้าคน (ทดลอง · สำรอง)</a><button class="ghost sm" id="sw">สวิตช์: ' + (first === "biz" ? "ธุรกิจก่อน → เปลี่ยนเป็นดวงก่อน" : "ดวงก่อน → เปลี่ยนเป็นธุรกิจก่อน") + '</button><button class="ghost sm" id="dl" style="color:var(--bad);border-color:var(--bad)">ลบคนนี้ทันที</button></div></div>';
+    '<div class="row" style="margin-top:8px"><a class="btn sm" href="r.html?id=' + P.id + '">เปิดหน้าผลดวงใหม่</a><button class="ghost sm" id="rc">คำนวณดวงใหม่</button><button class="ghost sm" id="dl" style="color:var(--bad);border-color:var(--bad)">ลบคนนี้ทันที</button></div></div>';
   h += '<div class="tabs">' + tabs.map(function (t) { return '<button class="' + (TAB === t[0] ? "on" : "") + '" data-tab="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '</div>' + DISC + '<div id="pane"></div>';
   app.innerHTML = h;
   $("bk").onclick = async function () { await loadList(); drawList(); };
-  $("sw").onclick = async function () { P.steps_open.order = first === "biz" ? "duang" : "biz"; await saveOpen(); TAB = P.steps_open.order; drawPerson(); };
+  $("rc").onclick = async function () { try { await sb.upd("consult_person", "id=eq." + P.id, { status: "new" }); say("สั่งคำนวณใหม่แล้ว · รอราว 2 นาที", "ok"); } catch (e) { say(e.message, "err"); } };
   $("dl").onclick = async function () { if (!confirm("ลบ " + P.name + " ถาวร? กู้คืนไม่ได้")) return; try { await sb.del("consult_person", "id=eq." + P.id); await loadList(); drawList(); } catch (e) { say(e.message, "err"); } };
   document.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { TAB = b.dataset.tab; drawPerson(); }; });
   ({ duang: paneDuang, biz: paneBiz, win: paneWin })[TAB]();
