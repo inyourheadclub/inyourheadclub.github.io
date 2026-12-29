@@ -31,7 +31,7 @@ function form() {
     '<label>เวลาเกิด (ไม่ทราบเว้นว่างได้)</label><input type="time" id="bt">' +
     '<label>เพศ (ใช้คำนวณดวง · ต้องเลือก)</label><div style="display:flex;gap:18px;margin:2px 0 8px"><label class="chk"><input type="radio" name="gd" value="m"><span>ชาย</span></label><label class="chk"><input type="radio" name="gd" value="f"><span>หญิง</span></label></div>' +
     '<label class="chk"><input type="checkbox" id="pd"><span>ยินยอมให้เก็บวัน-เวลาเกิดและเพศของฉันเพื่อทำใบดวงนี้ · เก็บไม่เกิน 30 วัน · กดลบได้ทุกเมื่อ</span></label>' +
-    (LIVE ? '<label class="chk"><input type="checkbox" id="lv"><span>ยินดีให้อ่านดวงในไลฟ์ โดยเรียกชื่อเล่นของฉัน (ถ้าถูกสุ่ม ไม่ต้องอยู่ดูสดก็ได้)</span></label>' : "") +
+    (LIVE ? '<label class="chk"><input type="checkbox" id="lv"><span>ยินดีให้ใช้ข้อมูลเกิดอ่านดวงในไลฟ์สาธารณะ (รวมคลิปย้อนหลัง) · บนจอเห็นชื่อเล่นและผลดวง (รวมผังดวงที่คำนวณจากวันเกิด) ไม่แสดงวันเกิด เวลาเกิด หรืออายุ · ถ้าถูกสุ่ม ไม่ต้องอยู่ดูสดก็ได้</span></label>' : "") +
     '<button class="full" id="go">' + (LIVE ? "ส่งวันเกิด รับใบดวง + เลขคิว" : "ดูใบดวงฟรี") + '</button><div id="fm"></div></div>';
   $("go").onclick = async function () {
     var bd = $("bd").value; if (!bd) return say("err", "ใส่วันเกิดก่อน"); var gd = document.querySelector('input[name="gd"]:checked'); if (!gd) return say("err", "เลือกเพศก่อน (ชาย/หญิง)"); if (!$("pd").checked) return say("err", "ต้องติ๊กยินยอมก่อน");
