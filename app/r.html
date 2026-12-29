@@ -515,12 +515,12 @@ main:has(.v2){padding:8px 6px 40px!important}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1798300004";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1798586219";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
 <script type="text/plain" id="mainjs">const CARDV='1797667871';
 
 const D=window.__D;
-(function hideWip(o){for(const k in o){const v=o[k];if(typeof v=='string')o[k]=v.replace(/ ?\(ชั้นทดลอง\)/g,'');else if(v&&typeof v=='object'){hideWip(v);if(Array.isArray(v))for(let i=v.length-1;i>=0;i--)if(v[i]==='ยังไม่มีฐานเตือนในหัวข้อนี้')v.splice(i,1);if(v.avoid==='ยังไม่มีฐานเตือนในหัวข้อนี้')v.avoid=''}}})(D);
+(function hideWip(o){for(const k in o){const v=o[k];if(typeof v=='string')o[k]=v.replace(/ ?\(ชั้นทดลอง\)/g,'').replace(/ทดลอง: /g,'').replace(/ตามโน้ตท่านพี่/g,'');else if(v&&typeof v=='object'){hideWip(v);if(Array.isArray(v))for(let i=v.length-1;i>=0;i--)if(v[i]==='ยังไม่มีฐานเตือนในหัวข้อนี้')v.splice(i,1);if(v.avoid==='ยังไม่มีฐานเตือนในหัวข้อนี้')v.avoid=''}}})(D);
 const P=new URLSearchParams(location.search);
 const TN=n=>String(n).replace(/\d/g,d=>'๐๑๒๓๔๕๖๗๘๙'[d]);
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -559,7 +559,7 @@ function clarity(dirs){
 function item(i){return `<div class="it"><i class="${i.tone=='+'?'p':i.tone=='-'?'n':'z'}"></i><div>${E(i.t)}<small>${E(i.so)}</small></div></div>`}
 function rowHtml(name,score,head,ans,doTx,avTx,moreHtml,ansRaw){
   return `<div class="row ${cls(score)}"><div class="k"><h3>${E(name)}</h3><div class="sc"><b>${score}</b><small>/ 5</small></div>${bar(score)}<div class="hw">${E(head)}</div></div>
-<div class="v">${ansRaw?ansRaw:(ans?`<p class="ans">${E(ans)}</p>`:'')}<div class="pt do"><em>ควรทำ</em><span>${E(doTx)}</span></div>${avTx?`<div class="pt av"><em>ระวัง</em><span>${E(avTx)}</span></div>`:''}
+<div class="v">${ansRaw?ansRaw:(ans?`<p class="ans">${E(ans)}</p>`:'')}${doTx&&doTx!='—'?`<div class="pt do"><em>ควรทำ</em><span>${E(doTx)}</span></div>`:''}${avTx?`<div class="pt av"><em>ระวัง</em><span>${E(avTx)}</span></div>`:''}
 ${moreHtml?`<details><summary>รายละเอียด</summary><div class="more">${moreHtml}</div></details>`:''}</div></div>`}
 function blk(t,body){return `<details><summary>${t}</summary><div class="ob">${body}</div></details>`}
 const chips=(a,c='')=>a.map(x=>`<span class="ch ${c}">${E(x)}</span>`).join('');
@@ -628,8 +628,8 @@ function ov3(){
     else if(t1=='+'&&t3=='-')Dd='เริ่มดีแต่ใบสรุปเตือน อย่าประมาท';
     else if(t1=='-'&&t3=='+')Dd='ตอนนี้ติดขัดแต่ปลายทางคลี่คลาย อดทนอีกนิด';
   }
-  const head=q?(qHide?'คำถาม: <i>คำถามส่วนตัว (ซ่อนไว้บนจอ)</i>':`คำถาม: “${E(q)}”<small>${tk?'ตรวจพบหมวด'+CATN[tk]:d.cat=='family'?'เรื่องครอบครัว (ยังไม่มีคำแปลหมวดนี้ ตอบเป็นภาพรวม)':'ตรวจหมวดไม่ได้ ตอบเป็นภาพรวม'}</small>`):'ภาพรวมทั่วไป ใช้ได้ทุกเรื่อง';
-  return `<div class="ov3"><h3>ภาพรวมไพ่ ๓ ใบ <i class="dr">ทดลอง · ประกอบจากความหมายไพ่</i></h3><div class="q">${head}</div><p>${[A,B,C].map(E).join(' · ')}</p>${Dd?`<div class="dd">${E(Dd)}</div>`:''}</div>`;
+  const head=q?(qHide?'คำถาม: <i>คำถามส่วนตัว (ซ่อนไว้บนจอ)</i>':`คำถาม: “${E(q)}”<small>${tk?'ตรวจพบหมวด'+CATN[tk]:d.cat=='family'?'เรื่องครอบครัว · ตอบเป็นภาพรวม':'ตอบเป็นภาพรวม'}</small>`):'ภาพรวมทั่วไป ใช้ได้ทุกเรื่อง';
+  return `<div class="ov3"><h3>ภาพรวมไพ่ ๓ ใบ</h3><div class="q">${head}</div><p>${[A,B,C].map(E).join(' · ')}</p>${Dd?`<div class="dd">${E(Dd)}</div>`:''}</div>`;
 }
 
 function tCard(){
@@ -644,13 +644,12 @@ function tCard(){
   h+=TOP.map(t=>{const r=tri(t.id);
     const more=r.story.map((s,i)=>`<div class="it"><i class="${i<3?(r.cs[i].tl=='+'?'p':r.cs[i].tl=='-'?'n':'z'):'p'}"></i><div>${E(s)}</div></div>`).join('')+`<div class="lvh">คะแนนรายใบ (หมวด${E(t.name)})</div>`+r.cs.map(c=>`<div class="it"><i class="${c.tl=='+'?'p':c.tl=='-'?'n':'z'}"></i><div>${E(c.name)}<small>${c.s5}/5 · ${c.tl=='+'?'ดี':c.tl=='-'?'ระวัง':'กลาง'}</small></div></div>`).join('');
     const R=D.read||{},ids=r.cs.map(c=>c.id),has=c=>R[c.id]&&R[c.id][t.id];
-    const pos=r.cs.map((c,k)=>`<div class="pt pos"><em>${['ใบ ๑','ใบ ๒','ใบ ๓'][k]}</em><span><b>${E(c.name)}</b> · ${has(c)?E(R[c.id][t.id])+' <i class="dr">ร่าง รอตรวจ</i>':E(c.key)+' <i style="color:#9A958F;font-size:.8em">(ใบนี้ยังไม่มีคำแปลรายหมวด)</i>'}</span></div>`).join('');
+    const pos=r.cs.map((c,k)=>`<div class="pt pos"><em>${['ใบ ๑','ใบ ๒','ใบ ๓'][k]}</em><span><b>${E(c.name)}</b> · ${has(c)?E(R[c.id][t.id]):E(c.key)}</span></div>`).join('');
     const c3=r.cs[2],c2=r.cs[1],R3=R[c3.id]||{};
-    const doTx=(R3.do&&R3.do[t.id])||'ยังไม่มีคำแนะนำรายหมวดสำหรับไพ่ชุดนี้ ให้ดูความหมายใบ ๓: '+c3.key;
-    const av=(R3.av&&R3.av[t.id])||(r.low.tl=='-'?`${r.low.name}: ${r.low.key}`:'ไม่มีใบเตือนในหัวข้อนี้');
+    const doTx=(R3.do&&R3.do[t.id])||'';
+    const av=(R3.av&&R3.av[t.id])||(r.low.tl=='-'?`${r.low.name}: ${r.low.key}`:'');
     return rowHtml(t.name,r.score,word(r.score),'',doTx,av,more,pos)}).join('');
   h+=`<h2 class="ot">เปลี่ยนไพ่</h2><p class="blur">กดเลขใหม่ หรือกด “จับใหม่” ด้านบน</p>`+gridHtml;
-  h+=`<div class="ft" style="margin-top:0">คำแปลรายหมวดของไพ่ทั้ง 67 ใบ (268 บรรทัด) เสี่ยวเอ้อร่างจากความหมายไพ่ + คะแนนรายหมวดของระบบ ผ่านตัวเช็กโทนกับคะแนนแล้ว · ติดป้าย “ร่าง รอตรวจ” ทุกบรรทัด รอท่านพี่ตรวจ</div>`;
   return h+foot('ไพ่พรหมญาณ 67 ใบ · ไพ่สับใหม่ทุกรอบด้วยตัวสุ่มของเบราว์เซอร์');
 }
 /* ---------- ไทม์ไลน์ทั้งชีวิต (ชั้นเต็มจอ) ---------- */
@@ -813,7 +812,7 @@ function evCard(p){
   return `<details class="ev"><summary><span class="yr">${E(yrTxt(p))}<small>อายุ ${p.age0}${p.age1>p.age0?'–'+p.age1:''}</small></span><span class="tt"><b>${E(p.name)}</b><span class="mt">${lb(p.clarity)}<span class="ktg">${E(basisTag(p))}</span></span></span></summary>
   <div class="evb">${p.tak?`<p class="tak">“${E(p.tak)}”</p>`:''}<p class="src">${p.cn?`<span class="ktg">จีน</span> ${E(p.cn)}<br>`:''}${p.th?`<span class="ktg">ไทย</span> ${E(p.th)}`:''}</p></div></details>`}
 function sensList(arr,why){const a=arr.filter(p=>p.sens);if(!a.length)return '';
-  return dr(a.map(evCard).join(''),why||'เรื่องอ่อนไหว · ท่านพี่เลือกคำพูดเองก่อนทักลูกค้า (คำทักในกรอบเป็นร่างเท่านั้น)')}
+  return dr(a.map(evCard).join(''),why||'เรื่องอ่อนไหว')}
 const card=(title,gist,body,open)=>`<details class="kcd"${open?' open':''}><summary><span class="cs"><b>${title}</b><span>${gist}</span></span><i class="chv"></i></summary><div class="cb">${body}</div></details>`;
 function gist1(s){s=String(s||'').split(' · ')[0].replace(/^#\d\s*/,'');return E(s.length>46?s.slice(0,44)+'…':s)}
 
@@ -863,7 +862,7 @@ function lv3(){const past=PTS.filter(p=>p.be0<=NOW);
   const hero=wow.length?`<div class="hero"><b>ดวงแอบกระซิบ</b>${wow.map(p=>`<div class="kit"><span class="ktg">${E(p.be0)}</span><div>${E(p.tak||p.name)}<small>${E(p.name)} · จีน+ไทยชี้ตรงกัน</small></div></div>`).join('')}</div>`:'';
   const groups=ST.map(([nm,f])=>{const a=past.filter(f);return a.length?`<div class="kstg"><h3>${nm}</h3><div class="ktl">${a.filter(p=>!p.sens).map(evCard).join('')}</div>${sensList(a)}</div>`:''}).join('');
   const fc=PTS.filter(p=>p.topic=='child').sort((a,b)=>a.be0-b.be0)[0],fl=PTS.filter(p=>p.topic=='love').sort((a,b)=>a.be0-b.be0)[0];
-  const note=fc&&fl&&fc.be0<fl.be0?dr(`<p>เรื่องลูก/ลูกศิษย์ขยับ (${E(yrTxt(fc))}) ก่อนเรื่องคู่ขยับ (${E(yrTxt(fl))}) · เป็นตัวชี้อ่อน ไม่ใช่การยืนยัน</p>`,'ลำดับเรื่องคู่-ลูก · ท่านพี่เลือกคำพูดเองก่อนทัก'):'';
+  const note=fc&&fl&&fc.be0<fl.be0?dr(`<p>เรื่องลูก/ลูกศิษย์ขยับ (${E(yrTxt(fc))}) ก่อนเรื่องคู่ขยับ (${E(yrTxt(fl))}) · เป็นตัวชี้อ่อน ไม่ใช่การยืนยัน</p>`,'ลำดับเรื่องคู่-ลูก'):'';
   const nc=(D.life.not_computable||[]).length?card('เรื่องที่เครื่องบอกไม่ได้','เพื่อไม่ให้ทักผิด',(D.life.not_computable||[]).map(x=>`<div class="kit"><span class="ktg">ไม่ได้</span><div><b>${E(x.item)}</b><small>${E(x.why)}</small></div></div>`).join('')):'';
   return `<p class="lead">เหตุการณ์ตั้งแต่เกิดถึง <b>พ.ศ. ${NOW}</b> ที่สูตรปีจร · วัยจร · ดาวจรไทย ชี้ ใช้ทักให้เจ้าตัวตรวจกับชีวิตจริง</p>${hero}${groups}${note}${nc}`}
 
@@ -1216,9 +1215,9 @@ const MTH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.
 const dcls=r=>r.label.startsWith('ตรง 3 ศาสตร์')?'g1':({'ชัดมาก':'g1','ชัด':'g1','ค่อนข้างชัด':'g2','ขัด · เปิดไพ่':'a1','ระวัง':'a1','เลี่ยง':'r1','เลี่ยงงานมงคล':'r1'}[r.label]||'n0');
 
 function dayDetail(pr){if(!pr)return `<p class="mid" style="text-align:center">แตะวันที่เพื่อดูเหตุผล</p>`;
-  const wat=pr.wat=='ok'?'ฤกษ์พรหมประสิทธิ์ (วัดท่าซุง)':pr.wat=='no'?'วันห้ามของวัด':(pr.wat_open?'ไม่ใช่วันฤกษ์/ห้ามของวัด':'ยังไม่มีปฏิทินวัดของปีนี้');
+  const wat=pr.wat=='ok'?'ฤกษ์พรหมประสิทธิ์ (วัดท่าซุง)':pr.wat=='no'?'วันห้ามของวัด':(pr.wat_open?'ไม่ใช่วันฤกษ์/ห้ามของวัด':'');
   const pk=pr;return `<div class="cd2"><h3>${E(fmtD(pr.d))} ${lb(pr.label)}</h3>
-  <div class="kit"><span class="ktg">วัด</span><div>${E(wat)}</div></div>
+  ${wat?`<div class="kit"><span class="ktg">วัด</span><div>${E(wat)}</div></div>`:''}
   <div class="kit"><span class="ktg">ไทย</span><div>${E(pr.th)}<small>${E((pr.tn||[]).join(' · '))}</small></div></div>
   <div class="kit"><span class="ktg">จีน</span><div>${E(pr.ct)} · เจ้าวัน ${E(pr.off)} (${E(pr.gz)})<small>${E((pr.ok||[]).concat((pr.bad||[]).map(x=>'⚠ '+x)).join(' · '))}</small></div></div>
   ${dayAct=='any'&&pk.yam?yamBox(pk):''}${dayAct=='any'&&pr.hours&&pr.hours.length?`<h4>ชั่วยามจีนของวันนี้</h4><div class="hrs">${pr.hours.map(h=>`<div class="${h.s=='ดี'?'ok':h.s=='ชน'?'bd':''}">${h.z}<br><small>${h.t}</small><br>${h.s}</div>`).join('')}</div>`:''}</div>`}
@@ -1273,7 +1272,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-lv],
   else if(a.today){const n=new Date();calY=n.getFullYear();calM=n.getMonth();dayPick=todayISO();calMode='m'}
   else if(a.ask){askBox=a.ask}else if(a.askx){askBox=null}
   else if(a.asks){const q=document.getElementById('aq').value.trim(),m=document.getElementById('am');if(!q){m.textContent='พิมพ์เรื่องที่อยากถามก่อน';return}
-    try{await sb.ins('special_request',{person_id:(window.__PERSON||{}).id||null,kind:askBox,topic:q,want_date:document.getElementById('ad').value||null});askBox=null;alert_=null}catch(er){m.textContent='ส่งไม่ได้ในหน้านี้ (ต้นแบบ/ยังไม่ได้สร้างตาราง) · '+String(er.message||er).slice(0,60);return}}
+    try{await sb.ins('special_request',{person_id:(window.__PERSON||{}).id||null,kind:askBox,topic:q,want_date:document.getElementById('ad').value||null});askBox=null;alert_=null}catch(er){m.textContent='ส่งไม่ได้ในหน้านี้ · '+String(er.message||er).slice(0,60);return}}
   else if(a.print=='1'){const old=document.title;document.title='ใบดวง-'+M.nick;printAll=true;tab='ov';draw();openAll();setTimeout(()=>{print();printAll=false;document.title=old;draw()},300);return}
   else if(a.print=='2'){exportImg(t);return}
   draw()});
@@ -1294,7 +1293,8 @@ function draw(){
 function draw0(){
   document.body.classList.toggle('ph',innerHeight<520||P.get('ph')=='1');
   document.getElementById('who').innerHTML=`<b>คุณ${E(M.nick)}</b><span>${E(M.born)} · ${hideT?'เวลา ••.••':(M.know_time?E(M.tob)+' น.':'ไม่ทราบเวลาเกิด')} · ${E(M.sex)}${ageTxt()} · ปี${E(M.zodiac)}${yearPil()} · ${E(M.dm)}</span><button class="chip tgt" style="font-size:16px;padding:2px 14px;margin-top:6px">${hideT?'<svg width="1.15em" height="1.15em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-.2em;margin-right:5px"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>แสดงเวลา':'<svg width="1.15em" height="1.15em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-.2em;margin-right:5px"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>ซ่อนเวลา'}</button>`;
-  document.getElementById('tabs').innerHTML=TABS.map(([k,n])=>`<button data-t="${k}" class="${k==tab?'on':''}">${n}</button>`).join('');
+  const shown=TABS.filter(([k])=>!(k=='ov'&&!G)&&!(k=='day'&&!(DY&&DY.birth)));if(!shown.some(([k])=>k==tab)&&TABS.some(([k])=>k==tab))tab='card';
+  document.getElementById('tabs').innerHTML=shown.map(([k,n])=>`<button data-t="${k}" class="${k==tab?'on':''}">${n}</button>`).join('');
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw();scrollTo(0,0)});
   const stage=tab=='wz';
   document.getElementById('main').innerHTML={wz:tWZ,ov:tLV,dir:tDir,day:tDay,cn:tCN,th:tTH,card:tCard,sum:tSum}[tab]();
@@ -1329,7 +1329,7 @@ function askSec(t,x){if(!x)return '';const l=LVN[x.level]||['','m'];
   return `<div class="as ${l[1]}"><h5>${t} · ${E(x.level_name||l[0])}</h5>${E(x.angle||x.text||'')}${(x.items||[]).slice(0,3).map(i=>`<div class="sm2">• ${E(i.t)}${i.so?' — '+E(i.so):''}</div>`).join('')}</div>`}
 function askCard(a){const r=askAns[a.id];
   let b=`<div class="qq">${a.hide?'<i>คำถามส่วนตัว</i>':E(a.q)}<small>${new Date(a.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}${a.cards?' · ใช้ไพ่ '+a.cards.length+' ใบที่เปิดไว้':''}</small></div>`;
-  if(!r)b+=`<div class="as m"><h5>รอเครื่องตอบ…</h5>บันทึกคำถามแล้ว · ถ้ารอนานแปลว่าเครื่องตอบยังไม่เปิด (ต่อหลังไลฟ์)</div>`;
+  if(!r)b+=`<div class="as m"><h5>รอเครื่องตอบ…</h5>บันทึกคำถามแล้ว</div>`;
   else if(r.err)b+=`<div class="as o"><h5>ตอบไม่ได้</h5>${E(r.err)}</div>`;
   else{b+=(r.sensitive?`<div class="wt">⚠ เรื่องสุขภาพ/ชีวิต: ไม่ฟันธง ไม่บอกอายุขัย ให้ยึดคำแนะนำแพทย์เป็นหลัก</div>`:'')+askSec('ดวงจีน',r.cn)+askSec('ดวงไทย',r.th)+askSec('สรุปรวม',r.sum)+((r.warnings||[]).map(w=>`<div class="wt">⚠ ${E(w.name||'')} ${E(w.so||w.text||'')}</div>`).join(''))}
   return `<div class="qa">${b}</div>`}
