@@ -1488,6 +1488,9 @@ if(P.get('h'))setTimeout(()=>document.body.setAttribute('data-h',document.docume
   if(!row)return say('ไม่พบคนนี้ (อาจถูกลบแล้ว) <br><a href="consult.html">กลับหน้าคอนซัลต์</a>');
   if(!row.r||row.r.err||!row.r.meta)return say((row.r&&row.r.err?'คำนวณไม่ได้: '+row.r.err:(row.err?'คำนวณไม่ได้: '+row.err:'ระบบกำลังคำนวณหน้าผลดวงของ '+row.name+' (ราว 2 นาที)'))+'<br><button class="btn" onclick="location.reload()">รีเฟรช</button> <a href="consult.html">กลับ</a>');
   let sh;try{sh=await (await fetch('data/r_shared.json?v='+Date.now())).json()}catch(e){return say('โหลดไพ่ไม่ได้ (data/r_shared.json)')}
+  /* คำแปลไพ่รายด้านยังเป็นร่าง: แสดงเฉพาะรหัสไพ่ที่อยู่ใน data/r_checked.json ช่อง ok (อ่านไฟล์ไม่ได้ = ซ่อนหมด) */
+  let ok=[];try{ok=(await (await fetch('data/r_checked.json?v='+Date.now())).json()).ok.map(String)}catch(e){}
+  sh.read=Object.fromEntries(sh.deck.filter(c=>ok.includes(c.id)&&(sh.read||{})[c.id]).map(c=>[c.id,sh.read[c.id]]));
   window.__PERSON={id:row.id,name:row.name,biz:row.biz||{}};
   window.__D=Object.assign({},row.r,sh);window.__D.life.not_computable=sh.not_computable;
   document.title='ผลดวง · '+row.name;
