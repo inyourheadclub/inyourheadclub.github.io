@@ -21,6 +21,9 @@ button,.btn{display:block;width:100%;font:inherit;font-size:17px;font-weight:600
 .err{color:#961C24;font-size:14px;min-height:20px;margin-top:8px}
 .mute{color:#6E6E73;font-weight:300;font-size:13px}
 #img{width:100%;border-radius:14px;border:1px solid #E6E3DF;display:block}
+.live{border:2px solid #961C24;border-radius:14px;padding:4px 12px 12px;margin-top:14px;background:#FFF0F0}.live b{font-weight:600}.live small{display:block;font-size:13px;color:#4A4A4F;line-height:1.55;margin:6px 0 0 32px}
+.q-no{text-align:center;border:2px solid #961C24}.q-no strong{display:block;font-size:44px;line-height:1.15;color:#961C24}
+.btn.line{background:#06C755;border-color:#06C755}
 ul{margin:4px 0;padding-left:20px;line-height:1.65}
 </style></head><body>
 <header><h1>เก่งและเฮงได้</h1><p>ดวงจีน ดวงไทย + แบบทดสอบ 20 ข้อ · In Your Head</p></header>
@@ -36,11 +39,23 @@ var Q = [['E','ฉันมักเป็นคนสร้างสีสั�
 ['E','ฉันชอบอยู่เงียบๆ เบื้องหลัง',1],['A','จริงๆ แล้วฉันไม่ค่อยสนใจคนอื่นเท่าไร',1],['C','ฉันมักทำอะไรเละหรือพลาดบ่อย',1],['N','ฉันไม่ค่อยรู้สึกหดหู่',1],['O','ฉันเป็นคนจินตนาการไม่เก่ง',1]];
 var OPS = ['ไม่ใช่ฉันเลย','ไม่ค่อยใช่','กลางๆ','ค่อนข้างใช่','ใช่ฉันเลย'], ORDER = ['O','C','E','A','N'];
 var EL = {O:['ธาตุไม้','นักสร้างสรรค์','เปิดรับสิ่งใหม่ มองเห็นโอกาสที่คนอื่นมองข้าม'],C:['ธาตุทอง','นักวางระบบ','วางแผนเป็น ทำตามที่พูด คนไว้ใจให้ดูแลระบบ'],E:['ธาตุไฟ','นักบุกเบิก','ได้พลังจากการเจอคน พูดแล้วคนฟัง'],A:['ธาตุดิน','นักประสานใจ','คนอยู่ใกล้แล้วสบายใจ ลูกค้ากลับมาเพราะใจ'],N:['ธาตุน้ำ','นักอ่านคลื่น','รับรู้ความผิดปกติก่อนใคร เป็นเรดาร์ความเสี่ยง']};
-var S = {}, R = null, timer = null, bad = 0;
+var S = {}, R = null, M = null, view = "", timer = null, bad = 0;
 try { S = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) {}
 function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
 function $(i) { return document.getElementById(i); }
-function reset() { clearInterval(timer); S = {}; R = null; save(); form(); }
+function reset() { clearInterval(timer); S = {}; R = null; M = null; save(); form(); }
+
+/* คิวไลฟ์ = ระบบเดียวกับ free.html?src=live · รอบ = อังคารถัดไป (เวลาไทย ปิดรับ 17:00) ต้องตรงกับ free_round_week() ใน SQL */
+var MON = "ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.".split(" ");
+function thDate(d) { return d.getUTCDate() + " " + MON[d.getUTCMonth()]; }
+function curRound() { var t = new Date(Date.now() + 7 * 3600e3), add = (2 - t.getUTCDay() + 7) % 7; if (add === 0 && t.getUTCHours() >= 17) add = 7; return new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate() + add)); }
+function queueCard() {
+  if (!M || M.src !== "live" || !M.queue_no) return "";
+  var past = M.cur_round && M.round_week < M.cur_round;
+  return '<div class="card q-no">🎟️ เลขคิวไลฟ์ของคุณ<strong>#' + E(M.queue_no) + '</strong>ไลฟ์อังคาร ' + E(thDate(new Date(M.round_week + "T00:00:00Z"))) + ' 17:15 น.' +
+    '<p class="mute">' + (M.picked ? "🎉 คุณถูกสุ่มขึ้นจอแล้ว" : past ? "รอบนี้ผ่านไปแล้ว · อยากรับคิวรอบใหม่ กดลบข้อมูลด้านล่างแล้วกรอกใหม่" : "ถ้าถูกสุ่ม จะเรียกชื่อเล่นบนจอ · ไม่ต้องอยู่ดูสดก็ได้") + '</p></div>';
+}
+var LINE_BTN = '<a class="btn line" href="https://lin.ee/5fIVjDN" target="_blank" rel="noopener">เพิ่มเพื่อน LINE</a>';
 
 /* ---------- 1. ฟอร์มวันเกิด ---------- */
 function opts(list, ph) { return '<option value="">' + ph + '</option>' + list.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join(""); }
@@ -55,6 +70,8 @@ function form() {
     '<label>เวลาเกิด</label><input type="time" id="bt"><label class="chk" style="margin-top:6px"><input type="checkbox" id="nt"><span>ไม่ทราบเวลาเกิด</span></label>' +
     '<label>เพศ (ใช้คำนวณดวง)</label><div class="seg"><label><input type="radio" name="gd" value="m">ชาย</label><label><input type="radio" name="gd" value="f">หญิง</label></div>' +
     '<label class="chk"><input type="checkbox" id="pd"><span>ยินยอมให้เก็บวัน เวลาเกิด และเพศ เพื่อทำใบดวงนี้ · เก็บไม่เกิน 30 วัน · กดลบเองได้</span></label>' +
+    '<div class="live"><label class="chk"><input type="checkbox" id="lv"><span><b>รับคิวไลฟ์</b> (ไม่ติ๊กก็ได้ดวง) ลุ้นอ่านดวงสดอังคาร ' + E(thDate(curRound())) + ' 17:15 น.</span></label>' +
+    '<small>ติ๊ก = ยินยอมให้ใช้ชื่อเล่น วัน เวลาเกิด และเพศ เพื่อจัดคิว สุ่ม และอ่านดวงในไลฟ์สาธารณะ (รวมคลิปย้อนหลัง)<br>ถ้าถูกสุ่ม บนจอจะเห็นชื่อเล่น วันเกิด อายุ และผลดวงของคุณ · ปิดรับอังคาร 17:00 น.</small></div>' +
     '<button id="go">ดูดวงของฉัน</button><div class="err" id="er"></div></div>';
   $("nt").onchange = function () { $("bt").disabled = this.checked; if (this.checked) $("bt").value = ""; };
   $("go").onclick = async function () {
@@ -67,46 +84,58 @@ function form() {
     if (!bt && !$("nt").checked) return er("ใส่เวลาเกิด หรือติ๊ก “ไม่ทราบเวลาเกิด”");
     if (!gd) return er("เลือกเพศก่อนครับ");
     if (!$("pd").checked) return er("ติ๊กยินยอมก่อนครับ");
-    this.disabled = true; er("กำลังส่ง…");
+    this.disabled = true; er("กำลังส่ง…"); var lv = $("lv").checked;
     try {
-      var t = await sb.rpc("free_card_submit", { p_nick: nk, p_date: dt.toISOString().slice(0, 10), p_time: bt || null, p_consent: true, p_src: "line", p_live_ok: false, p_gender: gd.value });
-      S = { token: t, nick: nk, ans: [], i: 0 }; save(); R = null; poll(); quiz();
+      var t = await sb.rpc("free_card_submit", { p_nick: nk, p_date: dt.toISOString().slice(0, 10), p_time: bt || null, p_consent: true, p_src: lv ? "live" : "line", p_live_ok: lv, p_gender: gd.value });
+      S = { token: t, nick: nk, ans: [], i: 0 }; save(); R = null; M = null; waiting(); poll(); window.scrollTo(0, 0);
     } catch (e) { er("ส่งไม่สำเร็จ ลองกดอีกครั้งครับ"); this.disabled = false; }
   };
 }
 
-/* ---------- 2. รอประมวล + แบบทดสอบ 20 ข้อ ---------- */
+/* ---------- 2. รอการ์ด → การ์ดดวงจีน+ไทย → แบบทดสอบ 20 ข้อ (ไม่บังคับ) ---------- */
+function meta(r) { M = r; var q = $("qc"); if (q) q.innerHTML = queueCard(); }
 function poll() {
   clearInterval(timer); bad = 0;
   var tick = async function () {
     try {
       var r = await sb.rpc("free_card_get", { p_token: S.token });
       if (!r || r.status === "err") { clearInterval(timer); return fail(); }
-      if (r.status === "done") { clearInterval(timer); R = r.data; banner(); if (done()) result(); }
+      meta(r);
+      if (r.status === "done" && !R) { clearInterval(timer); R = r.data; if (view === "wait" || done()) result(); else banner(); }
     } catch (e) {}
-    if (++bad === 60 && $("wt")) $("wt").textContent = "คำนวณนานกว่าปกติ · ปิดหน้านี้แล้วเปิดใหม่ภายหลังได้ คำตอบที่ทำไว้ยังอยู่";
+    ++bad;
+    if (bad === 10 && $("qz")) $("qz").hidden = false;
+    if (bad === 60 && $("wt") && !R) $("wt").textContent = "คำนวณนานกว่าปกติ · ปิดหน้านี้แล้วเปิดใหม่ภายหลังได้ ข้อมูลของคุณยังอยู่";
   };
   timer = setInterval(tick, 3000); tick();
 }
-function fail() { app.innerHTML = '<div class="card"><p>คำนวณไม่สำเร็จ ลองกรอกใหม่อีกครั้งครับ</p><button id="rt">กรอกใหม่</button></div>'; $("rt").onclick = reset; }
+function fail() { view = "fail"; app.innerHTML = '<div class="card"><p>คำนวณไม่สำเร็จ ลองกรอกใหม่อีกครั้งครับ</p><button id="rt">กรอกใหม่</button></div>'; $("rt").onclick = reset; }
 function done() { return S.ans && S.ans.filter(Boolean).length === Q.length; }
 function banner() {
   var b = $("wt"); if (!b) return;
   b.className = "wait" + (R ? " ok" : "");
-  b.innerHTML = R ? "✅ ดวงของคุณคำนวณเสร็จแล้ว ทำแบบทดสอบให้ครบ 20 ข้อ แล้วรับการ์ดเลย" : "⏳ <b>กำลังประมวลผลดวงของคุณอยู่</b><br>ระหว่างรอ ทำแบบทดสอบ 20 ข้อไปพร้อมกันได้เลยครับ";
+  b.innerHTML = R ? "✅ การ์ดดวงของคุณพร้อมแล้ว ทำครบ 20 ข้อ ผลจะถูกใส่เพิ่มในการ์ด" : "⏳ <b>กำลังประมวลผลดวงของคุณอยู่</b><br>ระหว่างรอ ทำแบบทดสอบ 20 ข้อไปพร้อมกันได้เลยครับ";
+}
+function waiting() {
+  view = "wait";
+  app.innerHTML = '<div class="wait">⏳ <b>กำลังคำนวณดวงจีน + ดวงไทยของคุณ</b><br>อีกสักครู่การ์ดจะขึ้นเอง ไม่ต้องกดอะไร</div><div id="qc">' + queueCard() + '</div>' +
+    '<div class="card"><p>ระหว่างรอ เพิ่มเพื่อนไว้คุยกับเราใน LINE ได้ครับ</p>' + LINE_BTN + '</div>' +
+    '<button class="ghost" id="qz" hidden>ทำแบบทดสอบ 20 ข้อระหว่างรอ</button>';
+  $("qz").onclick = function () { quiz(); window.scrollTo(0, 0); };
 }
 function quiz() {
+  view = "quiz"; S.ans = S.ans || [];
   var i = S.i || 0;
   app.innerHTML = '<div class="wait" id="wt"></div><div class="card"><div class="mute">ขั้นที่ 2 · ข้อ ' + (i + 1) + ' จาก ' + Q.length + '</div><div class="prog"><i style="width:' + (i / Q.length * 100) + '%"></i></div><div class="q">' + Q[i][1] + '</div>' +
     OPS.map(function (o, k) { return '<button class="opt' + (S.ans[i] === k + 1 ? " on" : "") + '" data-v="' + (k + 1) + '">' + o + '</button>'; }).join("") +
-    (i ? '<button class="ghost" id="bk">← ข้อก่อนหน้า</button>' : "") + '</div>';
+    (i ? '<button class="ghost" id="bk">← ข้อก่อนหน้า</button>' : "") + (R ? '<button class="ghost" id="bc">กลับไปดูการ์ด</button>' : "") + '</div>';
   banner();
   app.querySelectorAll(".opt").forEach(function (b) {
     b.onclick = function () { S.ans[i] = +b.dataset.v; if (i < Q.length - 1) { S.i = i + 1; save(); quiz(); } else { save(); R ? result() : waiting(); } window.scrollTo(0, 0); };
   });
   if (i) $("bk").onclick = function () { S.i = i - 1; save(); quiz(); };
+  if (R) $("bc").onclick = function () { result(); window.scrollTo(0, 0); };
 }
-function waiting() { app.innerHTML = '<div class="wait" id="wt">⏳ <b>ครบ 20 ข้อแล้ว กำลังประมวลผลดวงของคุณอยู่</b><br>อีกสักครู่การ์ดจะขึ้นเอง ไม่ต้องกดอะไร</div>'; }
 
 /* ---------- 3. การ์ดของที่ระลึกแทนใจ ---------- */
 function score() {
@@ -125,7 +154,7 @@ function wrap(g, text, max) {
   return out;
 }
 function paint(logo) {
-  var W = 1080, c = document.createElement("canvas"), g = c.getContext("2d"), sc = score(), me = EL[sc.top];
+  var W = 1080, c = document.createElement("canvas"), g = c.getContext("2d"), sc = done() ? score() : null, me = sc && EL[sc.top];
   c.width = W; c.height = 2400;
   var y = 0, F = function (w, s) { g.font = w + " " + s + "px Kanit, sans-serif"; };
   var text = function (t, x, size, weight, color, max, lh) { F(weight, size); g.fillStyle = color; wrap(g, t, max).forEach(function (l) { y += lh || size * 1.45; g.fillText(l, x, y); }); };
@@ -154,7 +183,7 @@ function paint(logo) {
       R.colors.forEach(function (k) { g.fillStyle = k.hex || "#ccc"; g.beginPath(); g.arc(cx + 16, y - 12, 16, 0, 7); g.fill(); F(400, 34); g.fillStyle = "#1D1D1F"; g.fillText(k.name, cx + 42, y); cx += 72 + g.measureText(k.name).width; });
     }
   });
-  box("แบบทดสอบ 20 ข้อ · " + me[0] + " " + me[1], "#5C7D68", function () {
+  if (sc) box("แบบทดสอบ 20 ข้อ · " + me[0] + " " + me[1], "#5C7D68", function () {
     text(me[2], 90, 34, 400, "#1D1D1F", 900);
     ORDER.forEach(function (t) {
       y += 50; F(300, 30); g.fillStyle = "#1D1D1F"; g.fillText(EL[t][0], 90, y);
@@ -173,24 +202,28 @@ function paint(logo) {
 }
 function loadLogo() { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = "img/kengheng-coin.svg"; }); }
 async function result() {
-  clearInterval(timer);
+  clearInterval(timer); view = "card";
   app.innerHTML = '<div class="wait ok">⏳ กำลังวาดการ์ดของคุณ…</div>';
   try { await Promise.all([300, 400, 600, 800].map(function (w) { return document.fonts.load(w + " 40px Kanit", "กขค"); })); } catch (e) {}
-  var cv = paint(await loadLogo()), url = cv.toDataURL("image/png"), file = null;
+  var logo = await loadLogo(); if (view !== "card") return;
+  var full = done(), answered = (S.ans || []).filter(Boolean).length, top = full ? score().top : "";
+  var cv = paint(logo), url = cv.toDataURL("image/png"), file = null;
   try { file = new File([await (await fetch(url)).blob()], "kengheng-card.png", { type: "image/png" }); } catch (e) {}
   var share = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
   var li = function (a) { return "<ul>" + a.map(function (t) { return "<li>" + E(t) + "</li>"; }).join("") + "</ul>"; };
-  app.innerHTML = '<img id="img" alt="การ์ดดวงจีน ดวงไทย และผลแบบทดสอบของคุณ" src="' + url + '">' +
-    (share ? '<button id="sh">ส่งการ์ดเข้า LINE</button>' : "") +
-    '<a class="btn' + (share ? " ghost" : "") + '" id="dl" download="kengheng-card.png" href="' + url + '">บันทึกการ์ดลงเครื่อง</a>' +
-    '<p class="mute" style="text-align:center">หรือกดค้างที่รูปเพื่อบันทึก แล้วส่งในแชต LINE ได้เลย</p>' +
+  app.innerHTML = '<div id="qc">' + queueCard() + '</div><img id="img" alt="การ์ดดวงจีน ดวงไทยของคุณ" src="' + url + '">' +
+    (full ? "" : '<button id="qz">' + (answered ? "ทำแบบทดสอบต่อ (ข้อ " + (answered + 1) + " จาก 20)" : "ทำแบบทดสอบ 20 ข้อ ใส่เพิ่มในการ์ด") + '</button>') +
+    (share ? '<button class="' + (full ? "" : "ghost") + '" id="sh">ส่งการ์ดเข้า LINE</button>' : "") +
+    '<a class="btn' + (share || !full ? " ghost" : "") + '" id="dl" download="kengheng-card.png" href="' + url + '">บันทึกการ์ดลงเครื่อง</a>' +
+    '<p class="mute" style="text-align:center">หรือกดค้างที่รูปเพื่อบันทึก แล้วส่งในแชต LINE ได้เลย</p>' + LINE_BTN +
     '<a class="btn ghost" href="#full">ดูผลตัวเต็ม ↓</a>' +
     '<div class="card" id="full" style="margin-top:14px"><h2>ผลตัวเต็ม</h2><p><b>ดวงจีน · ธาตุ' + E(R.el_name || "") + '</b></p>' + li(cnLines()) + (R.caution ? "<p>จุดที่ต้องระวัง: " + E(R.caution) + "</p>" : "") +
     '<p><b>ดวงไทย · เกิดวัน' + E(R.thday || "") + '</b></p>' + li(thaiLines()) + (R.month ? "<p><b>จังหวะเดือนนี้</b><br>" + E(R.month) + "</p>" : "") +
-    '<p><b>แบบทดสอบ · ' + EL[score().top][0] + " " + EL[score().top][1] + '</b><br>' + EL[score().top][2] + '</p><p class="mute">เพื่อเป็นแนวทางรู้จักตัวเอง ไม่ใช่การรับประกันผล</p></div>' +
+    (full ? '<p><b>แบบทดสอบ · ' + EL[top][0] + " " + EL[top][1] + '</b><br>' + EL[top][2] + '</p>' : "") + '<p class="mute">เพื่อเป็นแนวทางรู้จักตัวเอง ไม่ใช่การรับประกันผล</p></div>' +
     '<div class="card"><h2>วิเคราะห์ดวงกับธุรกิจ ทุกอังคาร 17:15 น.</h2><p>ชวนดูรายการ “เก่งและเฮงได้” เคสธุรกิจจริง มองผ่านดวง</p><a class="btn" href="live.html?src=line">ดูรายละเอียดไลฟ์อังคาร</a></div>' +
     '<div class="card"><h2>อยากปรึกษา / ทางด่วน</h2><p>ตอบสั้นๆ ทีละข้อ ส่งถึงแอดมินโดยตรง</p><a class="btn" href="contact.html?src=card">ติดต่อปรึกษา</a></div>' +
     '<button class="ghost" id="rs">ลบข้อมูลของฉัน และเริ่มใหม่</button>';
+  if (!full) $("qz").onclick = function () { quiz(); window.scrollTo(0, 0); };
   if (share) $("sh").onclick = async function () { try { await navigator.share({ files: [file] }); } catch (e) {} };
   $("rs").onclick = async function () { if (!confirm("ลบวันเกิดและผลนี้ทั้งหมด?")) return; try { await sb.rpc("free_card_delete", { p_token: S.token }); } catch (e) {} reset(); };
 }
@@ -202,9 +235,9 @@ async function result() {
     var r = await sb.rpc("free_card_get", { p_token: S.token });
     if (!r) return reset();
     if (r.status === "err") return fail();
-    if (r.status === "done") R = r.data; else poll();
-    if (done()) return R ? result() : waiting();
-    quiz();
+    M = r;
+    if (r.status === "done") { R = r.data; return result(); }
+    waiting(); poll();
   } catch (e) { app.innerHTML = '<div class="card"><p>เชื่อมต่อไม่ได้ ลองเปิดใหม่อีกครั้งครับ</p></div>'; }
 })();
 </script></body></html>
