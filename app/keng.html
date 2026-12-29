@@ -71,7 +71,7 @@ function form() {
     '<label>เพศ (ใช้คำนวณดวง)</label><div class="seg"><label><input type="radio" name="gd" value="m">ชาย</label><label><input type="radio" name="gd" value="f">หญิง</label></div>' +
     '<label class="chk"><input type="checkbox" id="pd"><span>ยินยอมให้เก็บวัน เวลาเกิด และเพศ เพื่อทำใบดวงนี้ · เก็บไม่เกิน 30 วัน · กดลบเองได้</span></label>' +
     '<div class="live"><label class="chk"><input type="checkbox" id="lv"><span><b>รับคิวไลฟ์</b> (ไม่ติ๊กก็ได้ดวง) ลุ้นอ่านดวงสดอังคาร ' + E(thDate(curRound())) + ' 17:15 น.</span></label>' +
-    '<small>ติ๊ก = ยินยอมให้ใช้ชื่อเล่น วัน เวลาเกิด และเพศ เพื่อจัดคิว สุ่ม และอ่านดวงในไลฟ์สาธารณะ (รวมคลิปย้อนหลัง)<br>ถ้าถูกสุ่ม บนจอจะเห็นชื่อเล่น วันเกิด อายุ และผลดวงของคุณ · ปิดรับอังคาร 17:00 น.</small></div>' +
+    '<small>ติ๊ก = ยินยอมให้ใช้ชื่อเล่น วัน เวลาเกิด และเพศ เพื่อจัดคิว สุ่ม และอ่านดวงในไลฟ์สาธารณะ (รวมคลิปย้อนหลัง)<br>ถ้าถูกสุ่ม บนจอเห็นชื่อเล่นและผลดวง (รวมผังดวงที่คำนวณจากวันเกิด) ไม่แสดงวันเกิด เวลาเกิด หรืออายุ · ปิดรับอังคาร 17:00 น.</small></div>' +
     '<button id="go">ดูดวงของฉัน</button><div class="err" id="er"></div></div>';
   $("nt").onchange = function () { $("bt").disabled = this.checked; if (this.checked) $("bt").value = ""; };
   $("go").onclick = async function () {
