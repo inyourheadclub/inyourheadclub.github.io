@@ -508,6 +508,33 @@ main:has(.v2){padding:8px 6px 40px!important}
 #lad .ltabs{display:flex;gap:6px;margin:0 0 10px}#lad .ltabs button{flex:1;border:1.5px solid #14213D;background:#FCFAF5;border-radius:10px;padding:7px 2px;font-size:15px;font-weight:500}#lad .ltabs button.on{background:#14213D;color:#fff}
 #lad i.u,#lad .step.r-u{background:#FCF0D6;border-color:#D9A441;color:#7E4E00}#lad .slot.r-u{background:#FCF0D6;border-style:solid;border-color:#D9A441}#lad .tail.r-u{color:#7E4E00;font-size:34px}#lad .gcard.r-u{border-color:#D9A441}#lad .panel.open.r-u{border-color:#D9A441}
 #lad .tiles{display:block}#lad .bar{width:270px}
+/* ไพ่ ๓ ใบแถวเดียว + สรุปหน้าเดียว (มินิมอล · ดูภาพรวมในจอมือถือ) */
+@media (max-width:760px){
+#main .three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 0!important}
+#main .three>.cd{margin:0;min-width:0;padding:8px 4px 10px;border-width:1px;border-radius:12px;box-shadow:none}
+#main .three>.cd .ps{display:block;background:none;color:var(--red);padding:0;font-size:13px;line-height:1.4}
+#main .three>.cd .no{display:none}#main .three .face{margin:6px auto}#main .three .face svg{border-radius:7px}
+#main .three>.cd .nm{font-size:14px;line-height:1.35;margin:2px 0 4px}#main .three>.cd .kw{font-size:14px;line-height:1.45;font-weight:300}
+#main .hide-m{display:none}
+#main .qbox label{font-size:14px}#main .qbox input,#main .card-in input{font-size:16px;height:44px;padding:6px 12px;border-width:1.5px;border-radius:12px}
+#main .qbox .chip{height:44px;font-size:14px;border-width:1.5px}
+#main .card-in{gap:8px;margin:8px 0 0}#main .card-in .btn{height:42px;font-size:16px;padding:0 16px;border-radius:12px;flex:1}#main .card-in .btn.g{border-width:1.5px}#main .card-in .err:empty{display:none}}
+.sum3{background:var(--t-surface);border:1px solid var(--t-line);border-radius:16px;padding:14px 14px 4px;margin:14px 0 8px;text-align:left}
+.sum3 .q{font-size:14px;color:var(--mute);line-height:1.5}.sum3 .q i{font-style:normal}.sum3 .q small{display:block;font-size:13px}
+.sum3 .go{font-size:21px!important;font-weight:700;line-height:1.4;margin:4px 0!important}.sum3.g .go{color:#1B6E35}.sum3.o .go{color:#961C24}.sum3.m .go{color:#8A4B08}
+.sum3 p.tx{font-size:15px;line-height:1.6;margin:6px 0}
+.sum3 .nt{font-size:14px;color:var(--mute);line-height:1.5;margin:2px 0 6px}
+.sum3 details{margin:0;border-top:1px solid var(--t-line)}
+.sum3 summary{display:grid;grid-template-columns:68px minmax(0,1fr) auto 10px;gap:8px;align-items:center;padding:11px 0;font-size:15px;font-weight:400;color:var(--ink);line-height:1.4}
+.sum3 summary:before,.sum3 details[open]>summary:before{content:none}
+.sum3 summary:after{content:'›';color:var(--mute);font-size:18px;text-align:center}.sum3 details[open]>summary:after{transform:rotate(90deg)}
+.sum3 summary em{font-style:normal;font-weight:600}.sum3 summary b{font-size:16px}.sum3 summary b small{font-size:12px;font-weight:300;color:var(--mute)}
+.sum3 .g summary span,.sum3 .g summary b{color:#1B6E35}.sum3 .o summary span,.sum3 .o summary b{color:#961C24}.sum3 .m summary span,.sum3 .m summary b{color:#8A4B08}
+.sum3 details.on summary em{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.sum3 .in{padding:0 0 10px}.sum3 .in .it{font-size:15px;padding:6px 0}.sum3 .in .it small{font-size:14px}.sum3 .in .lvh{font-size:14px}
+.sum3 .pt{font-size:15px;line-height:1.55;gap:10px;margin:6px 0}.sum3 .pt em{flex:0 0 52px;font-size:13px;padding:1px 0;border-radius:8px}
+.sum3 details.txt summary{display:block;font-size:14px;color:var(--mute)}.sum3 details.txt summary:after{content:none}
+.deckpos{margin:18px 0 8px}.deckpos summary{font-size:15px}.deckpos .grid{margin-top:14px}
 </style>
 
 </head><body><div id="app" style="display:none">
@@ -515,7 +542,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1798586219";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1798591478";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
 <script type="text/plain" id="mainjs">const CARDV='1797667871';
 
@@ -605,6 +632,48 @@ const QCAT=[['health',/ป่วย|หาย|โรค|หมอ|แพทย�
 const CATN={work:'การงาน',money:'การเงิน',love:'ความรัก',health:'สุขภาพ',family:'ครอบครัว'};
 function qCat(q){const c=QCAT.find(([k,re])=>re.test(q));
   return {cat:c?c[0]:'other',death:/ตาย|เสียชีวิต|จากไป|อายุยืน|รอดไหม|ไอซียู|icu/i.test(q)}}
+/* ---------- สรุปรวม ๓ ใบ: ประกอบจากคีย์เวิร์ดและประโยคความหมายไพ่ที่มีอยู่ (ตัดตามวรรค ใช้คำเดิม ไม่แต่งความหมายใหม่) ---------- */
+const AV_RE=/^(ระวัง|อย่า|แต่อย่า|แค่อย่า|แต่ระวัง)/;
+const DO_RE=/^(ควร|แต่ควร|ยังควร|ต้อง|แต่ต้อง|ลอง|เหมาะ|ตั้ง|ใส่ใจ|พัก|ดูแล|เก็บ|อ่าน|ตรวจ|ฟัง|ค่อยๆ|ชะลอ|ถอย|ให้เวลา|ใช้|คิด|ทำ|จัด|รักษา|แบ่ง|แยก|ลด|หาเวลา|กระจาย|เคลียร์|ดื่ม|ยึด|สังเกต|สื่อสาร|เดินทาง|วางแผน|ปรับ|ขอ|ถ้า|แต่ถ้า)/;
+/* ประโยคที่ตัดอัตโนมัติแล้วอ่านไม่เป็นภาษาคน = กำหนดท่อนเอง (เป็นท่อนในประโยคเดิมทุกตัวอักษร) · w งาน m เงิน l รัก h สุขภาพ · '' = ซ่อน */
+const ADV_FIX={
+'z2w':{d:'วางแผนระยะยาว เรียนเพิ่มทักษะ และคิดเป็นระบบก่อนลงมือ'},'z3w':{d:'ไม่แบกงานคนอื่นเกินตัว'},'z6w':{d:'ทำงานแบบไม่ฝืนเกินตัว'},'z6m':{d:'รู้จักพอ'},'z7l':{d:'รู้ขอบเขต'},
+'d6h':{d:'กินอยู่พอดีไม่ตามใจปากเกินไป'},'z4h':{d:'นอนตรงเวลาและกินให้ครบหมู่'},'z11m':{d:'คิดรอบคอบก่อนใช้จ่าย'},'z11h':{d:'ออกกำลังสม่ำเสมอ'},'z12w':{d:'ไม่รีบเปิดเกม'},'z12l':{d:'เปิดใจคุยกันตรงๆ ก่อน'},
+'y1m':{d:'เลือกทางที่เข้าใจจริง'},'y3l':{d:'ไม่ใช้อำนาจข่มอีกฝ่าย'},'y7l':{d:'ไปเที่ยวด้วยกัน'},'y10w':{d:'',a:'ถ้าย้ายงานบ่อยเกิน ผลงานจะไม่สะสม'},'y11l':{d:'ไม่ลืมคำสัญญาที่ให้กันไว้'},
+'b1l':{d:'ใจเย็นลงและฟังกันก่อนค่อยคุยเรื่องใหญ่'},'b2h':{d:''},'b5h':{d:'พักผ่อนให้พอ'},'b7m':{d:'ลงแรงจริง'},'b11h':{d:''},'b13l':{d:'ไม่ควบคุมอีกฝ่ายมากเกินไป'},'b15l':{d:'เปิดใจให้ และไม่ถือสาเรื่องเล็กน้อย'},
+'b16m':{d:'ไม่ใช้จ่ายตามอารมณ์'},'b16h':{d:'ดูแลตัวเองสม่ำเสมอ'},'b17w':{d:'วางแผนละเอียดก่อนลงมือ'},'b17l':{d:'เอาเวลาที่ทุ่มกับงานมาแบ่งให้คนข้างกาย'},'b19h':{d:'',a:'ถ้าอ่านหนังสือหรือทำงานนานๆ อย่าลืมลุกขยับตัวบ้าง'},
+'b20h':{d:'ลองออกไปเจอผู้คนบ้าง'},'b22h':{d:'ลองพักผ่อนให้พอ'},'b25m':{d:'รอบคอบ'},'b27m':{d:'ควรคิดก่อนจ่าย',a:'ถ้าใจร้อนไปแย่งชิงอาจเสียมากกว่าได้'},'b30l':{d:'ควรใจเย็นและฟังกัน'},
+'b36m':{d:'มองตัวเลขตามจริง ไม่หลอกตัวเอง และปล่อยรายจ่ายที่ไม่จำเป็น'},'b36l':{d:'พูดความจริงต่อกันอย่างนุ่มนวล และปล่อยสิ่งที่แก้ไม่ได้'},'b36h':{d:'ฟังเสียงร่างกายตามจริง และปล่อยความเครียดที่แบกไว้ลงบ้าง'}};
+const TK1={work:'w',money:'m',love:'l',health:'h'};
+function advice(id,tk){
+  if(!(D.read||{})[id])return {d:'',a:''};
+  const w=String(((D.read||{})[id]||{})[tk]||'').trim().split(/\s+/);let d='',av=[];
+  for(let i=0;i<w.length;i++){
+    if(AV_RE.test(w[i])){let j=i+1;while(j<w.length&&!DO_RE.test(w[j])&&!AV_RE.test(w[j]))j++;av.push(w.slice(i,j).join(' '));i=j-1;continue}
+    if(!d&&(DO_RE.test(w[i])||/ถ้า/.test(w[i]))){let j=i+1;while(j<w.length&&!AV_RE.test(w[j]))j++;d=w.slice(i,j).join(' ');i=j-1}
+  }
+  const clean=t=>{t=t.replace(/^แต่/,'');return /จะ|ผล/.test(t)?t:t.replace(/^(?:ไป(?:ต่อ)?ได้(?:ดี)?ถ้า|ได้(?:ดี|ผล)?ถ้า|ทำได้ถ้า|ถ้า)(?:ยัง)?/,'')};   // "ถ้า … จะ …" เก็บคำว่าถ้าไว้
+  const f=ADV_FIX[id+TK1[tk]]||{};
+  return {d:f.d!==undefined?f.d:clean(d),a:f.a!==undefined?f.a:av.join(' ').replace(/^(แต่|แค่)/,'')};
+}
+/* คำตัดสินใช้วลีที่หน้านี้ใช้อยู่แล้ว · ยึดเกณฑ์เดียวกับป้ายคะแนน (≥3.5 ดี · ≤2.5 ระวัง) */
+const GO={work:'ลงมือได้ตามจังหวะนี้',money:'ลงมือได้ตามจังหวะนี้',love:'ไปต่อได้',health:'ดูแลต่อเนื่อง'};
+const STOP={work:'ชะลอ ตั้งรับ อย่าฝืน',money:'ชะลอ ตั้งรับ อย่าฝืน',love:'ชะลอ ตั้งรับ อย่าฝืน',health:'ใส่ใจพักผ่อนและหาคนช่วยแบ่งเบา'};
+const MID={work:'ไปทีละขั้นและเช็กเงื่อนไขก่อน',money:'ไปทีละขั้นและเช็กเงื่อนไขก่อน',love:'ไปทีละขั้นและเช็กเงื่อนไขก่อน',health:'ดูแลทีละวัน'};
+function decide(tk){
+  const r=tri(tk),t3=r.cs[2].tl;
+  if(r.score>=3.5)return t3=='-'?{k:'m',t:'เริ่มดี แต่ใบสรุปเตือน อย่าประมาท'}:{k:'g',t:GO[tk]};
+  if(r.score<=2.5)return t3=='+'?{k:'m',t:'ตอนนี้ติดขัดแต่ปลายทางคลี่คลาย อดทนอีกนิด'}:{k:'o',t:STOP[tk]};
+  return t3=='-'?{k:'o',t:STOP[tk]}:{k:'m',t:MID[tk]};
+}
+function doList(tk){
+  const r=tri(tk),slow=decide(tk).t==STOP[tk]||r.cs[2].tl=='-';
+  const d=[2,0].filter(k=>!(slow&&k==0&&r.cs[0].tl=='+')).map(k=>advice(r.cs[k].id,tk).d).filter(Boolean);
+  const a=[...r.cs].sort((x,y)=>x.sv-y.sv).map(c=>advice(c.id,tk).a).filter(Boolean).slice(0,2);
+  return {d:[...new Set(d)],a:[...new Set(a)]};
+}
+const advHtml=(x)=>[['do','ควรทำ',x.d],['av','ระวัง',x.a]].map(([c,n,l])=>l.length?`<div class="pt ${c}"><em>${n}</em><span>${l.map(t=>`<div class="li">${E(t)}</div>`).join('')}</span></div>`:'').join('');
+const NOTE={money:'ไพ่บอกแนวโน้ม ไม่ใช่คำแนะนำการลงทุน',health:'เรื่องการรักษาให้ยึดคำแนะนำแพทย์เป็นหลัก'};
 function ov3(){
   const q=(qText||'').trim(),d=q?qCat(q):null,tk=d&&TOP.some(t=>t.id==d.cat)?d.cat:null,sens=d&&d.cat=='health';
   const cs=picks.map(p=>cardAt(p)),R=D.read||{},W=[.5,.2,.3],tl=x=>x>=.35?'+':x<=-.35?'-':'~';
@@ -617,39 +686,49 @@ function ov3(){
     const cf=tot>=.35?'มีพลังบวกและแรงหนุนรอบตัว':tot<=-.35?'ควรดูแลใจ วางแผนรับมือ และไม่ต้องแบกไว้คนเดียว':'ต้องค่อยเป็นค่อยไป ใจเย็นและดูแลกันต่อเนื่อง';
     A=`ไพ่ไม่ฟันธงเรื่องนี้${d.death?' และไม่บอกเรื่องอายุขัย':''} แต่ให้แนวโน้มด้านกำลังใจว่า${cf} จากใบหลัก “${c1.name}” — ${m(c1)}`;
     B=`สิ่งที่ซ่อนอยู่ในใจ (ใบ “${c2.name}”): ${m(c2)}${t2=='-'?' ใจยังกังวลอยู่ลึกๆ':t2=='+'?' ใจเปิดรับและมีแรงหนุน':''}`;
-    C=`คำแนะนำจากใบสรุป “${c3.name}”: ${m(c3)}${t3=='+'?' → ส่งกำลังใจและดูแลอย่างต่อเนื่อง':t3=='-'?' → ใส่ใจพักผ่อนและหาคนช่วยแบ่งเบา':' → ดูแลทีละวันและสื่อสารกันให้ชัด'}`;
+    C=`คำแนะนำจากใบสรุป “${c3.name}”: ${m(c3)}`;
     Dd='เรื่องการรักษาให้ยึดคำแนะนำแพทย์เป็นหลัก';
   }else{
     const tr=tot>=.35?'แนวโน้มดีขึ้น':tot<=-.35?(t3=='+'?'ต้องใช้เวลา ตอนนี้ยังติดขัดแต่ปลายทางมีทางออก':'ยังไม่ใช่ตอนนี้ ควรชะลอและตั้งรับก่อน'):'ต้องใช้เวลา และขึ้นอยู่กับสิ่งที่ลงมือทำจากนี้';
-    A=`${q?'ตอบตรงๆ':'แนวโน้มโดยรวม'}: ${tr} เหตุผลจากใบหลัก “${c1.name}” — ${m(c1)}`;
-    B=`สิ่งที่ซ่อนอยู่ในใจ (ใบ “${c2.name}”): ${m(c2)}${t2=='-'?' ใจยังกังวลอยู่ลึกๆ':t2=='+'?' ใจเปิดรับและมีแรงหนุน':''}`;
-    C=`ควรทำ (ใบสรุป “${c3.name}”): ${m(c3)}${t3=='+'?' → ลงมือได้ตามจังหวะนี้':t3=='-'?' → ชะลอ ตั้งรับ อย่าฝืน':' → ไปทีละขั้นและเช็กเงื่อนไขก่อน'}`;
+    A=`ใบ “${c1.name}”: ${m(c1)}`;
+    B=`ใบ “${c2.name}”: ${m(c2)}${t2=='-'?' · ใจยังกังวลอยู่ลึกๆ':t2=='+'?' · ใจเปิดรับและมีแรงหนุน':''}`;
+    C=`ใบ “${c3.name}”: ${m(c3)}`;
     if(tk=='money')Dd='ไพ่บอกแนวโน้ม ไม่ใช่คำแนะนำการลงทุน';
     else if(t1=='+'&&t3=='-')Dd='เริ่มดีแต่ใบสรุปเตือน อย่าประมาท';
     else if(t1=='-'&&t3=='+')Dd='ตอนนี้ติดขัดแต่ปลายทางคลี่คลาย อดทนอีกนิด';
   }
   const head=q?(qHide?'คำถาม: <i>คำถามส่วนตัว (ซ่อนไว้บนจอ)</i>':`คำถาม: “${E(q)}”<small>${tk?'ตรวจพบหมวด'+CATN[tk]:d.cat=='family'?'เรื่องครอบครัว · ตอบเป็นภาพรวม':'ตอบเป็นภาพรวม'}</small>`):'ภาพรวมทั่วไป ใช้ได้ทุกเรื่อง';
-  return `<div class="ov3"><h3>ภาพรวมไพ่ ๓ ใบ</h3><div class="q">${head}</div><p>${[A,B,C].map(E).join(' · ')}</p>${Dd?`<div class="dd">${E(Dd)}</div>`:''}</div>`;
+  /* กล่องสรุปเดียว: คำตัดสินรวม + ๔ ด้านด้านละบรรทัด (แตะเพื่อดูรายละเอียด) */
+  const top=tk&&!sens?TOP.find(t=>t.id==tk):null,v=top?decide(tk):null;
+  const trAll=tot>=.35?'แนวโน้มดีขึ้น':tot<=-.35?(t3=='+'?'ต้องใช้เวลา ตอนนี้ยังติดขัดแต่ปลายทางมีทางออก':'ยังไม่ใช่ตอนนี้ ควรชะลอและตั้งรับก่อน'):'ต้องใช้เวลา และขึ้นอยู่กับสิ่งที่ลงมือทำจากนี้';
+  const go=sens?(t3=='+'?'ส่งกำลังใจและดูแลอย่างต่อเนื่อง':t3=='-'?'ใส่ใจพักผ่อนและหาคนช่วยแบ่งเบา':'ดูแลทีละวันและสื่อสารกันให้ชัด'):v?v.t:trAll;
+  const k=sens?'m':v?v.k:tot>=.35?'g':tot<=-.35?'o':'m';
+  const mood=sens?'':t2=='-'?'ใจยังกังวลอยู่ลึกๆ':t2=='+'?'ใจเปิดรับและมีแรงหนุน':'';
+  const lines=[['คำตอบหลัก',A],['ความในใจ',B],['ใบสรุป',C]].map(([n,x])=>`<p class="tx"><b>${n}</b> · ${E(x)}</p>`).join('');
+  const hasRead=cs.some(c=>TOP.some(t=>(R[c.id]||{})[t.id]));
+  const meaning=sens?`<p class="tx">${E(A)}</p>`:'';
+  const more=sens||hasRead?`<details class="txt"><summary>ความหมายรายใบ ›</summary><div class="in">${lines}</div></details>`:'';
+  return `<div class="sum3 ${k}">${q?`<div class="q">${head}</div>`:''}<p class="go">${E(go)}</p>${meaning}${mood?`<div class="nt">${mood}</div>`:''}${top?advHtml(doList(tk)):''}${Dd?`<div class="nt">${E(Dd)}</div>`:''}${TOP.map(t=>areaRow(t,t.id===tk)).join('')}${more}</div><div class="sm">${TOP.map(t=>NOTE[t.id]).filter(x=>x&&x!==Dd).join(' · ')}</div>`;
+}
+function areaRow(t,on){
+  const r=tri(t.id),v=decide(t.id),R=D.read||{},has=c=>(R[c.id]||{})[t.id],tone=c=>c.tl=='+'?'p':c.tl=='-'?'n':'z';
+  const pos=r.cs.some(has)?r.cs.map((c,k)=>`<div class="pt pos"><em>${['ใบ ๑','ใบ ๒','ใบ ๓'][k]}</em><span><b>${E(c.name)}</b> · ${E(has(c)||c.key)}</span></div>`).join(''):'';
+  const story=r.story.slice(3).map(x=>`<div class="it"><i class="z"></i><div>${E(x)}</div></div>`).join('');
+  const each=r.cs.map((c,k)=>`<div class="it"><i class="${tone(c)}"></i><div>${['คำตอบ','ในใจ','สรุป'][k]} · ${E(c.name)}<small>${c.s5}/5 · ${c.tl=='+'?'ดี':c.tl=='-'?'ระวัง':'กลาง'}</small></div></div>`).join('');
+  return `<div class="${v.k}"><details class="${on?'on':''}"><summary><em>${E(t.name)}</em><span>${E(v.t)}</span><b>${r.score}<small>/5</small></b></summary><div class="in">${on?'':advHtml(doList(t.id))}${pos}${story}${each}</div></details></div>`;
 }
 
 function tCard(){
-  let h=`<p class="intro">ตั้งจิตถึงคำถาม แล้วหยิบไพ่ ๓ ใบ · หรือพิมพ์เลข 1–67 ได้เลย</p>
+  const off=picks.length==3?' hide-m':'';
+  let h=`<p class="intro${off}">ตั้งจิตถึงคำถาม แล้วหยิบไพ่ ๓ ใบ · หรือพิมพ์เลข 1–67 ได้เลย</p>
 <div class="qbox"><label for="qin">คำถามของผู้ดู (ไม่ใส่ก็ได้)</label><div class="row2"><input id="qin" class="${qHide?'qh':''}" placeholder="พิมพ์ หรือกดไมค์บนคีย์บอร์ดมือถือเพื่อพูด" value="${E(qText)}" autocomplete="off"><button class="chip" id="qh">${qHide?'แสดงคำถามบนจอ':'ซ่อนคำถามบนจอ'}</button></div></div>
-<div class="card-in"><input id="num" inputmode="numeric" placeholder="พิมพ์เลข 3 ใบ เช่น 12 45 7" value="${picks.length==3?picks.map(p=>p+1).join(' '):''}" autocomplete="off"><button class="btn" id="go">เปิดไพ่เลย</button><button class="btn g" id="clr">${shuffling?'🃏 กำลังสับไพ่…':'🃏 สับไพ่ จับใหม่'}</button><span class="err" id="err">${E(cerr)}</span></div><div class="sm" style="margin:-6px 0 14px">ไพ่สับใหม่ทุกรอบ เลขเป็นแค่ตำแหน่ง ตั้งจิตอธิษฐานแล้วเลือก 3 เลข</div>`;
+<div class="card-in"><input id="num" inputmode="numeric" placeholder="พิมพ์เลข 3 ใบ เช่น 12 45 7" value="${picks.length==3?picks.map(p=>p+1).join(' '):''}" autocomplete="off"><button class="btn" id="go">เปิดไพ่เลย</button><button class="btn g" id="clr">${shuffling?'🃏 กำลังสับไพ่…':'🃏 สับไพ่ จับใหม่'}</button><span class="err" id="err">${E(cerr)}</span></div><div class="sm${off}" style="margin:-6px 0 14px">ไพ่สับใหม่ทุกรอบ เลขเป็นแค่ตำแหน่ง ตั้งจิตอธิษฐานแล้วเลือก 3 เลข</div>`;
   const gridHtml=`<div class="grid ${shuffling?'shuf':''}">${Array.from({length:67},(_,i)=>`<div class="bk ${picks.includes(i)?'p':''}" data-i="${i}"><i>${i+1}</i>${picks.includes(i)?`<b>${'①②③'[picks.indexOf(i)]}</b>`:''}</div>`).join('')}</div>`;
   if(picks.length<3){h+=`<div class="empty">ยังไม่ได้เปิดไพ่${picks.length?` (เลือกแล้ว ${TN(picks.length)}/๓ ใบ)`:''}<br><span style="font-size:22px">เปิดครบ ๓ ใบแล้ว คำตอบ งาน เงิน รัก สุขภาพ จะขึ้นด้านล่างช่องเลข</span></div>`;return h+gridHtml}
   const r0=tri('work');
-  h+=`<div class="three" style="margin-top:34px">${r0.cs.map((c,k)=>`<div class="cd"><div class="ps">${W3[k][0]}</div><div class="no">เลขที่เลือก ${TN(picks[k]+1)} · ${E(c.set)}</div>${faceHtml(c.id)}<div class="nm">${E(c.name)}</div><div class="kw">${E(c.key)}</div></div>`).join('')}</div>`;
+  h+=`<div class="three" style="margin-top:34px">${r0.cs.map((c,k)=>`<div class="cd"><div class="ps">${['คำตอบหลัก','ความในใจ','สรุป + แนะนำ'][k]}</div><div class="no">เลขที่เลือก ${TN(picks[k]+1)} · ${E(c.set)}</div>${faceHtml(c.id)}<div class="nm">${E(c.name)}</div><div class="kw">${E(c.key)}</div></div>`).join('')}</div>`;
   h+=ov3();
-  h+=TOP.map(t=>{const r=tri(t.id);
-    const more=r.story.map((s,i)=>`<div class="it"><i class="${i<3?(r.cs[i].tl=='+'?'p':r.cs[i].tl=='-'?'n':'z'):'p'}"></i><div>${E(s)}</div></div>`).join('')+`<div class="lvh">คะแนนรายใบ (หมวด${E(t.name)})</div>`+r.cs.map(c=>`<div class="it"><i class="${c.tl=='+'?'p':c.tl=='-'?'n':'z'}"></i><div>${E(c.name)}<small>${c.s5}/5 · ${c.tl=='+'?'ดี':c.tl=='-'?'ระวัง':'กลาง'}</small></div></div>`).join('');
-    const R=D.read||{},ids=r.cs.map(c=>c.id),has=c=>R[c.id]&&R[c.id][t.id];
-    const pos=r.cs.map((c,k)=>`<div class="pt pos"><em>${['ใบ ๑','ใบ ๒','ใบ ๓'][k]}</em><span><b>${E(c.name)}</b> · ${has(c)?E(R[c.id][t.id]):E(c.key)}</span></div>`).join('');
-    const c3=r.cs[2],c2=r.cs[1],R3=R[c3.id]||{};
-    const doTx=(R3.do&&R3.do[t.id])||'';
-    const av=(R3.av&&R3.av[t.id])||(r.low.tl=='-'?`${r.low.name}: ${r.low.key}`:'');
-    return rowHtml(t.name,r.score,word(r.score),'',doTx,av,more,pos)}).join('');
-  h+=`<h2 class="ot">เปลี่ยนไพ่</h2><p class="blur">กดเลขใหม่ หรือกด “จับใหม่” ด้านบน</p>`+gridHtml;
+  h+=`<details class="deckpos"><summary>ตำแหน่งไพ่ที่เลือกในสำรับ</summary>${gridHtml}</details>`;
   return h+foot('ไพ่พรหมญาณ 67 ใบ · ไพ่สับใหม่ทุกรอบด้วยตัวสุ่มของเบราว์เซอร์');
 }
 /* ---------- ไทม์ไลน์ทั้งชีวิต (ชั้นเต็มจอ) ---------- */
