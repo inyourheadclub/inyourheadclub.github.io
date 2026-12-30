@@ -607,6 +607,8 @@ main:has(.v2){padding:8px 6px 40px!important}
 .v3 .ajtl{position:relative;border:2px solid #961C24;border-radius:18px;padding:12px 14px 8px;margin:14px 0 6px;background:#fff}.v3 .ajtl h3{font:600 17px/1.4 Kanit,sans-serif;margin:0 0 6px;color:#961C24}
 .v3 .ajtl>div{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--t-soft);align-items:baseline}.v3 .ajtl>div:last-of-type{border-bottom:0}.v3 .ajtl span{flex:0 0 76px;font-size:14px;color:var(--mute)}.v3 .ajtl b{flex:1;min-width:0;font:500 16px/1.45 Kanit,sans-serif}.v3 .ajtl b .sw{width:13px;height:13px;border-radius:3px;display:inline-block;vertical-align:-1px;margin-right:5px;border:1px solid #0002}.v3 .ajtl p{margin:6px 0 2px;font-size:13px;color:var(--mute)}
 .v3 .ajsum{border:1.5px solid #961C24}
+.v3 .ajtl .ajtn{display:block;font:400 13.5px/1.55 Kanit,sans-serif;color:var(--mute);margin-top:3px}.v3 .ajtl .ajwb{margin-top:6px}.v3 .ajtl .ajw{font-weight:400}
+.v3 .ajt{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}.v3 .ajt th,.v3 .ajt td{border-bottom:1px solid var(--t-soft);padding:5px 3px;text-align:center;vertical-align:middle;line-height:1.35}.v3 .ajt th{font-weight:500;color:var(--mute);font-size:12.5px}.v3 .ajt td b{font:700 17px 'Noto Serif SC',serif}.v3 .ajt tr.ok td{background:#FBF1EF;color:#961C24}
 </style>
 
 </head><body><div id="app" style="display:none">
@@ -614,7 +616,7 @@ main:has(.v2){padding:8px 6px 40px!important}
 <div class="tabs" id="tabs"></div>
 <main id="main"></main></div>
 <div id="boot" style="padding:40px;font:400 22px Mitr;text-align:center">กำลังโหลดผลดวง…</div>
-<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1798596163";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
+<script>/*อัปเดตตัวเอง: ทุกครั้งที่เปิด เช็กตัวจริงบนเว็บ ถ้ารุ่นใหม่กว่า → โหลดใหม่เอง (ท่านพี่ไม่ต้องเติม v=)*/(function(){var B="1798596307";fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B="(\d+)"/);if(m&&m[1]!==B&&m[1]>B){var u=new URL(location.href);u.searchParams.set('_b',m[1]);location.replace(u.toString())}}).catch(function(){})})();</script>
 <script src="js/config.js"></script><script src="js/sb.js"></script>
 <script type="text/plain" id="mainjs">const CARDV='1797667871';
 
@@ -1120,7 +1122,11 @@ function lv5(){if(!G)return '';const g=G.goals[goalSel]||G.goals.money,x=G.goals
   <div class="ajord">เรียงจาก <b>ทำแล้วเปลี่ยนผลมากที่สุด</b> ก่อน ${ajWhy('order',`<p><b>ลำดับหัวข้อนี้เราจัดเอง ไม่ใช่ตำรา และยังไม่ได้พิสูจน์</b> · หลักที่ใช้: สิ่งที่อยู่กับคุณนานหลายชั่วโมงทุกวัน (ทิศที่นั่ง ที่นอน บ้าน) มาก่อน → จังหวะเรื่องใหญ่ (ฤกษ์) → ของติดตัวที่ตั้งครั้งเดียว (เบอร์) → ของที่เลือกรายวัน (สี) → ทำบุญ</p><p>ตำราแต่ละศาสตร์บอกได้แค่ว่า "อะไรดี" ในศาสตร์ของตัวเอง ไม่มีตำราไหนให้น้ำหนักข้ามศาสตร์ว่าทิศ สี หรือเบอร์ มีผลมากกว่ากัน</p><p>ผลวิจัยของเรา: ทดสอบสูตรดวง 148 สูตรกับดวงมหาเศรษฐี 519 คน (Wikidata) เทียบกับคนเกิดช่วงใกล้กัน <b>ยังไม่พบสูตรไหนที่ต่างจากคนทั่วไป</b> · ใช้หน้านี้เป็นแนวทางเสริม ไม่ใช่คำรับรองว่ารวยหรือหายป่วย</p>`)}</div></div>`;
   /* กล่องสรุปบนสุด: อันดับ 1 ของทุกหัวข้อในที่เดียว (ที่เหลือข้างล่าง = ขยายความ) */
   const tl=[['ทิศหลังพิง',`${E(c.by[rs[0]].th)} ${dgD(rs[0])}`],['หาบ้าน',`หลังบ้าน${E(c.by[d1].th)} ${run}`],best[0]?['วันดี',`${E(fmtD(best[0].d))}`]:null,nums.length?['เลข',`${nums[0]}`]:null,cols.length?['สี',cw(cols[0][0])]:null,merit[0]?['ทำบุญ',merit[0][1].replace(/<[^>]+>/g,'')]:null].filter(Boolean);
-  const tlbox=`<div class="ajtl">${ajPin('S0')}<h3>สรุปเรื่อง${nm} · ทำ 1 อย่างต่อหัวข้อ</h3>${tl.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}<p>รายละเอียดและตัวเลือกอันดับ 2–3 อยู่ในกล่องข้างล่าง</p></div>`;
+  /* ทิศหลังพิง (45°) กับหาบ้าน (ช่อง 15°) ไม่เท่ากัน → บอกว่าช่องไหนถูกตัดและเพราะอะไร (คิดจากผังดาวเหินยุค 9 ของแต่ละช่อง) · เท่ากัน = ไม่โชว์ */
+  const cut=s3.filter(q=>!q.ok),dn=E(c.by[d1].th);
+  const cmpNote=cut.length?`<small class="ajtn">(ทำไมหาบ้านแคบกว่า: ทิศ${dn}มี 3 ช่อง นั่งโต๊ะ/นอนหลังพิงใช้ได้ทั้ง 3 ช่อง แต่ตอนเลือกบ้าน ช่อง ${cut.map(q=>DGM[q.i]+' '+dgM(q.i)).join(' และ ')} ถูกตัด เพราะผังดาวยุค 9 เป็นบ้าน "${DGPT[cut[0].kd][1]}" ไม่ใช่ "${DGPT[want][1]}" ที่เรื่อง${nm}ต้องการ)</small>`
+    +ajWhy('cmp',`<p>ผังดาวยุค 9 ของ 3 ช่องในทิศ${dn} (หลังบ้านอยู่ช่องนี้) · ภูเขา = คน/สุขภาพ · น้ำ = เงิน · ดาว 9 = ดาวรุ่งของยุค</p><table class="ajt"><tr><th>ช่อง</th><th>หลังบ้าน<br>ภูเขา·น้ำ</th><th>หน้าบ้าน<br>ภูเขา·น้ำ</th><th>ผล</th></tr>${s3.map(q=>{const ch=fsChart(9,q.i);return `<tr class="${q.ok?'ok':''}"><td><b>${DGM[q.i]}</b><br>${dgM(q.i)}</td><td>${ch.m[ch.sd]}·${ch.w[ch.sd]}</td><td>${ch.m[ch.fd]}·${ch.w[ch.fd]}</td><td>${q.ok?'✓ ':'✕ '}${DGPT[q.kd][1]}</td></tr>`}).join('')}</table><p>ดาว 9 คู่อยู่หน้าบ้าน = เงินเด่น · ดาว 9 คู่อยู่หลังบ้าน = คนเด่น (ยุค 9 ไม่มีช่องที่เด่นทั้งคู่) · ทิศกัวของคุณ (45°) ไม่ได้แบ่งดีกว่ากันในทิศ ผังดาวบ้านเท่านั้นที่ต่างกันทุก 15°</p>`):'';
+  const tlbox=`<div class="ajtl">${ajPin('S0')}<h3>สรุปเรื่อง${nm} · ทำ 1 อย่างต่อหัวข้อ</h3>${tl.map(([k,v])=>`<div><span>${k}</span><b>${v}${k=='หาบ้าน'?cmpNote:''}</b></div>`).join('')}<p>รายละเอียดและตัวเลือกอันดับ 2–3 อยู่ในกล่องข้างล่าง</p></div>`;
   return head+tlbox+
     ajBlk('P1',1,`ทิศหลังพิง · โต๊ะ เตียง/หัวนอน ที่นั่ง`,`เรื่อง${nm} · ทิศกว้าง 45° · ใช้จัดของในบ้านที่อยู่แล้ว โต๊ะ เตียง ที่นั่ง นับหลังพิงเหมือนกัน`,r1+av1,w1+`<button class="cp ajgo" data-go="dir">เปิดหล่อแก ›</button>`)+
     ajBlk('P2',2,`หาบ้าน · เลือกช่อง 15° บนเข็มทิศ`,`ใช้ตอนเลือกบ้านใหม่ที่เข้าอยู่ยุค 9 · วัดที่หลังบ้าน`,top2+r2,w2)+
